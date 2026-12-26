@@ -41,7 +41,7 @@ HR portals let you **apply** for leave. They don't help you **explain** it. Leav
 3. **Check it.** See the total days off, the leave used and the day you return.
 4. **Send it.** Share a link or an image with your manager.
 
-No account and nothing to install.
+No account set up required.
 
 </td>
 </tr>
