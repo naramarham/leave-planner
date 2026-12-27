@@ -226,10 +226,6 @@
   "Downloading…": "Baixando…",
   "Language added: {x}": "Idioma adicionado: {x}",
   "Could not download the language. Check your connection and try again.": "Não foi possível baixar o idioma. Verifique sua conexão e tente novamente.",
-  "Public holidays during your leave": "Feriados durante a sua licença",
-  "Do not use leave days": "Não descontam do saldo",
-  "Use leave days": "Descontam do saldo",
-  "Use leave days, and so do weekends": "Descontam do saldo, assim como os fins de semana",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "Isso vale apenas para os dias que ficam entre dois dos seus dias de licença. Em caso de dúvida, pergunte à sua empresa.",
   "Counted as leave": "Descontado do saldo",
   "Leave days that fall on holidays or weekends: {n}.": "Inclui {n} em feriados ou fins de semana.",
@@ -307,7 +303,15 @@
   "Later": "Mais tarde",
   "Could not check for updates. Check your connection and try again.": "Não foi possível buscar atualizações. Verifique sua conexão e tente novamente.",
   "Updating keeps your leaves and settings.": "A atualização mantém suas licenças e configurações.",
-  "Get the new version": "Obter a nova versão"
+  "Get the new version": "Obter a nova versão",
+  "How each type is counted": "Como cada tipo é contado",
+  "Working days": "Dias úteis",
+  "Working days + holidays": "Dias úteis + feriados",
+  "Calendar days": "Dias corridos",
+  "View this project on GitHub": "Ver este projeto no GitHub",
+  "Download the Android app (APK)": "Baixar o aplicativo Android (APK)",
+  "File saved": "Arquivo salvo",
+  "Could not save the file": "Não foi possível salvar o arquivo"
  },
  "units": {
   "day": {

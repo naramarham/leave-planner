@@ -226,10 +226,6 @@
   "Downloading…": "Wird geladen…",
   "Language added: {x}": "Sprache hinzugefügt: {x}",
   "Could not download the language. Check your connection and try again.": "Die Sprache konnte nicht heruntergeladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-  "Public holidays during your leave": "Feiertage während Ihres Urlaubs",
-  "Do not use leave days": "Verbrauchen keine Urlaubstage",
-  "Use leave days": "Verbrauchen Urlaubstage",
-  "Use leave days, and so do weekends": "Verbrauchen Urlaubstage, Wochenenden ebenfalls",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "Dies betrifft nur Tage, die zwischen zwei Ihrer Urlaubstage liegen. Fragen Sie im Zweifel Ihren Arbeitgeber.",
   "Counted as leave": "Zählt als Urlaub",
   "Leave days that fall on holidays or weekends: {n}.": "Davon an Feiertagen oder Wochenenden: {n}.",
@@ -307,7 +303,15 @@
   "Later": "Später",
   "Could not check for updates. Check your connection and try again.": "Die Suche nach Updates ist fehlgeschlagen. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
   "Updating keeps your leaves and settings.": "Beim Aktualisieren bleiben Ihre Urlaubstage und Einstellungen erhalten.",
-  "Get the new version": "Neue Version holen"
+  "Get the new version": "Neue Version holen",
+  "How each type is counted": "So wird jede Art gezählt",
+  "Working days": "Arbeitstage",
+  "Working days + holidays": "Arbeitstage + Feiertage",
+  "Calendar days": "Kalendertage",
+  "View this project on GitHub": "Projekt auf GitHub ansehen",
+  "Download the Android app (APK)": "Android-App (APK) herunterladen",
+  "File saved": "Datei gespeichert",
+  "Could not save the file": "Datei konnte nicht gespeichert werden"
  },
  "units": {
   "day": {

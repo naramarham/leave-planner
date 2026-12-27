@@ -259,6 +259,8 @@
   .bal-row { display:flex; align-items:center; gap:10px; padding:9px 10px; border:1.5px solid var(--border); border-radius:12px; cursor:pointer; transition:border-color .15s, background-color .15s; }
   .bal-row.sel { border-color:var(--ink); background:var(--soft); }
   .bal-row .dot { width:12px; height:12px; border-radius:50%; flex:none; background:var(--c); }
+  #count select { flex:none; width:62%; }
+  @media (max-width:350px) { #count select { width:57%; padding-inline:9px 24px; letter-spacing:-.02em; background-position:right 7px center; } #count .bn b { font-size:12.5px; } }
   .bal-row .bn { flex:1; min-width:0; }
   .bal-row .bn b { display:block; font-size:14px; }
   .bal-row .bn small { font-size:12px; color:var(--muted); }
@@ -281,6 +283,8 @@
   @media (max-width:350px) { html:not([lang="en"]) .day .t { font-size:7.5px; } html[lang="ru"] .day .t { font-size:6.5px; } }
 
   .upd { margin-bottom:14px; border-color:var(--blue); } .upd .actions { margin-top:12px; }
+  .links a { display:block; padding:10px 0; color:var(--blue); font-weight:700; font-size:13px; }
+  .links a[hidden] { display:none; }
   .packs { display:flex; flex-wrap:wrap; gap:8px; }
   .packs .btn { font-weight:600; } .packs .btn[disabled] { opacity:.5; }
 
@@ -475,12 +479,8 @@
       <div class="bal" id="bal" role="radiogroup" aria-label="Leave type"></div>
       <p class="hint" id="balNote"></p>
       <div class="field">
-        <label class="f" for="selCount">Public holidays during your leave</label>
-        <select id="selCount">
-          <option value="none">Do not use leave days</option>
-          <option value="hol">Use leave days</option>
-          <option value="all">Use leave days, and so do weekends</option>
-        </select>
+        <label class="f" id="cntL">How each type is counted</label>
+        <div class="bal" id="count" role="group" aria-labelledby="cntL"></div>
         <p class="hint">This only counts days that fall between two of your leave days. Ask your employer if you are not sure.</p>
       </div>
     </div>
@@ -540,6 +540,10 @@
       <p class="note" id="verNow" style="margin-top:0"></p>
       <button class="btn" id="bUpd" style="margin-top:12px">Check for updates</button>
       <p class="hint" id="updSt" role="status"></p>
+      <div class="links">
+        <a id="ghLink" target="_blank" rel="noopener">View this project on GitHub</a>
+        <a id="apkLink" target="_blank" rel="noopener">Download the Android app (APK)</a>
+      </div>
     </div>
   </section>
   </main>
@@ -570,11 +574,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.0.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.1.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 1, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 2, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -746,6 +750,8 @@
     "Sends only the break shown here. A link always opens your whole plan.": ["صرف یہاں دکھائی گئی چھٹی بھیجی جائے گی۔ لنک ہمیشہ پورا پلان کھولتا ہے۔","يرسل الفترة المعروضة هنا فقط. الرابط يفتح خطتك كاملة دائمًا.","仅发送此处显示的休假。链接始终会打开完整计划。","सिर्फ़ यहाँ दिखाई गई छुट्टी भेजी जाएगी। लिंक हमेशा पूरी योजना खोलता है।","Envía solo el descanso que se muestra aquí. Un enlace siempre abre todo tu plan."],
     "Text copied": ["متن کاپی ہو گیا","تم نسخ النص","文字已复制","टेक्स्ट कॉपी हुआ","Texto copiado"],
     "Link copied": ["لنک کاپی ہو گیا","تم نسخ الرابط","链接已复制","लिंक कॉपी हुआ","Enlace copiado"],
+    "File saved": ["فائل محفوظ ہو گئی", "تم حفظ الملف", "文件已保存", "फ़ाइल सहेजी गई", "Archivo guardado"],
+    "Could not save the file": ["فائل محفوظ نہیں ہو سکی", "تعذر حفظ الملف", "无法保存文件", "फ़ाइल सहेजी नहीं जा सकी", "No se pudo guardar el archivo"],
     "Saved to your downloads": ["ڈاؤن لوڈز میں محفوظ ہو گیا","تم الحفظ في التنزيلات","已保存到下载文件夹","डाउनलोड में सहेजा गया","Guardado en tus descargas"],
     "Add some leave days first": ["پہلے کچھ چھٹیاں لگائیں","أضف بعض أيام الإجازة أولًا","请先添加休假日期","पहले कुछ छुट्टियाँ जोड़ें","Añade primero algunos días"],
     "No breaks marked in {y}": ["{y} میں کوئی چھٹی نہیں لگائی گئی","لا توجد إجازات محددة في {y}","{y}年没有标记休假","{y} में कोई छुट्टी नहीं चुनी गई","No hay descansos marcados en {y}"],
@@ -823,10 +829,12 @@
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
-    "Public holidays during your leave": ["چھٹی کے دوران آنے والی عام تعطیلات","العطلات الرسمية أثناء إجازتك","休假期间的公共假日","छुट्टी के दौरान सार्वजनिक अवकाश","Festivos durante tu permiso"],
-    "Do not use leave days": ["چھٹیوں میں شمار نہیں ہوتیں","لا تُحسب من الإجازة","不计入休假天数","छुट्टियों में नहीं गिने जाते","No gastan días de permiso"],
-    "Use leave days": ["چھٹیوں میں شمار ہوتی ہیں","تُحسب من الإجازة","计入休假天数","छुट्टियों में गिने जाते हैं","Gastan días de permiso"],
-    "Use leave days, and so do weekends": ["چھٹیوں میں شمار ہوتی ہیں، ویک اینڈ بھی","تُحسب من الإجازة، ومعها نهاية الأسبوع","计入休假天数，周末也计入","छुट्टियों में गिने जाते हैं, सप्ताहांत भी","Gastan días, y los fines de semana también"],
+    "How each type is counted": ["ہر قسم کی چھٹی کیسے گنی جائے","كيف يُحسب كل نوع","各类假期的计算方式","हर प्रकार की छुट्टी कैसे गिनी जाए","Cómo se cuenta cada tipo"],
+    "Working days": ["کام کے دن","أيام العمل","工作日","कार्य दिवस","Días laborables"],
+    "Working days + holidays": ["کام کے دن + تعطیلات","أيام العمل + العطلات","工作日 + 假日","कार्य दिवस + अवकाश","Laborables + festivos"],
+    "Calendar days": ["کیلنڈر کے تمام دن","الأيام التقويمية","自然日","कैलेंडर के सभी दिन","Días naturales"],
+    "View this project on GitHub": ["یہ پروجیکٹ GitHub پر دیکھیں","عرض المشروع على GitHub","在 GitHub 上查看此项目","GitHub पर यह प्रोजेक्ट देखें","Ver este proyecto en GitHub"],
+    "Download the Android app (APK)": ["اینڈرائیڈ ایپ (APK) ڈاؤن لوڈ کریں","تنزيل تطبيق أندرويد (APK)","下载安卓应用 (APK)","एंड्रॉइड ऐप (APK) डाउनलोड करें","Descargar la app para Android (APK)"],
     "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": ["صرف وہ دن شمار ہوتے ہیں جو آپ کی دو چھٹیوں کے درمیان آئیں۔ یقین نہ ہو تو اپنے ادارے سے پوچھیں۔","تُحسب فقط الأيام الواقعة بين يومين من إجازتك. اسأل صاحب العمل إذا لم تكن متأكدًا.","仅计算夹在两个休假日之间的日期。如不确定，请咨询雇主。","सिर्फ़ वे दिन गिने जाते हैं जो आपकी दो छुट्टियों के बीच आते हैं। पक्का न हो तो अपने नियोक्ता से पूछें।","Solo cuentan los días que quedan entre dos de tus días de permiso. Pregunta en tu empresa si no estás seguro."],
     "Counted as leave": ["چھٹی میں شمار","محسوبة من الإجازة","计入休假","छुट्टी में गिना गया","Cuenta como permiso"],
     "Leave days that fall on holidays or weekends: {n}.": ["ان میں سے {n} تعطیلات یا ویک اینڈ پر ہیں۔","منها {n} في عطلات رسمية أو نهاية أسبوع.","其中{n}天为假日或周末。","इनमें से {n} अवकाश या सप्ताहांत पर हैं।","De ellos, {n} caen en festivo o fin de semana."],
@@ -996,11 +1004,23 @@
   }
 
   /* ---------- State ---------- */
-  var COUNTS = ['none', 'hol', 'all']; // do free days between two leave days use up leave: no, public holidays do, weekends do too
+  // How each leave type is counted. Free days between two leave days: 'none' use no leave (working days),
+  // 'hol' only public holidays do, 'all' weekends do too (calendar days, usual for maternity and paternity).
+  var COUNTS = ['none', 'hol', 'all'], COUNT0 = { annual: 'none', casual: 'none', sick: 'none', maternity: 'all', paternity: 'all' };
+  function cleanCount(o, lv) { // lv: the marked leaves
+    var r = {};
+    TYPES.forEach(function (t) {
+      var v = o;
+      if (o && typeof o === 'object') v = o[t.id];
+      else if (o === 'none' && !Object.keys(lv || {}).some(function (k) { return lv[k] === t.id; })) v = ''; // version 1.0 had one rule for all types: keep it where it is in use
+      r[t.id] = COUNTS.indexOf(v) > -1 ? v : COUNT0[t.id];
+    });
+    return r;
+  }
   var now = new Date();
   var S = {
     year: now.getFullYear(), month: now.getMonth(),
-    bals: {}, carry: {}, count: 'none', active: 'annual', maxDays: 7, setup: false,
+    bals: {}, carry: {}, count: null, active: 'annual', maxDays: 7, setup: false,
     weekend: 'sat-sun', offset: 1, mode: 'tap', country: null,
     leaves: {}, hol: {}, theme: null, lang: null
   };
@@ -1047,7 +1067,7 @@
     S.lang = guessLang();
   }
   setNames();
-  if (COUNTS.indexOf(S.count) < 0) S.count = 'none';
+  S.count = cleanCount(S.count, S.leaves);
   if (!TYPE[S.active]) S.active = 'annual';
   if (S.maxDays !== 7 && S.maxDays !== 10) S.maxDays = 7;
   if (!S.theme) {
@@ -1283,15 +1303,15 @@
   function pruneLeaves() {
     Object.keys(leaveSet).forEach(function (k) { if (status(parse(k)) !== 'leave') delete leaveSet[k]; });
   }
-  function countable(d) { // a free day that uses up leave when it falls between two leave days
-    return S.count === 'all' ? isOff(d) : (S.count === 'hol' && !!holidayInfo(d) && !isWeekend(d));
+  function countable(d, t) { // a free day that uses up leave of type t when it falls between two leave days
+    return S.count[t] === 'all' ? isOff(d) : (S.count[t] === 'hol' && !!holidayInfo(d) && !isWeekend(d));
   }
   function charged() { // every day that uses up leave, as [key, type]: the marked days plus the counted days between them
     var out = [], prev = null;
     effectiveLeaves().forEach(function (k) {
-      if (prev && S.count !== 'none') {
+      if (prev && S.count[leaveSet[prev]] !== 'none') {
         var d = addDays(parse(prev), 1), mid = [], joined = true;
-        while (key(d) !== k) { if (!isOff(d)) { joined = false; break; } if (countable(d)) mid.push([key(d), leaveSet[prev]]); d = addDays(d, 1); }
+        while (key(d) !== k) { if (!isOff(d)) { joined = false; break; } if (countable(d, leaveSet[prev])) mid.push([key(d), leaveSet[prev]]); d = addDays(d, 1); }
         if (joined) out = out.concat(mid);
       }
       out.push([k, leaveSet[k]]); prev = k;
@@ -1360,7 +1380,7 @@
       var used = 0, usedY = {}, wait = [];
       for (var e = s; e < days.length - 1 && e - s + 1 <= maxLen; e++) {
         if (off[e]) { // counted only if another leave day follows
-          if (used && (S.count === 'all' || (S.count === 'hol' && holidayInfo(days[e]) && !isWeekend(days[e])))) wait.push(e);
+          if (used && countable(days[e], typ)) wait.push(e);
         } else {
           var over = false;
           wait.concat(e).forEach(function (i) { var ye = days[i].getFullYear(); used++; usedY[ye] = (usedY[ye] || 0) + 1; if (usedY[ye] > avail[ye]) over = true; });
@@ -1437,7 +1457,9 @@
     };
   }
 
+  var APP = window.LPApp || null; // our own Android app (see android/) saves, shares and copies through this
   function applyTheme() {
+    if (APP) APP.theme(S.theme === 'dark');
     document.documentElement.setAttribute('data-theme', S.theme);
     $('themeBtn').setAttribute('aria-checked', S.theme === 'dark' ? 'true' : 'false');
     $('metaTheme').setAttribute('content', S.theme === 'dark' ? '#0B1120' : '#F7F8FA');
@@ -1663,6 +1685,10 @@
              '<input type="number" inputmode="numeric" min="0" max="365" id="ci-' + t.id + '" aria-label="' + LV(t.id) + ': ' + T('Carry over to next year') + '">' +
              '<button type="button" data-step="1" aria-label="' + T('One day more') + '">+</button></div></div>';
     }).join('');
+    $('count').innerHTML = TYPES.map(function (t) {
+      return '<div class="bal-row" style="cursor:default;--c:var(--c-' + t.id + ')"><span class="dot"></span><div class="bn"><b>' + T(t.name) + '</b></div>' +
+             '<select id="ct-' + t.id + '" aria-label="' + LV(t.id) + '">' + opts([['none', T('Working days')], ['hol', T('Working days + holidays')], ['all', T('Calendar days')]]) + '</select></div>';
+    }).join('');
     $('bal').innerHTML = TYPES.map(function (t) {
       return '<div class="bal-row" data-t="' + t.id + '" role="radio" aria-checked="false" style="--c:var(--c-' + t.id + ')">' +
              '<span class="dot"></span><div class="bn"><b>' + T(t.name) + '</b><small id="bs-' + t.id + '"></small></div>' +
@@ -1714,7 +1740,7 @@
     selCountry.value = S.country;
     selWeekend.value = S.weekend;
     selOffset.value = String(S.offset);
-    $('selCount').value = S.count;
+    TYPES.forEach(function (t) { $('ct-' + t.id).value = S.count[t.id]; });
     renderBalances();
     renderTypeBar();
     renderLegend();
@@ -1980,7 +2006,9 @@
   function updateReportLink() {
     var ok = REPO.indexOf('YOUR-USERNAME') < 0;
     $('reportP').hidden = !ok;
+    $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || IN_APK; // the installed app does not need the download
     if (!ok) return;
+    $('ghLink').href = 'https://github.com/' + REPO; $('apkLink').href = $('ghLink').href + '/releases/latest';
     var body = 'Country: ' + cur().name + '\nYear viewed: ' + S.year + '\nDate(s) affected: \nWhat is wrong (wrong date, missing, should not be a holiday): \nOfficial source link (please): \n';
     $('reportLink').href = 'https://github.com/' + REPO + '/issues/new?labels=holiday-data&title=' + encodeURIComponent('Holiday data: ' + cur().name + ' ' + S.year) + '&body=' + encodeURIComponent(body);
   }
@@ -1999,7 +2027,7 @@
     setCountry(selCountry.value);
     toast(T('{c} holidays loaded. Custom holidays were reset.', { c: CN(S.country) }), T('Undo'), u);
   });
-  $('selCount').addEventListener('change', function () { S.count = this.value; save(); renderAll(); });
+  $('count').addEventListener('change', function (e) { S.count[e.target.id.slice(3)] = e.target.value; save(); renderAll(); });
   selWeekend.addEventListener('change', function () { S.weekend = selWeekend.value; pruneLeaves(); save(); renderAll(); });
   selOffset.addEventListener('change', function () { S.offset = +selOffset.value; resetHolidayCache(); pruneLeaves(); save(); renderAll(); });
 
@@ -2356,7 +2384,18 @@
       '<div class="legend">' + legend + '</div></body></html>';
   }
 
-  function saveBlob(blob, name) {
+  function toApp(blob, use) { // hands a file to the Android app as base64
+    var r = new FileReader();
+    r.onload = function () { use(String(r.result).split(',')[1] || ''); };
+    r.readAsDataURL(blob);
+  }
+  var whenSaved = null;
+  window.lpSaved = function (ok) { // the Android app reports back once the person has chosen where to save
+    if (ok && whenSaved) whenSaved();
+    whenSaved = null; toast(T(ok ? 'File saved' : 'Could not save the file'));
+  };
+  function saveBlob(blob, name, then) {
+    if (APP) { whenSaved = then || null; toApp(blob, function (b) { APP.save(name, blob.type.split(';')[0], b); }); return; }
     var url = URL.createObjectURL(blob), a = document.createElement('a');
     if ('download' in a) {
       a.href = url; a.download = name; a.style.display = 'none';
@@ -2377,6 +2416,7 @@
   $('bCopy').addEventListener('click', function () {
     var p = scope === 'year' ? null : needPlan(); if (!p && scope !== 'year') return;
     var text = p ? planText(p) : yearText(), done = function () { toast(T('Text copied')); };
+    if (APP) { APP.copy(text); done(); return; }
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -2388,6 +2428,7 @@
     else fallback();
   });
   function copyText(text, msg) {
+    if (APP) { APP.copy(text); msg(); return; }
     function fb() {
       var ta = document.createElement('textarea'), good = false;
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -2419,7 +2460,7 @@
       if (/^LP1\./.test(text)) text = b64d(text.slice(4).replace(/\s+/g, ''));
       var o = JSON.parse(text);
       if (!o || o.app !== 'leave-planner' || o.v !== 1 || !COUNTRIES[o.country]) return null;
-      var r = { setup: true, country: o.country, bals: cleanBals(o.bals || oneYear(o.bal || {})), carry: cleanCarry(o.carry), count: COUNTS.indexOf(o.count) > -1 ? o.count : 'none', leaves: {}, hol: {},
+      var r = { setup: true, country: o.country, bals: cleanBals(o.bals || oneYear(o.bal || {})), carry: cleanCarry(o.carry), count: cleanCount(o.count || 'none', o.leaves), leaves: {}, hol: {},
                 weekend: ['sat-sun', 'sun', 'fri-sat'].indexOf(o.weekend) > -1 ? o.weekend : COUNTRIES[o.country].weekend,
                 offset: [-1, 0, 1, 2].indexOf(o.offset) > -1 ? o.offset : COUNTRIES[o.country].offset,
                 active: TYPE[o.active] ? o.active : 'annual', maxDays: o.maxDays === 10 ? 10 : 7, theme: o.theme === 'dark' ? 'dark' : 'light', lang: LANGS[o.lang] || PACKS[o.lang] ? o.lang : S.lang };
@@ -2440,7 +2481,8 @@
   }
   $('bkFile').addEventListener('click', function () {
     var name = 'leave-planner-backup-' + key(new Date()) + '.json', blob = new Blob([backupJson()], { type: 'application/json' });
-    saveBlob(blob, name);
+    saveBlob(blob, name, markBackup);
+    if (APP) return;
     if (IN_APK) { toast(T('Check your Downloads. If no file is there, use Copy backup code.')); return; } // cannot be confirmed, so it is not marked as backed up
     markBackup(); toast(T('Saved to your downloads'));
   });
@@ -2466,7 +2508,7 @@
   function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
   function packPlan() { // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
-    var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: COUNTS.indexOf(S.count), l: {}, h: [[], []] };
+    var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''), l: {}, h: [[], []] };
     Object.keys(leaveSet).sort().forEach(function (k) { var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.hol).sort().forEach(function (k) { o.h[S.hol[k] ? 0 : 1].push(k.replace(/-/g, '').slice(2)); });
     return b64e(JSON.stringify(o));
@@ -2483,7 +2525,8 @@
       S.offset = [-1, 0, 1, 2].indexOf(o.o) > -1 ? o.o : cur().offset;
       var yy = parseInt(o.y, 10), mm = parseInt(o.m, 10);
       if (yy >= 2000 && yy <= 2100 && mm >= 0 && mm < 12) { S.year = yy; S.month = mm; }
-      S.count = COUNTS[o.r] || 'none';
+      S.count = {}; // one digit per type; links from version 1.0 hold a single number for all types
+      TYPES.forEach(function (t, i) { S.count[t.id] = COUNTS[typeof o.r === 'string' ? o.r.charAt(i) : o.r] || 'none'; });
       leaveSet = {}; S.hol = {};
       var rev = { a: 'annual', c: 'casual', s: 'sick', m: 'maternity', p: 'paternity' };
       Object.keys(o.l || {}).forEach(function (c) { if (rev[c] && Array.isArray(o.l[c])) o.l[c].forEach(function (t) { if (/^\d{6}$/.test(t)) leaveSet[unKey(t)] = rev[c]; }); });
@@ -2508,6 +2551,7 @@
   $('bDownM').addEventListener('click', function () { setExMode('down'); });
 
   function shareFile(blob, name, mime, text) {
+    if (APP) { toApp(blob, function (b) { APP.shareFile(name, mime, b, text); }); return; }
     var f = null;
     try { f = new File([blob], name, { type: mime }); } catch (e) {}
     if (!navigator.share || !f || !navigator.canShare || !navigator.canShare({ files: [f] })) { toast(T('This device cannot share that file. Use Download or Link.')); return; }
@@ -2520,7 +2564,7 @@
     var share = exMode === 'share', base = yr ? 'leave-plan-' + S.year : fileBase(p), text = yr ? yearText() : planText(p);
     function out(b, ext, mime, label) {
       if (share) shareFile(b, base + ext, mime, text);
-      else { saveBlob(b, base + ext); toast(IN_APK ? T('Check your Downloads. If nothing is there, use Copy text or Link.') : T('Saved to your downloads')); }
+      else { saveBlob(b, base + ext); if (!APP) toast(IN_APK ? T('Check your Downloads. If nothing is there, use Copy text or Link.') : T('Saved to your downloads')); }
     }
     if (fmt === 'png') pngBlob(yr ? drawGrid(yearDoc()) : drawPlan(p), function (b) { out(b, '.png', 'image/png', 'PNG'); });
     else if (fmt === 'html') out(new Blob([yr ? htmlGrid(yearDoc()) : htmlDoc(p)], { type: 'text/html' }), '.html', 'text/html', 'HTML');
@@ -2533,6 +2577,7 @@
   $('bFmtLink').addEventListener('click', function () {
     var p = needPlan(); if (!p) return;
     var url = planUrl();
+    if (APP) { APP.shareText(url); return; }
     if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
     function fb() { var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(T('Link copied')); } catch (e) { toast(T('Copy is not supported here')); } document.body.removeChild(ta); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(T('Link copied')); }, fb); else fb();
@@ -2576,7 +2621,7 @@
     selCountry.innerHTML = cl; $('suCountry').innerHTML = cl; $('suCountry').value = su;
     langLists();
     $('sugType').innerHTML = opts(TYPES.map(function (t) { return [t.id, T(t.name)]; }));
-    $('bkTip').textContent = T(IN_APK ? 'In this app, the backup code is the safer choice. Paste it into a note or a message to yourself.' : 'Anyone with your backup can read your leave days and balances.');
+    $('bkTip').textContent = T(IN_APK && !APP ? 'In this app, the backup code is the safer choice. Paste it into a note or a message to yourself.' : 'Anyone with your backup can read your leave days and balances.');
     $('verNow').textContent = T('Version {v}', { v: VERSION }); $('updSt').textContent = '';
     if (newVer) { $('updMsg').textContent = T('Version {v} is ready.', { v: newVer }); $('updGo').textContent = T(LIVE ? 'Update now' : 'Get the new version'); }
     if (sharedView) $('shareTxt').textContent = T('Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.', { c: CN(S.country), l: N(Object.keys(leaveSet).length, 'leave day') });

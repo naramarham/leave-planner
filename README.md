@@ -41,7 +41,7 @@ HR portals let you **apply** for leave. They don't help you **explain** it. Leav
 3. **Check it.** See the total days off, the leave used and the day you return.
 4. **Send it.** Share a link or an image with your manager.
 
-No account set up required.
+No account setup required.
 
 </td>
 </tr>
@@ -55,7 +55,7 @@ No account set up required.
 | **16 languages** | Six built in and ten more to download, with full right-to-left layouts |
 | **Ten countries** | National and Islamic holidays, with each country's usual weekend |
 | **Five leave types** | Annual, casual, sick, maternity and paternity, with a separate balance for each year |
-| **Your employer's rules** | Choose whether public holidays and weekends inside your leave use up leave days |
+| **Your employer's rules** | For each leave type, count working days, working days + holidays, or calendar days |
 | **Carry over** | Set how many unused days your employer lets you take into next year |
 | **Honest dates** | Holidays that depend on moon sighting are marked as tentative |
 | **Year view** | All 12 months, holidays and breaks on one page |
@@ -114,6 +114,8 @@ The app starts in your browser's language when it is available. Translations wer
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 
+**Android app:** download the APK from the [latest release](https://github.com/naramarham/leave-planner/releases/latest).
+
 **Run it on your computer:**
 
 ```bash
@@ -145,7 +147,9 @@ See the [APK guide](docs/APK-GUIDE.md).
 
 ## Privacy
 
-- Your plan is saved **only in your browser**. There is no account, server, analytics or advertising in the app.
+- Your plan is saved **only on your device**. There is no account and no server that stores it.
+- **No ads and no analytics**, on the website or in the Android app.
+- The Android app asks for one permission, internet access. Its source code is in [`android/`](android/).
 - To check for updates and download languages, the app contacts **GitHub Pages**. It never sends your plan.
 - A **shared link** contains your leave dates and leave types, but not your balances. Anyone who has the link can read it.
 - Clearing your browser's site data deletes your plan, so keep a backup from **Settings**.

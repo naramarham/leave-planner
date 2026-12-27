@@ -226,10 +226,6 @@
   "Downloading…": "در حال دانلود…",
   "Language added: {x}": "زبان افزوده شد: {x}",
   "Could not download the language. Check your connection and try again.": "دانلود زبان انجام نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.",
-  "Public holidays during your leave": "تعطیلی‌های رسمی در طول مرخصی",
-  "Do not use leave days": "از مرخصی کم نمی‌شود",
-  "Use leave days": "از مرخصی کم می‌شود",
-  "Use leave days, and so do weekends": "همراه با آخر هفته‌ها از مرخصی کم می‌شود",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "این گزینه فقط روزهایی را در نظر می‌گیرد که بین دو روز مرخصی شما قرار دارند. اگر مطمئن نیستید، از کارفرما بپرسید.",
   "Counted as leave": "مرخصی حساب می‌شود",
   "Leave days that fall on holidays or weekends: {n}.": "{n} روز از این مرخصی‌ها در تعطیلی‌ها یا آخر هفته‌ها قرار دارد.",
@@ -307,7 +303,15 @@
   "Later": "بعداً",
   "Could not check for updates. Check your connection and try again.": "بررسی به‌روزرسانی ممکن نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.",
   "Updating keeps your leaves and settings.": "با به‌روزرسانی، مرخصی‌ها و تنظیمات شما حفظ می‌شوند.",
-  "Get the new version": "دریافت نسخهٔ جدید"
+  "Get the new version": "دریافت نسخهٔ جدید",
+  "How each type is counted": "شیوهٔ شمارش هر نوع",
+  "Working days": "روزهای کاری",
+  "Working days + holidays": "روزهای کاری + تعطیلات",
+  "Calendar days": "روزهای تقویمی",
+  "View this project on GitHub": "دیدن این پروژه در GitHub",
+  "Download the Android app (APK)": "دانلود برنامهٔ اندروید (APK)",
+  "File saved": "فایل ذخیره شد",
+  "Could not save the file": "ذخیرهٔ فایل ممکن نشد"
  },
  "units": {
   "day": "{n} روز",

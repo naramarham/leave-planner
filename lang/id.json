@@ -226,10 +226,6 @@
   "Downloading…": "Mengunduh…",
   "Language added: {x}": "Bahasa ditambahkan: {x}",
   "Could not download the language. Check your connection and try again.": "Bahasa tidak dapat diunduh. Periksa koneksi Anda dan coba lagi.",
-  "Public holidays during your leave": "Hari libur nasional di tengah cuti",
-  "Do not use leave days": "Tidak memotong cuti",
-  "Use leave days": "Memotong cuti",
-  "Use leave days, and so do weekends": "Memotong cuti, begitu juga akhir pekan",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "Ini hanya berlaku untuk hari yang berada di antara dua hari cuti Anda. Tanyakan ke perusahaan jika Anda ragu.",
   "Counted as leave": "Dihitung sebagai cuti",
   "Leave days that fall on holidays or weekends: {n}.": "{n} dari hari cuti ini jatuh pada hari libur atau akhir pekan.",
@@ -307,7 +303,15 @@
   "Later": "Nanti",
   "Could not check for updates. Check your connection and try again.": "Tidak dapat memeriksa pembaruan. Periksa koneksi Anda dan coba lagi.",
   "Updating keeps your leaves and settings.": "Cuti dan pengaturan Anda tetap tersimpan saat memperbarui.",
-  "Get the new version": "Dapatkan versi baru"
+  "Get the new version": "Dapatkan versi baru",
+  "How each type is counted": "Cara menghitung setiap jenis",
+  "Working days": "Hari kerja",
+  "Working days + holidays": "Hari kerja + libur",
+  "Calendar days": "Hari kalender",
+  "View this project on GitHub": "Lihat proyek ini di GitHub",
+  "Download the Android app (APK)": "Unduh aplikasi Android (APK)",
+  "File saved": "File tersimpan",
+  "Could not save the file": "File tidak dapat disimpan"
  },
  "units": {
   "day": "{n} hari",

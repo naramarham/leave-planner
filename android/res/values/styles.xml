@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bg">#F7F8FA</color>
+  <color name="brand">#2563EB</color>
+  <bool name="lightBars">true</bool>
+  <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:windowLightStatusBar">@bool/lightBars</item>
+    <item name="android:colorAccent">@color/brand</item>
+  </style>
+</resources>

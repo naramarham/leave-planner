@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bg">#0B1120</color>
+  <bool name="lightBars">false</bool>
+  <!-- a dark parent, so the page is told the phone is in dark mode -->
+  <style name="App" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:windowLightStatusBar">@bool/lightBars</item>
+    <item name="android:colorAccent">@color/brand</item>
+  </style>
+</resources>

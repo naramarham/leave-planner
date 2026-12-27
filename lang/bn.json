@@ -226,10 +226,6 @@
   "Downloading…": "ডাউনলোড হচ্ছে…",
   "Language added: {x}": "ভাষা যোগ হয়েছে: {x}",
   "Could not download the language. Check your connection and try again.": "ভাষাটি ডাউনলোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
-  "Public holidays during your leave": "আপনার ছুটির মাঝে সরকারি ছুটি পড়লে",
-  "Do not use leave days": "পাওনা ছুটি থেকে কাটা হবে না",
-  "Use leave days": "পাওনা ছুটি থেকে কাটা হবে",
-  "Use leave days, and so do weekends": "সাপ্তাহিক ছুটিসহ পাওনা ছুটি থেকে কাটা হবে",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "শুধু আপনার নেওয়া দুটি ছুটির দিনের মাঝে পড়া দিনগুলোই এতে ধরা হয়। নিশ্চিত না হলে আপনার প্রতিষ্ঠানে জেনে নিন।",
   "Counted as leave": "ছুটি হিসেবে গণ্য",
   "Leave days that fall on holidays or weekends: {n}.": "এই ছুটির দিনগুলোর মধ্যে {n} দিন সরকারি বা সাপ্তাহিক ছুটিতে পড়েছে।",
@@ -307,7 +303,15 @@
   "Later": "পরে",
   "Could not check for updates. Check your connection and try again.": "আপডেট দেখা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।",
   "Updating keeps your leaves and settings.": "আপডেট করলে আপনার ছুটি ও সেটিংস থেকে যায়।",
-  "Get the new version": "নতুন সংস্করণ নিন"
+  "Get the new version": "নতুন সংস্করণ নিন",
+  "How each type is counted": "কোন ছুটি কীভাবে গোনা হয়",
+  "Working days": "কর্মদিবস",
+  "Working days + holidays": "কর্মদিবস + সরকারি ছুটি",
+  "Calendar days": "ক্যালেন্ডারের সব দিন",
+  "View this project on GitHub": "GitHub-এ এই প্রকল্প দেখুন",
+  "Download the Android app (APK)": "অ্যান্ড্রয়েড অ্যাপ (APK) ডাউনলোড করুন",
+  "File saved": "ফাইল সংরক্ষিত হয়েছে",
+  "Could not save the file": "ফাইল সংরক্ষণ করা যায়নি"
  },
  "units": {
   "day": "{n} দিন",

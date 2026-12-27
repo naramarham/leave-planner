@@ -226,10 +226,6 @@
   "Downloading…": "İndiriliyor…",
   "Language added: {x}": "Dil eklendi: {x}",
   "Could not download the language. Check your connection and try again.": "Dil indirilemedi. Bağlantınızı kontrol edip yeniden deneyin.",
-  "Public holidays during your leave": "İzninize denk gelen resmî tatiller",
-  "Do not use leave days": "İzinden düşülmez",
-  "Use leave days": "İzinden düşülür",
-  "Use leave days, and so do weekends": "Hafta sonlarıyla birlikte izinden düşülür",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "Bu ayar yalnızca iki izin gününüzün arasında kalan günler için geçerlidir. Emin değilseniz işvereninize sorun.",
   "Counted as leave": "İzinden sayılır",
   "Leave days that fall on holidays or weekends: {n}.": "Bu izin günlerinin {n} tanesi resmî tatile veya hafta sonuna denk geliyor.",
@@ -307,7 +303,15 @@
   "Later": "Daha sonra",
   "Could not check for updates. Check your connection and try again.": "Güncellemeler denetlenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "Updating keeps your leaves and settings.": "Güncelleme izinlerinizi ve ayarlarınızı korur.",
-  "Get the new version": "Yeni sürümü al"
+  "Get the new version": "Yeni sürümü al",
+  "How each type is counted": "Her tür nasıl sayılır",
+  "Working days": "İş günleri",
+  "Working days + holidays": "İş günleri + tatiller",
+  "Calendar days": "Takvim günleri",
+  "View this project on GitHub": "Bu projeyi GitHub’da görüntüle",
+  "Download the Android app (APK)": "Android uygulamasını indir (APK)",
+  "File saved": "Dosya kaydedildi",
+  "Could not save the file": "Dosya kaydedilemedi"
  },
  "units": {
   "day": "{n} gün",

@@ -226,10 +226,6 @@
   "Downloading…": "ダウンロード中…",
   "Language added: {x}": "言語を追加しました：{x}",
   "Could not download the language. Check your connection and try again.": "言語をダウンロードできませんでした。接続を確認して、もう一度お試しください。",
-  "Public holidays during your leave": "休暇中の祝日",
-  "Do not use leave days": "休暇日数を使わない",
-  "Use leave days": "休暇日数を使う",
-  "Use leave days, and so do weekends": "祝日も週末も休暇日数を使う",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "対象になるのは、休暇と休暇の間にある日だけです。わからない場合は勤務先に確認してください。",
   "Counted as leave": "休暇として計算",
   "Leave days that fall on holidays or weekends: {n}.": "このうち{n}日は祝日または週末にあたります。",
@@ -307,7 +303,15 @@
   "Later": "後で",
   "Could not check for updates. Check your connection and try again.": "更新を確認できませんでした。接続を確認して、もう一度お試しください。",
   "Updating keeps your leaves and settings.": "更新しても、休暇と設定はそのまま残ります。",
-  "Get the new version": "新しいバージョンを入手"
+  "Get the new version": "新しいバージョンを入手",
+  "How each type is counted": "種類ごとの数え方",
+  "Working days": "勤務日のみ",
+  "Working days + holidays": "勤務日と祝日",
+  "Calendar days": "暦日",
+  "View this project on GitHub": "GitHubでプロジェクトを見る",
+  "Download the Android app (APK)": "Androidアプリ（APK）をダウンロード",
+  "File saved": "ファイルを保存しました",
+  "Could not save the file": "ファイルを保存できませんでした"
  },
  "units": {
   "day": "{n}日",

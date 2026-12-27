@@ -226,10 +226,6 @@
   "Downloading…": "Скачивание…",
   "Language added: {x}": "Язык добавлен: {x}",
   "Could not download the language. Check your connection and try again.": "Не удалось скачать язык. Проверьте подключение и попробуйте ещё раз.",
-  "Public holidays during your leave": "Праздники во время отпуска",
-  "Do not use leave days": "Не расходуют дни отпуска",
-  "Use leave days": "Расходуют дни отпуска",
-  "Use leave days, and so do weekends": "Расходуют дни отпуска, выходные тоже",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "Учитываются только дни между двумя днями вашего отпуска. Если не уверены, уточните у работодателя.",
   "Counted as leave": "Считается отпуском",
   "Leave days that fall on holidays or weekends: {n}.": "Из них на праздники или выходные приходится: {n}.",
@@ -307,7 +303,15 @@
   "Later": "Позже",
   "Could not check for updates. Check your connection and try again.": "Не удалось проверить обновления. Проверьте подключение и повторите попытку.",
   "Updating keeps your leaves and settings.": "При обновлении отпуска и настройки сохраняются.",
-  "Get the new version": "Получить новую версию"
+  "Get the new version": "Получить новую версию",
+  "How each type is counted": "Как считается каждый вид",
+  "Working days": "Рабочие дни",
+  "Working days + holidays": "Рабочие + праздники",
+  "Calendar days": "Календарные дни",
+  "View this project on GitHub": "Открыть проект на GitHub",
+  "Download the Android app (APK)": "Скачать приложение для Android (APK)",
+  "File saved": "Файл сохранён",
+  "Could not save the file": "Не удалось сохранить файл"
  },
  "units": {
   "day": {

@@ -226,10 +226,6 @@
   "Downloading…": "Téléchargement…",
   "Language added: {x}": "Langue ajoutée : {x}",
   "Could not download the language. Check your connection and try again.": "Impossible de télécharger la langue. Vérifiez votre connexion et réessayez.",
-  "Public holidays during your leave": "Jours fériés pendant vos congés",
-  "Do not use leave days": "Non décomptés des congés",
-  "Use leave days": "Décomptés des congés",
-  "Use leave days, and so do weekends": "Décomptés des congés, week-ends compris",
   "This only counts days that fall between two of your leave days. Ask your employer if you are not sure.": "Seuls les jours situés entre deux de vos jours de congé sont concernés. En cas de doute, demandez à votre employeur.",
   "Counted as leave": "Décompté des congés",
   "Leave days that fall on holidays or weekends: {n}.": "Dont {n} sur des jours fériés ou des week-ends.",
@@ -307,7 +303,15 @@
   "Later": "Plus tard",
   "Could not check for updates. Check your connection and try again.": "Impossible de rechercher des mises à jour. Vérifiez votre connexion et réessayez.",
   "Updating keeps your leaves and settings.": "La mise à jour conserve vos congés et vos réglages.",
-  "Get the new version": "Obtenir la nouvelle version"
+  "Get the new version": "Obtenir la nouvelle version",
+  "How each type is counted": "Mode de calcul par type",
+  "Working days": "Jours ouvrés",
+  "Working days + holidays": "Jours ouvrés + fériés",
+  "Calendar days": "Jours calendaires",
+  "View this project on GitHub": "Voir ce projet sur GitHub",
+  "Download the Android app (APK)": "Télécharger l’application Android (APK)",
+  "File saved": "Fichier enregistré",
+  "Could not save the file": "Impossible d’enregistrer le fichier"
  },
  "units": {
   "day": {
