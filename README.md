@@ -9,15 +9,13 @@
 
 <br><br>
 
-[![Website](https://img.shields.io/website?url=https%3A%2F%2Fnaramarham.github.io%2Fleave-planner%2F&up_message=online&label=website&style=flat-square)](https://naramarham.github.io/leave-planner/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-2563EB?style=flat-square)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/naramarham/leave-planner?style=flat-square)](https://github.com/naramarham/leave-planner/commits)
-[![Stars](https://img.shields.io/github/stars/naramarham/leave-planner?style=flat-square)](https://github.com/naramarham/leave-planner/stargazers)
-[![Issues](https://img.shields.io/github/issues/naramarham/leave-planner?style=flat-square)](https://github.com/naramarham/leave-planner/issues)
-[![Contributors](https://img.shields.io/github/contributors/naramarham/leave-planner?style=flat-square)](https://github.com/naramarham/leave-planner/graphs/contributors)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-22C55E?style=flat-square)](CONTRIBUTING.md)
-![Dependencies: none](https://img.shields.io/badge/dependencies-none-F59E0B?style=flat-square)
-![Works offline](https://img.shields.io/badge/works-offline-0D9488?style=flat-square)
+[![Website: live](assets/badges/website.svg)](https://naramarham.github.io/leave-planner/)
+[![License: MIT](assets/badges/license.svg)](LICENSE)
+[![Countries: 10](assets/badges/countries.svg)](#countries)
+[![Languages: 16](assets/badges/languages.svg)](#languages)
+[![Works offline](assets/badges/offline.svg)](#features)
+[![Ads: none](assets/badges/ads.svg)](#privacy)
+[![PRs welcome](assets/badges/prs.svg)](CONTRIBUTING.md)
 
 ### [Open the app](https://naramarham.github.io/leave-planner/)
 
