@@ -54,7 +54,11 @@ No account setup required.
 | **Ten countries** | National and Islamic holidays, with each country's usual weekend |
 | **Five leave types** | Annual, casual, sick, maternity and paternity, with a separate balance for each year |
 | **Your employer's rules** | For each leave type, count working days, working days + holidays, or calendar days |
-| **Carry over** | Set how many unused days your employer lets you take into next year |
+| **Carry over** | Set how many unused days your employer lets you take into next year, and when they expire |
+| **Tracker** | Keep a list of leave you are thinking about, and follow each break from applied to approved |
+| **Manager replies** | Your manager opens your link, then approves or comments. No account needed |
+| **Team view** | Managers can ask a group for their dates and see who is away on each day |
+| **Reminders** | Before a break you have not applied for, and before unused days are lost |
 | **Honest dates** | Holidays that depend on moon sighting are marked as tentative |
 | **Year view** | All 12 months, holidays and breaks on one page |
 | **Easy sharing** | Link, PNG, HTML, plain text, or a calendar file for Google Calendar, Outlook and Apple Calendar |
@@ -149,7 +153,8 @@ See the [APK guide](docs/APK-GUIDE.md).
 - **No ads and no analytics**, on the website or in the Android app.
 - The Android app asks for one permission, internet access. Its source code is in [`android/`](android/).
 - To check for updates and download languages, the app contacts **GitHub Pages**. It never sends your plan.
-- A **shared link** contains your leave dates and leave types, but not your balances. Anyone who has the link can read it.
+- **Manager replies and team dates** travel only inside the links people send each other. A manager's list stays on the manager's device.
+- A **shared link** contains your leave dates and leave types, any reasons you wrote, and your name if you entered one. It does not contain your balances. Anyone who has the link can read it.
 - Clearing your browser's site data deletes your plan, so keep a backup from **Settings**.
 
 ## Built with

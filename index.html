@@ -283,6 +283,15 @@
   @media (max-width:350px) { html:not([lang="en"]) .day .t { font-size:7.5px; } html[lang="ru"] .day .t { font-size:6.5px; } }
 
   .upd { margin-bottom:14px; border-color:var(--blue); } .upd .actions { margin-top:12px; }
+  .fi { width:100%; min-height:44px; padding:10px 12px; border:1.5px solid var(--border); border-radius:12px; background:var(--card); color:var(--ink); font:inherit; font-size:16px; }
+  textarea.fi { resize:vertical; } .fi:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .two2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .two2 > div { min-width:0; } @media (max-width:350px) { .two2 { grid-template-columns:1fr; } }
+  .quote { margin-top:10px; padding:10px 12px; border-inline-start:3px solid var(--blue); background:var(--soft); border-radius:8px; font-size:13px; overflow-wrap:anywhere; white-space:pre-wrap; }
+  .tk { padding:12px 0; border-bottom:1px solid var(--border); } .tk:last-child { border-bottom:0; } .tk b { font-size:14px; } .tk small { display:block; color:var(--muted); font-size:12px; margin:2px 0 8px; overflow-wrap:anywhere; }
+  #wList:not(:empty) { margin-bottom:14px; } #tkList .none, #wList .none { margin:0; }
+  .rem { display:block; padding:9px 0; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .tgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:12px; } .tgrid div { min-height:42px; border-radius:9px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; }
+  .tgrid .o { opacity:.5; } .tgrid .n1 { background:var(--blue); color:#fff; opacity:1; } .tgrid .n2 { background:var(--danger); color:#fff; opacity:1; } .tgrid small { font-size:10px; font-weight:700; }
   .links a { display:block; padding:10px 0; color:var(--blue); font-weight:700; font-size:13px; }
   .links a[hidden] { display:none; }
   .packs { display:flex; flex-wrap:wrap; gap:8px; }
@@ -353,10 +362,19 @@
         <button class="btn" id="hB"></button>
       </div>
     </div>
+    <div class="card" id="askCard" hidden>
+      <h2>Leave request</h2>
+      <p id="askTxt" class="note" style="margin-top:0"></p><p id="askMsg" class="quote" hidden></p>
+      <div class="field"><label class="f" for="askName">Your name</label><input class="fi" id="askName" maxlength="60"></div>
+      <div class="actions"><button class="btn primary" id="askGo">Share my dates</button><button class="btn" id="askNo">Dismiss</button></div>
+    </div>
+    <div class="card" id="remCard" hidden><h2>Reminders</h2><div id="remList"></div></div>
     <div class="card nexth" id="nextHol"></div>
     <div class="card rows" id="homeRows">
       <a href="#/year"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span><b>Year at a glance</b><small id="hrYear"></small></span></a>
       <a href="#/settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b>Leave balances and country</b><small id="hrSet"></small></span></a>
+      <a href="#/tracker" id="hrTk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span><b>Tracker</b><small>Follow each leave from idea to approval.</small></span></a>
+      <a href="#/team" id="hrTm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.700a3.500 3.500 0 0 1 0 6.600M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg><span><b>Team</b><small>For managers: collect your team's dates and see who is away.</small></span></a>
       <a href="#/settings" id="hrBk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span><b>Back up your plan</b><small id="hrBkS"></small></span></a>
     </div>
   </section>
@@ -438,6 +456,16 @@
       <p class="line" id="sumLine"></p>
       <div class="strip" id="strip"></div>
       <p class="warn" id="warn" hidden></p>
+      <p class="quote" id="noteOut" hidden></p>
+      <div class="field" id="noteBox"><label class="f" for="noteIn">Why you need this leave (optional)</label><input class="fi" id="noteIn" maxlength="300"><p class="hint">The reason is included when you share, copy or download this plan as a link, text, HTML or calendar file.</p></div>
+    </div>
+    <div class="card" id="replyCard" hidden>
+      <h2>Reply to this plan</h2>
+      <div id="rpBreaks"></div>
+      <div class="field"><label class="f" for="rpN">Comment (optional)</label><textarea class="fi" id="rpN" rows="3" maxlength="500"></textarea></div>
+      <div class="field"><label class="f" for="rpU">Your name</label><input class="fi" id="rpU" maxlength="60"></div>
+      <div class="actions"><button class="btn primary" id="rpGo">Send reply</button><button class="btn" id="rpTeam">Add to team</button></div>
+      <p class="hint">Your reply is a link. Send it back to the person who shared this plan.</p>
     </div>
     <div class="card">
       <h2>Send it</h2>
@@ -458,6 +486,58 @@
         <button class="btn" id="bFmtIcs">Calendar file</button>
       </div>
       <p class="hint" id="scopeHint"></p>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="view" id="v-tracker" tabindex="-1" hidden>
+    <div><div class="vh">Tracker</div><p class="vs">Follow each leave from idea to approval.</p></div>
+    <div class="card"><h2>Your marked breaks</h2><div id="tkList"></div></div>
+    <div class="card">
+      <h2>Thinking about it</h2>
+      <div id="wList"></div>
+      <div class="two2"><div><label class="f" for="wA">From</label><input class="fi" type="date" id="wA"></div><div><label class="f" for="wB">To</label><input class="fi" type="date" id="wB"></div></div>
+      <div class="field"><label class="f" for="wType">Leave type to use</label><select id="wType"></select></div>
+      <div class="field"><label class="f" for="wN">Note (optional)</label><input class="fi" id="wN" maxlength="300"></div>
+      <div class="actions"><button class="btn primary" id="wAdd">Add to list</button></div>
+    </div>
+    <div class="card">
+      <h2>Add a reply</h2>
+      <label class="f" for="rpText">Paste the link your manager sent back</label>
+      <textarea class="fi" id="rpText" rows="3"></textarea>
+      <div class="actions"><button class="btn" id="rpAdd">Add reply</button></div>
+    </div>
+    <div class="card">
+      <h2>Reminders</h2>
+      <label class="f" for="selRem">Remind me to apply</label><select id="selRem"></select>
+      <p class="hint">Reminders show on Home when you open the app. For an alert on your phone, add them to its calendar.</p>
+      <div class="actions"><button class="btn" id="remCal">Add to phone calendar</button></div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="view" id="v-team" tabindex="-1" hidden>
+    <div><div class="vh">Team</div><p class="vs">For managers: collect your team's dates and see who is away.</p></div>
+    <div class="card">
+      <h2>Who is away</h2>
+      <div class="calhead"><button class="nav" id="tPrev" aria-label="Previous month">‹</button><b class="title" id="tTitle" style="font-size:18px"></b><button class="nav" id="tNext" aria-label="Next month">›</button></div>
+      <div class="wds" id="tWds"></div><div class="tgrid" id="tGrid"></div>
+      <div id="tList"></div>
+    </div>
+    <div class="card">
+      <h2>Ask your team</h2>
+      <label class="f" for="qName">Your name</label><input class="fi" id="qName" maxlength="60">
+      <div class="two2 field"><div><label class="f" for="qA">From</label><input class="fi" type="date" id="qA"></div><div><label class="f" for="qB">To</label><input class="fi" type="date" id="qB"></div></div>
+      <div class="field"><label class="f" for="qM">Message (optional)</label><input class="fi" id="qM" maxlength="500"></div>
+      <div class="actions"><button class="btn primary" id="qGo">Share request</button></div>
+      <p class="hint">Send this link by email or in your group. Each person marks their days and sends a link back to you.</p>
+    </div>
+    <div class="card">
+      <h2>Add team dates</h2>
+      <label class="f" for="tText">Paste one or more links your team sent back</label>
+      <textarea class="fi" id="tText" rows="3"></textarea>
+      <div class="actions"><button class="btn" id="tAdd">Add to team</button></div>
+      <p class="hint">Team dates stay on this device. Nothing is sent to a server.</p>
     </div>
   </section>
 
@@ -488,6 +568,7 @@
       <h2>Carry over to next year</h2>
       <p class="hint" style="margin:0 0 12px">The most unused days your employer lets you take into the next year. Leave it at 0 if unused days are lost.</p>
       <div class="bal" id="carry"></div>
+      <div class="field"><label class="f" for="selExp">Last day to use carried days</label><select id="selExp"></select></div>
     </div>
     <div class="card">
       <h2>Country and week</h2>
@@ -574,11 +655,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.1.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.2.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 3, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 4, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -826,6 +907,75 @@
     "Could not check for updates. Check your connection and try again.": ["اپ ڈیٹ چیک نہیں ہو سکی۔ اپنا انٹرنیٹ دیکھیں اور دوبارہ کوشش کریں۔","تعذر التحقق من التحديثات. تحقق من اتصالك وحاول مرة أخرى.","无法检查更新。请检查网络连接后重试。","अपडेट की जाँच नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।","No se pudieron buscar actualizaciones. Revisa tu conexión e inténtalo de nuevo."],
     "Updating keeps your leaves and settings.": ["اپ ڈیٹ کرنے سے آپ کی چھٹیاں اور ترتیبات محفوظ رہتی ہیں۔","يحافظ التحديث على إجازاتك وإعداداتك.","更新会保留您的休假和设置。","अपडेट करने पर आपकी छुट्टियाँ और सेटिंग्स बनी रहती हैं।","Al actualizar se conservan tus días y ajustes."],
     "Get the new version": ["نیا ورژن حاصل کریں","احصل على الإصدار الجديد","获取新版本","नया वर्शन पाएँ","Obtener la nueva versión"],
+    "use {n} by {d}": ["{n} کو {d} تک استعمال کریں","استخدم {n} قبل نهاية {d}","其中{n}天须在{d}前使用","{n} को {d} तक इस्तेमाल करें","usa {n} hasta el {d}"],
+    "Reason": ["وجہ","السبب","原因","कारण","Motivo"],
+    "No expiry date": ["کوئی آخری تاریخ نہیں","بلا تاريخ انتهاء","无到期日","कोई अंतिम तारीख नहीं","Sin fecha de caducidad"],
+    "{d} before": ["{d} پہلے","قبل {d}","提前{d}","{d} पहले","{d} antes"],
+    "{l} from {y} must be used by {d}.": ["{y} کی {l} {d} تک استعمال کرنا ضروری ہیں۔","يجب استخدام {l} من {y} حتى {d}.","{y}年结转的{l}须在{d}前使用。","{y} की {l} {d} तक इस्तेमाल करनी होंगी।","Debes usar {l} de {y} hasta el {d}."],
+    "You have not applied for {r} yet. It starts {w}.": ["آپ نے ابھی {r} کے لیے درخواست نہیں دی۔ یہ {w} شروع ہو گی۔","لم تقدّم بعد طلب إجازة {r}. تبدأ {w}.","您还没有申请{r}的休假，{w}开始。","आपने अभी {r} के लिए आवेदन नहीं किया है। यह {w} शुरू होगी।","Aún no has solicitado {r}. Empieza {w}."],
+    "{l} will be lost after {d}.": ["{l} {d} کے بعد ضائع ہو جائیں گی۔","ستضيع {l} بعد {d}.","{l}将在{d}后作废。","{l} {d} के बाद खत्म हो जाएँगी।","Perderás {l} después del {d}."],
+    "{x} asks which leave you plan between {a} and {b}. Mark your days, then share them.": ["{x} جاننا چاہتے ہیں کہ آپ {a} سے {b} کے درمیان کون سی چھٹیاں لیں گے۔ اپنے دن نشان زد کریں، پھر شیئر کریں۔","يسأل {x} عن الإجازات التي تخطط لها بين {a} و{b}. حدّد أيامك ثم شاركها.","{x}想了解您在{a}至{b}之间的休假计划。请标记日期，然后分享。","{x} जानना चाहते हैं कि आप {a} और {b} के बीच कौन सी छुट्टियाँ लेंगे। अपने दिन चुनें, फिर साझा करें।","{x} pregunta qué permisos planeas entre el {a} y el {b}. Marca tus días y compártelos."],
+    "Your manager": ["آپ کے مینیجر","مديرك","您的经理","आपके मैनेजर","Tu responsable"],
+    "Reply to this plan": ["اس پلان کا جواب دیں","الرد على هذه الخطة","回复此计划","इस योजना का जवाब दें","Responder a este plan"],
+    "Status": ["حیثیت","الحالة","状态","स्थिति","Estado"],
+    "The dates changed after the last answer, so check it again.": ["پچھلے جواب کے بعد تاریخیں بدل گئی ہیں، اس لیے دوبارہ پوچھ لیں۔","تغيّرت التواريخ بعد آخر رد، لذا تحقق مرة أخرى.","上次回复后日期有变动，请重新确认。","पिछले जवाब के बाद तारीखें बदल गई हैं, इसलिए दोबारा पूछ लें।","Las fechas cambiaron después de la última respuesta. Vuelve a consultarlo."],
+    "Mark on calendar": ["کیلنڈر پر نشان لگائیں","تحديد في التقويم","标记到日历","कैलेंडर पर लगाएँ","Marcar en el calendario"],
+    "Remove": ["ہٹائیں","إزالة","移除","हटाएँ","Quitar"],
+    "Check the dates": ["تاریخیں چیک کریں","تحقق من التواريخ","请检查日期","तारीखें जाँचें","Revisa las fechas"],
+    "Added to your list": ["آپ کی فہرست میں شامل ہو گیا","أضيف إلى قائمتك","已加入列表","आपकी सूची में जोड़ा गया","Añadido a tu lista"],
+    "Removed": ["ہٹا دیا گیا","تمت الإزالة","已移除","हटाया गया","Quitado"],
+    "Nothing to remind you about yet": ["ابھی یاد دلانے کے لیے کچھ نہیں","لا يوجد ما نذكّرك به بعد","暂时没有需要提醒的内容","अभी याद दिलाने के लिए कुछ नहीं है","Aún no hay nada que recordarte"],
+    "Open the downloaded file to add the reminders": ["یاد دہانیاں شامل کرنے کے لیے ڈاؤن لوڈ کی گئی فائل کھولیں","افتح الملف الذي تم تنزيله لإضافة التذكيرات","打开下载的文件即可添加提醒","रिमाइंडर जोड़ने के लिए डाउनलोड की गई फ़ाइल खोलें","Abre el archivo descargado para añadir los recordatorios"],
+    "Enter your name first": ["پہلے اپنا نام لکھیں","أدخل اسمك أولًا","请先输入您的姓名","पहले अपना नाम लिखें","Escribe primero tu nombre"],
+    "There are no team dates in that text": ["اس متن میں ٹیم کی کوئی تاریخ نہیں","لا توجد تواريخ فريق في هذا النص","这段文字中没有团队日期","इस टेक्स्ट में टीम की कोई तारीख नहीं है","No hay fechas del equipo en ese texto"],
+    "People added: {n}": ["شامل کیے گئے افراد: {n}","الأشخاص المضافون: {n}","已添加人数：{n}","जोड़े गए लोग: {n}","Personas añadidas: {n}"],
+    "Mark your days in that period first": ["پہلے اس مدت میں اپنے دن نشان زد کریں","حدّد أيامك في تلك الفترة أولًا","请先标记该期间的休假日","पहले उस अवधि में अपने दिन चुनें","Marca primero tus días en ese periodo"],
+    "Not away this month": ["اس مہینے کوئی چھٹی نہیں","غير غائب هذا الشهر","本月不休假","इस महीने छुट्टी पर नहीं","No se ausenta este mes"],
+    "No team dates yet.": ["ابھی ٹیم کی کوئی تاریخ نہیں۔","لا توجد تواريخ للفريق بعد.","还没有团队日期。","अभी टीम की कोई तारीख नहीं है।","Aún no hay fechas del equipo."],
+    "There is no reply in that text": ["اس متن میں کوئی جواب نہیں","لا يوجد رد في هذا النص","这段文字中没有回复","इस टेक्स्ट में कोई जवाब नहीं है","No hay ninguna respuesta en ese texto"],
+    "Reply added to your tracker": ["جواب آپ کے ٹریکر میں شامل ہو گیا","أضيف الرد إلى المتابعة","回复已加入跟踪列表","जवाब आपके ट्रैकर में जोड़ा गया","Respuesta añadida al seguimiento"],
+    "Not applied yet": ["ابھی درخواست نہیں دی","لم يُقدَّم الطلب بعد","尚未申请","अभी आवेदन नहीं किया","Sin solicitar"],
+    "Applied": ["درخواست دے دی","تم تقديم الطلب","已申请","आवेदन किया","Solicitado"],
+    "Approved": ["منظور","تمت الموافقة","已批准","मंज़ूर","Aprobado"],
+    "Needs discussion": ["بات چیت درکار","يحتاج إلى نقاش","需要讨论","चर्चा ज़रूरी","Hay que hablarlo"],
+    "Not approved": ["نامنظور","لم تتم الموافقة","未批准","नामंज़ूर","No aprobado"],
+    "That reply is for dates you have changed or removed": ["یہ جواب ان تاریخوں کے لیے ہے جو آپ بدل یا ہٹا چکے ہیں","هذا الرد يخص تواريخ غيّرتها أو أزلتها","该回复对应的日期已被您更改或移除","यह जवाब उन तारीखों के लिए है जिन्हें आपने बदल या हटा दिया है","Esa respuesta es para fechas que has cambiado o quitado"],
+    "Leave request": ["چھٹیوں کی معلومات کی درخواست","طلب معرفة الإجازات","休假计划征询","छुट्टियों की जानकारी का अनुरोध","Consulta de permisos"],
+    "Your name": ["آپ کا نام","اسمك","您的姓名","आपका नाम","Tu nombre"],
+    "Share my dates": ["میری تاریخیں شیئر کریں","مشاركة تواريخي","分享我的日期","मेरी तारीखें साझा करें","Compartir mis fechas"],
+    "Dismiss": ["بند کریں","تجاهل","忽略","बंद करें","Descartar"],
+    "Reminders": ["یاد دہانیاں","التذكيرات","提醒","रिमाइंडर","Recordatorios"],
+    "Tracker": ["ٹریکر","المتابعة","跟踪","ट्रैकर","Seguimiento"],
+    "Follow each leave from idea to approval.": ["ہر چھٹی کو خیال سے منظوری تک دیکھیں۔","تابع كل إجازة من الفكرة إلى الموافقة.","从想法到批准，跟踪每次休假。","हर छुट्टी को विचार से मंज़ूरी तक देखें।","Sigue cada permiso desde la idea hasta la aprobación."],
+    "Team": ["ٹیم","الفريق","团队","टीम","Equipo"],
+    "For managers: collect your team's dates and see who is away.": ["مینیجرز کے لیے: ٹیم کی تاریخیں جمع کریں اور دیکھیں کون چھٹی پر ہے۔","للمديرين: اجمع تواريخ فريقك واعرف من سيكون غائبًا.","供经理使用：收集团队的休假日期，查看谁不在。","मैनेजरों के लिए: टीम की तारीखें इकट्ठा करें और देखें कौन छुट्टी पर है।","Para responsables: reúne las fechas de tu equipo y mira quién se ausenta."],
+    "Why you need this leave (optional)": ["آپ کو یہ چھٹی کیوں چاہیے (اختیاری)","لماذا تحتاج إلى هذه الإجازة (اختياري)","您为什么需要这次休假（可选）","आपको यह छुट्टी क्यों चाहिए (वैकल्पिक)","Por qué necesitas este permiso (opcional)"],
+    "The reason is included when you share, copy or download this plan as a link, text, HTML or calendar file.": ["جب آپ یہ پلان لنک، متن، HTML یا کیلنڈر فائل کے طور پر شیئر، کاپی یا ڈاؤن لوڈ کرتے ہیں تو وجہ بھی شامل ہوتی ہے۔","يُدرج السبب عند مشاركة هذه الخطة أو نسخها أو تنزيلها كرابط أو نص أو HTML أو ملف تقويم.","以链接、文字、HTML或日历文件分享、复制或下载此计划时，会包含该原因。","जब आप यह योजना लिंक, टेक्स्ट, HTML या कैलेंडर फ़ाइल के रूप में साझा, कॉपी या डाउनलोड करते हैं, तो कारण भी शामिल होता है।","El motivo se incluye al compartir, copiar o descargar este plan como enlace, texto, HTML o archivo de calendario."],
+    "Comment (optional)": ["تبصرہ (اختیاری)","تعليق (اختياري)","留言（可选）","टिप्पणी (वैकल्पिक)","Comentario (opcional)"],
+    "Send reply": ["جواب بھیجیں","إرسال الرد","发送回复","जवाब भेजें","Enviar respuesta"],
+    "Add to team": ["ٹیم میں شامل کریں","إضافة إلى الفريق","加入团队","टीम में जोड़ें","Añadir al equipo"],
+    "Your reply is a link. Send it back to the person who shared this plan.": ["آپ کا جواب ایک لنک ہے۔ اسے اس شخص کو واپس بھیجیں جس نے یہ پلان شیئر کیا۔","ردك عبارة عن رابط. أرسله إلى الشخص الذي شارك هذه الخطة.","您的回复是一个链接，请发回给分享此计划的人。","आपका जवाब एक लिंक है। इसे उस व्यक्ति को वापस भेजें जिसने यह योजना साझा की।","Tu respuesta es un enlace. Envíalo a la persona que compartió este plan."],
+    "Your marked breaks": ["آپ کی نشان زد چھٹیاں","إجازاتك المحددة","已标记的假期","आपकी चुनी हुई छुट्टियाँ","Tus descansos marcados"],
+    "Thinking about it": ["زیرِ غور","قيد التفكير","考虑中","विचाराधीन","En estudio"],
+    "From": ["سے","من","开始日期","से","Desde"],
+    "To": ["تک","إلى","结束日期","तक","Hasta"],
+    "Note (optional)": ["نوٹ (اختیاری)","ملاحظة (اختياري)","备注（可选）","नोट (वैकल्पिक)","Nota (opcional)"],
+    "Add to list": ["فہرست میں شامل کریں","إضافة إلى القائمة","加入列表","सूची में जोड़ें","Añadir a la lista"],
+    "Add a reply": ["جواب شامل کریں","إضافة رد","添加回复","जवाब जोड़ें","Añadir una respuesta"],
+    "Paste the link your manager sent back": ["وہ لنک یہاں پیسٹ کریں جو آپ کے مینیجر نے واپس بھیجا","الصق الرابط الذي أرسله مديرك","粘贴经理发回的链接","आपके मैनेजर ने जो लिंक भेजा है उसे यहाँ पेस्ट करें","Pega el enlace que te envió tu responsable"],
+    "Add reply": ["جواب شامل کریں","إضافة الرد","添加回复","जवाब जोड़ें","Añadir respuesta"],
+    "Remind me to apply": ["درخواست دینا یاد دلائیں","ذكّرني بتقديم الطلب","提醒我申请","आवेदन करना याद दिलाएँ","Recordarme la solicitud"],
+    "Reminders show on Home when you open the app. For an alert on your phone, add them to its calendar.": ["یاد دہانیاں ایپ کھولنے پر ہوم پر نظر آتی ہیں۔ فون پر الرٹ کے لیے انہیں فون کے کیلنڈر میں شامل کریں۔","تظهر التذكيرات في الصفحة الرئيسية عند فتح التطبيق. للحصول على تنبيه على هاتفك، أضفها إلى تقويمه.","打开应用时，提醒会显示在首页。如需手机提示，请将其添加到手机日历。","ऐप खोलने पर रिमाइंडर होम पर दिखते हैं। फ़ोन पर अलर्ट के लिए उन्हें फ़ोन के कैलेंडर में जोड़ें।","Los recordatorios aparecen en Inicio al abrir la aplicación. Para recibir un aviso en el móvil, añádelos a su calendario."],
+    "Add to phone calendar": ["فون کیلنڈر میں شامل کریں","إضافة إلى تقويم الهاتف","添加到手机日历","फ़ोन कैलेंडर में जोड़ें","Añadir al calendario del móvil"],
+    "Who is away": ["کون چھٹی پر ہے","من سيكون غائبًا","谁不在","कौन छुट्टी पर है","Quién se ausenta"],
+    "Ask your team": ["اپنی ٹیم سے پوچھیں","اسأل فريقك","询问团队","अपनी टीम से पूछें","Pregunta a tu equipo"],
+    "Message (optional)": ["پیغام (اختیاری)","رسالة (اختياري)","留言内容（可选）","संदेश (वैकल्पिक)","Mensaje (opcional)"],
+    "Share request": ["درخواست شیئر کریں","مشاركة الطلب","分享征询","अनुरोध साझा करें","Compartir consulta"],
+    "Send this link by email or in your group. Each person marks their days and sends a link back to you.": ["یہ لنک ای میل یا اپنے گروپ میں بھیجیں۔ ہر شخص اپنے دن نشان زد کر کے آپ کو ایک لنک واپس بھیجے گا۔","أرسل هذا الرابط بالبريد الإلكتروني أو في مجموعتك. يحدد كل شخص أيامه ثم يرسل إليك رابطًا.","通过电子邮件或群聊发送此链接。每个人标记自己的日期后，会发回一个链接给您。","यह लिंक ईमेल या अपने ग्रुप में भेजें। हर व्यक्ति अपने दिन चुनकर आपको एक लिंक वापस भेजेगा।","Envía este enlace por correo o en tu grupo. Cada persona marca sus días y te devuelve un enlace."],
+    "Add team dates": ["ٹیم کی تاریخیں شامل کریں","إضافة تواريخ الفريق","添加团队日期","टीम की तारीखें जोड़ें","Añadir fechas del equipo"],
+    "Paste one or more links your team sent back": ["ٹیم کے بھیجے ہوئے ایک یا زیادہ لنک یہاں پیسٹ کریں","الصق رابطًا أو أكثر مما أرسله فريقك","粘贴团队发回的一个或多个链接","टीम के भेजे एक या ज़्यादा लिंक यहाँ पेस्ट करें","Pega uno o más enlaces que te envió tu equipo"],
+    "Team dates stay on this device. Nothing is sent to a server.": ["ٹیم کی تاریخیں اسی ڈیوائس پر رہتی ہیں۔ کسی سرور کو کچھ نہیں بھیجا جاتا۔","تبقى تواريخ الفريق على هذا الجهاز. لا يُرسل أي شيء إلى خادم.","团队日期只保存在此设备上，不会发送到服务器。","टीम की तारीखें इसी डिवाइस पर रहती हैं। किसी सर्वर को कुछ नहीं भेजा जाता।","Las fechas del equipo se quedan en este dispositivo. No se envía nada a ningún servidor."],
+    "Last day to use carried days": ["منتقل شدہ چھٹیاں استعمال کرنے کا آخری دن","آخر يوم لاستخدام الأيام المرحّلة","结转假期的最后使用日","आगे लाई गई छुट्टियाँ इस्तेमाल करने का आखिरी दिन","Último día para usar los días acumulados"],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1033,12 +1183,13 @@
     year: now.getFullYear(), month: now.getMonth(),
     bals: {}, carry: {}, count: null, active: 'annual', maxDays: 7, setup: false,
     weekend: 'sat-sun', offset: 1, mode: 'tap', country: null,
-    leaves: {}, hol: {}, theme: null, lang: null
+    leaves: {}, hol: {}, theme: null, lang: null,
+    notes: {}, wish: [], carryEnd: 0, rem: 14, name: '', ask: null, team: []
   };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (saved) {
-      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
+      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','name','ask','team'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
       // older saves had a single annual count
       if (saved.setup === undefined) S.setup = true; // used the app before the setup step existed
       if (!saved.bals) S.bals = oneYear(saved.bal || { annual: typeof saved.budget === 'number' ? saved.budget : 4 }); // one balance for all years
@@ -1050,6 +1201,30 @@
   /* Balances are kept per year: { 2026: { annual: 14, ... } }. A year without its own numbers uses
      those of the closest earlier year (or the closest later one).
      S.carry is the most days of each type the employer lets people take into the next year. */
+  function good(k) { return /^20\d\d-\d\d-\d\d$/.test(k) && key(parse(k)) === k; }
+  function txt(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n) : ''; }
+  var STATUS = ['', 'applied', 'ok', 'talk', 'no'];
+  /* notes: { firstDay: { t: why, s: status, r: manager's comment, b: manager's name, k: the leave days the status is for, x: dates changed } }
+     wish:  [{ a, b, t: type, n: note }]      team: [{ n: name, l: { day: type } }]      ask: { u: who asks, a, b, m: message } */
+  function cleanExtra(o, r) { // copies the newer fields from o to r, keeping only well-formed values
+    var nt = {}, tm = [], q = o.ask;
+    Object.keys(o.notes && typeof o.notes === 'object' ? o.notes : {}).forEach(function (k) {
+      var m = o.notes[k]; if (!good(k) || !m || typeof m !== 'object') return;
+      nt[k] = { t: txt(m.t, 300), s: STATUS.indexOf(m.s) > -1 ? m.s : '', r: txt(m.r, 500), b: txt(m.b, 60), k: txt(m.k, 5000), x: !!m.x };
+    });
+    (Array.isArray(o.team) ? o.team : []).slice(0, 200).forEach(function (m) {
+      if (!m || !txt(m.n, 60)) return;
+      var l = {}; Object.keys(m.l || {}).forEach(function (k) { if (good(k) && TYPE[m.l[k]]) l[k] = m.l[k]; });
+      tm.push({ n: txt(m.n, 60), l: l });
+    });
+    r.wish = (Array.isArray(o.wish) ? o.wish : []).filter(function (w) { return w && good(w.a) && good(w.b) && w.a <= w.b; }).slice(0, 100)
+      .map(function (w) { return { a: w.a, b: w.b, t: TYPE[w.t] ? w.t : 'annual', n: txt(w.n, 300) }; });
+    r.notes = nt; r.team = tm;
+    r.carryEnd = o.carryEnd >= 1 && o.carryEnd <= 12 ? Math.floor(o.carryEnd) : 0;
+    r.rem = [0, 7, 14, 30].indexOf(o.rem) > -1 ? o.rem : 14;
+    r.name = txt(o.name, 60);
+    r.ask = q && good(q.a) && good(q.b) && q.a <= q.b ? { u: txt(q.u, 60), a: q.a, b: q.b, m: txt(q.m, 500) } : null;
+  }
   function days(v) { var n = parseInt(v, 10); return (isNaN(n) || n < 0) ? 0 : Math.min(n, 365); }
   function oneYear(b) { var o = {}; o[now.getFullYear()] = b; return o; }
   function cleanBals(o) {
@@ -1079,6 +1254,7 @@
   }
   setNames();
   S.count = cleanCount(S.count, S.leaves);
+  cleanExtra(S, S);
   if (!TYPE[S.active]) S.active = 'annual';
   if (S.maxDays !== 7 && S.maxDays !== 10) S.maxDays = 7;
   if (!S.theme) {
@@ -1091,12 +1267,14 @@
   }
   var anchor = null, selKey = null, scope = 'break', view = 'home';
 
-  var sharedView = false;
+  var sharedView = false, sharedName = '';
+  var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
   function save() {
-    if (sharedView) return; // never overwrite the viewer's own saved plan while looking at a shared one
+    if (sharedView) return; pruneNotes(); // never overwrite the viewer's own saved plan while looking at a shared one
     try {
       localStorage.setItem(STORE, JSON.stringify({
-        bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, setup: S.setup, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang
+        bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, setup: S.setup, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
+        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team
       }));
     } catch (e) {}
   }
@@ -1364,19 +1542,36 @@
     charged().forEach(function (x) { if (+x[0].slice(0, 4) === y) c[x[1]]++; });
     return c;
   }
+  function expiryOf(y) { return S.carryEnd ? key(new Date(y, S.carryEnd, 0, 12)) : ''; } // last day to use carried days
+  function addUsed(u, k, n) { // u[2027] = all days used in 2027, u['2027e'] = those up to the expiry date
+    var y = +k.slice(0, 4);
+    u[y] = (u[y] || 0) + n;
+    if (S.carryEnd && k <= expiryOf(y)) u[y + 'e'] = (u[y + 'e'] || 0) + n;
+  }
   function usedByYear(t) {
     var u = {};
-    charged().forEach(function (x) { if (x[1] === t) { var y = +x[0].slice(0, 4); u[y] = (u[y] || 0) + 1; } });
+    charged().forEach(function (x) { if (x[1] === t) addUsed(u, x[0], 1); });
     return u;
   }
   /* Days left in year y, given the days used per year. Starts at the first year with its own balance and
-     moves the unused days forward each year, up to the employer's limit. The rest is dropped. */
-  function leftOf(t, y, u) {
-    var x = Math.min.apply(null, Object.keys(S.bals).map(Number)), carry = 0;
-    if (y <= x) return balOf(t, y) - (u[y] || 0);
-    for (; x < y; x++) carry = Math.min(S.carry[t], Math.max(0, balOf(t, x) + carry - (u[x] || 0)));
-    return balOf(t, y) + carry - (u[y] || 0);
+     moves the unused days forward each year, up to the employer's limit. The rest is dropped.
+     With an expiry date, carried days only pay for leave up to that date. Returns { own, carried }. */
+  function partsOf(t, y, u) {
+    var x = Math.min(y, Math.min.apply(null, Object.keys(S.bals).map(Number))), carry = 0, p;
+    for (; ; x++) {
+      var used = u[x] || 0, bal = balOf(t, x);
+      if (!S.carryEnd) p = { own: bal + carry - used, carried: 0 };
+      else {
+        var early = u[x + 'e'] || 0;
+        p = { own: bal - Math.max(0, early - carry) - (used - early), carried: Math.max(0, carry - early) };
+      }
+      if (x === y) break;
+      carry = Math.min(S.carry[t], Math.max(0, p.own));
+    }
+    if (p.own < 0 || key(new Date()) > expiryOf(y)) p.carried = 0;
+    return p;
   }
+  function leftOf(t, y, u) { var p = partsOf(t, y, u); return p.own + p.carried; }
   function remainingOf(t, y) { return leftOf(t, y, usedByYear(t)); }
   function totalOf(t, y) { var u = usedByYear(t); return leftOf(t, y, u) + (u[y] || 0); } // the year's own days plus carried days
 
@@ -1400,14 +1595,14 @@
     var typ = S.active, avail = {}, U = usedByYear(S.active);
     charged().forEach(function (x) {
       var dt = parse(x[0]);
-      if (x[1] === typ && dt >= from && dt <= to) U[dt.getFullYear()]--;
+      if (x[1] === typ && dt >= from && dt <= to) addUsed(U, x[0], -1);
     });
     for (var yy = from.getFullYear(); yy <= addDays(to, 31).getFullYear(); yy++) avail[yy] = Math.max(0, leftOf(typ, yy, U));
     function fits(plus) { // no year may go over because of this break, also not through fewer carried days
       var u = {}, y;
       for (y in U) u[y] = U[y];
       for (y in plus) u[y] = (u[y] || 0) + plus[y];
-      return Object.keys(u).every(function (y) { return leftOf(typ, +y, u) >= 0 || (!plus[y] && leftOf(typ, +y, U) < 0); });
+      return Object.keys(u).every(function (y) { return /e$/.test(y) || leftOf(typ, +y, u) >= 0 || (!plus[y] && leftOf(typ, +y, U) < 0); });
     }
     sugMax = {}; for (var y2 = from.getFullYear(); y2 <= to.getFullYear(); y2++) sugMax[y2] = avail[y2];
     var days = [], off = [], d = from;
@@ -1424,7 +1619,7 @@
           if (used && countable(days[e], typ)) wait.push(e);
         } else {
           var over = false;
-          wait.concat(e).forEach(function (i) { var ye = days[i].getFullYear(); used++; usedY[ye] = (usedY[ye] || 0) + 1; if (usedY[ye] > avail[ye]) over = true; });
+          wait.concat(e).forEach(function (i) { var ye = days[i].getFullYear(); used++; addUsed(usedY, key(days[i]), 1); if (usedY[ye] > avail[ye]) over = true; });
           wait = [];
           if (over) break; // never spend more than that year's balance allows
         }
@@ -1490,10 +1685,10 @@
   }
   // take a copy of the plan, and get back a function that restores it
   function undoer() {
-    var c = JSON.stringify({ l: leaveSet, h: S.hol, c: S.country, w: S.weekend, o: S.offset, r: S.count });
+    var c = JSON.stringify({ l: leaveSet, h: S.hol, c: S.country, w: S.weekend, o: S.offset, r: S.count, n: S.notes, i: S.wish });
     return function () {
       var o = JSON.parse(c);
-      leaveSet = o.l; S.hol = o.h; S.country = o.c; S.weekend = o.w; S.offset = o.o; S.count = o.r;
+      leaveSet = o.l; S.hol = o.h; S.country = o.c; S.weekend = o.w; S.offset = o.o; S.count = o.r; S.notes = o.n; S.wish = o.i;
       anchor = null; resetHolidayCache(); applyCountryText(); save(); renderAll();
     };
   }
@@ -1572,7 +1767,7 @@
     // plan = the block plus one workday before and the return day after (used by the exports)
     var plan = { start: best.start, end: best.end, len: best.len, back: back, leaves: inKeys, used: inKeys.length,
                  over: over, typeOf: typeOf, extra: inKeys.filter(function (k) { return !leaveSet[k] || status(parse(k)) !== 'leave'; }).length,
-                 byType: {}, tent: [], hols: [], days: [] };
+                 byType: {}, tent: [], hols: [], days: [], note: metaOf(best).t };
     for (var oy = best.start.getFullYear(); oy <= best.end.getFullYear(); oy++) TYPES.forEach(function (t) {
       var r = remainingOf(t.id, oy);
       if (!sharedView && r < 0 && inKeys.some(function (k) { return +k.slice(0, 4) === oy && typeOf[k] === t.id; })) over.push(T('{t} {y} by {n}', { t: T(t.name), y: oy, n: -r }));
@@ -1657,7 +1852,7 @@
     $('hrYear').textContent = T('Every holiday and break in {y}', { y: S.year });
     renderBackup();
     $('hrSet').textContent = CN(S.country) + (sharedView ? '' : ' · ' + (left < 0 ? T('Annual leave over by {n} in {y}', { n: -left, y: ty }) : T('{n} annual left in {y}', { n: left, y: ty })) +
-      (S.carry.annual && left > S.carry.annual ? ', ' + T('{n} will expire', { n: left - S.carry.annual }) : ''));
+      (S.carry.annual && lost('annual', ty) ? ', ' + T('{n} will expire', { n: lost('annual', ty) }) : ''));
   }
   var homeBreak = null;
 
@@ -1745,13 +1940,13 @@
     TYPES.forEach(function (t) {
       var row = document.querySelector('.bal-row[data-t="' + t.id + '"]');
       var used = counts[t.id], own = balOf(t.id, S.year), total = totalOf(t.id, S.year), sm = $('bs-' + t.id), inp = $('bi-' + t.id);
-      var left = Math.max(0, total - used), go = Math.min(left, S.carry[t.id]), ci = $('ci-' + t.id);
+      var pt = partsOf(t.id, S.year, usedByYear(t.id)), left = Math.max(0, total - used), go = Math.min(Math.max(0, pt.own), S.carry[t.id]), ci = $('ci-' + t.id);
       $('cs-' + t.id).textContent = !S.carry[t.id] ? T('Nothing carried over') : T('{y} unused: {n}. Carried: {c}. Lost: {l}', { y: S.year, n: left, c: go, l: left - go });
       if (document.activeElement !== ci) ci.value = S.carry[t.id];
       row.classList.toggle('sel', S.active === t.id);
       row.setAttribute('aria-checked', S.active === t.id ? 'true' : 'false');
       if (used > total) { sm.textContent = T('Over by {n} ({u} used of {t})', { n: used - total, u: used, t: total }); sm.className = 'bad'; }
-      else { sm.textContent = T('{n} left of {t}', { n: total - used, t: total }) + (used ? ' · ' + T('{n} used', { n: used }) : '') + (total > own ? ' · ' + T('includes {n} from {y}', { n: total - own, y: S.year - 1 }) : ''); sm.className = ''; }
+      else { sm.textContent = T('{n} left of {t}', { n: total - used, t: total }) + (used ? ' · ' + T('{n} used', { n: used }) : '') + (total > own ? ' · ' + T('includes {n} from {y}', { n: total - own, y: S.year - 1 }) : '') + (pt.carried ? ' · ' + T('use {n} by {d}', { n: pt.carried, d: short(parse(expiryOf(S.year))) }) : ''); sm.className = ''; }
       if (document.activeElement !== inp) inp.value = own;
     });
   }
@@ -1781,6 +1976,7 @@
     selCountry.value = S.country;
     selWeekend.value = S.weekend;
     selOffset.value = String(S.offset);
+    $('selExp').value = S.carryEnd; $('selRem').value = S.rem;
     TYPES.forEach(function (t) { $('ct-' + t.id).value = S.count[t.id]; });
     renderBalances();
     renderTypeBar();
@@ -1800,10 +1996,11 @@
     renderSuggestions();
     renderHome();
     if (view === 'year') renderYear();
+    renderTracker(); renderTeam();
   }
 
   /* ---------- Pages ---------- */
-  var VIEWS = ['home', 'calendar', 'ideas', 'year', 'plan', 'settings'], sharedToken = '';
+  var VIEWS = ['home', 'calendar', 'ideas', 'year', 'plan', 'settings', 'tracker', 'team'], sharedToken = '';
   function hashFor(v) { return '#/' + v + (sharedView ? '&p=' + sharedToken : ''); }
   function open(v) { if (location.hash !== hashFor(v)) location.hash = hashFor(v); showView(v); }
   function showView(v) {
@@ -1811,7 +2008,7 @@
     view = v;
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
-      if (a.getAttribute('data-nav') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.getAttribute('data-nav') === (v === 'tracker' ? 'plan' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     renderAll();
     if (changed) { try { window.scrollTo(0, 0); $('v-' + v).focus({ preventScroll: true }); } catch (e) {} }
@@ -1827,6 +2024,18 @@
   function warnNextYear(y) { // days used this year can shrink what carries into a year that is already planned
     var r = remainingOf(S.active, y + 1);
     if (S.carry[S.active] && r < 0) toast(T('Fewer days now carry over, so {y} is over by {n}.', { y: y + 1, n: -r }));
+  }
+  function addRange(a, b, type) { // marks the workdays from a to b, as far as the balance allows
+    var added = 0, c = a, guard = 0;
+    while (c <= b && guard++ < 800) {
+      if (status(c) === 'work') {
+        leaveSet[key(c)] = type;
+        if (remainingOf(type, c.getFullYear()) < 0) { delete leaveSet[key(c)]; return { added: added, stopped: c.getFullYear() }; }
+        added++;
+      }
+      c = addDays(c, 1);
+    }
+    return { added: added, stopped: false };
   }
   function onDayTap(k) {
     var d = parse(k), st = status(d);
@@ -1870,16 +2079,7 @@
       if (anchor === k) { anchor = null; renderCalendar(); return; }
       var a = parse(anchor), b = d;
       if (a > b) { var t = a; a = b; b = t; }
-      var added = 0, stopped = false, c = a, guard = 0, tname = LV(S.active);
-      while (c <= b && guard++ < 800) {
-        if (status(c) === 'work') {
-          var cy = c.getFullYear();
-          leaveSet[key(c)] = S.active;
-          if (remainingOf(S.active, cy) < 0) { delete leaveSet[key(c)]; stopped = cy; break; }
-          added++;
-        }
-        c = addDays(c, 1);
-      }
+      var tname = LV(S.active), done = addRange(a, b, S.active), added = done.added, stopped = done.stopped;
       anchor = null; selKey = key(a); if (status(a) === 'work') selKey = null;
       save(); renderAll();
       toast(stopped ? T('Added {n}. No {t} left for {y}.', { n: added, t: tname, y: stopped }) : (added ? T('Added: {l} ({t})', { l: N(added, 'leave day'), t: T(TYPE[S.active].name) }) : T('No workdays in that range')));
@@ -1890,10 +2090,6 @@
     if (st === 'leave') { delete leaveSet[k]; }
     else if (st === 'work') {
       var dy = d.getFullYear();
-      if (remainingOf(S.active, dy) <= 0) {
-        toast(T('No {t} left for {y}.', { t: LV(S.active), y: dy }), T('Change balance'), function () { open('settings'); });
-        return;
-      }
       leaveSet[k] = S.active;
       if (remainingOf(S.active, dy) < 0) { // joining two leave days can also use the holiday between them
         delete leaveSet[k];
@@ -1911,7 +2107,7 @@
   });
   window.addEventListener('hashchange', function () {
     var t = tokenInHash();
-    if (t && t !== sharedToken) { location.reload(); return; } // another shared plan was opened
+    if ((t && t !== sharedToken) || /[#&][qr]=/.test(location.hash)) { location.reload(); return; } // another link was opened
     if (viewFromHash() !== view) showView(viewFromHash());
   });
   $('hA').addEventListener('click', function () { if (homeBreak) selKey = key(homeBreak.start); open(homeBreak ? 'plan' : 'ideas'); });
@@ -2146,6 +2342,7 @@
     });
     if (p.extra) t += T('Leave days that fall on holidays or weekends: {n}.', { n: p.extra }) + '\n';
     if (p.hols.length) t += T('Public holidays') + ': ' + p.hols.map(function (h) { return short(h.d) + ' ' + h.name + (h.tent ? ' (' + T('Tentative') + ')' : ''); }).join('; ') + '\n';
+    if (p.note) t += T('Reason') + ': ' + p.note + '\n';
     t += T('Back at work') + ': ' + long(p.back);
     if (p.tent.length) t += '\n' + tentLine(p);
     if (p.over.length) t += '\n' + T('Over your leave balance: {x}.', { x: p.over.join(', ') });
@@ -2280,7 +2477,7 @@
     return t;
   }
 
-  function icsDoc(list) { // all-day events, one per break. DTEND is the day after, as the format requires
+  function icsDoc(list, extra) { // extra: single-day events, [{ d: date, t: title }] // all-day events, one per break. DTEND is the day after, as the format requires
     function dt(d) { return key(d).replace(/-/g, ''); }
     function tx(x) { return x.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'); }
     function fold(l) { // lines may hold at most 75 bytes
@@ -2294,10 +2491,16 @@
     }
     var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Leave Planner//EN', 'CALSCALE:GREGORIAN'];
+    function alarm(n, x) { if (n) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + tx(x), 'TRIGGER:-P' + n + 'D', 'END:VALARM'); } // rings n days before
     list.forEach(function (b) {
       var p = buildPlan(b);
       L.push('BEGIN:VEVENT', 'UID:' + dt(b.start) + '-' + dt(b.end) + '@leave-planner', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + dt(b.start), 'DTEND;VALUE=DATE:' + dt(addDays(b.end, 1)),
-             'SUMMARY:' + tx(T('On leave') + ' (' + leaveWord(p) + ')'), 'DESCRIPTION:' + tx(planText(p)), 'TRANSP:OPAQUE', 'END:VEVENT');
+             'SUMMARY:' + tx(T('On leave') + ' (' + leaveWord(p) + ')'), 'DESCRIPTION:' + tx(planText(p)), 'TRANSP:OPAQUE');
+      alarm(S.rem, T('On leave')); L.push('END:VEVENT');
+    });
+    (extra || []).forEach(function (x) {
+      L.push('BEGIN:VEVENT', 'UID:' + dt(x.d) + '-due@leave-planner', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + dt(x.d), 'DTEND;VALUE=DATE:' + dt(addDays(x.d, 1)), 'SUMMARY:' + tx(x.t), 'TRANSP:TRANSPARENT');
+      alarm(14, x.t); L.push('END:VEVENT');
     });
     L.push('END:VCALENDAR');
     return L.map(fold).join('\r\n') + '\r\n';
@@ -2423,6 +2626,7 @@
       '<title>' + esc(titleText(p)) + '</title><style>' + css + '</style></head><body>' +
       '<h1>' + esc(titleText(p)) + '</h1><div class="wrap"><div class="row">' + cards + '</div></div>' +
       '<p class="head">' + esc(headline(p)) + '</p>' +
+      (p.note ? '<p class="head">' + T('Reason') + ': ' + esc(p.note) + '</p>' : '') +
       (p.tent.length ? '<p class="warn">' + esc(tentLine(p)) + '</p>' : '') +
       '<div class="legend">' + legend + '</div></body></html>';
   }
@@ -2485,7 +2689,7 @@
 
   /* ---------- Backup and restore ---------- */
   var BK = 'leavePlannerBackup', IN_APK = /; wv\)/.test(navigator.userAgent); // Android app shells often cannot save files
-  function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset]); }
+  function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset, S.notes, S.wish, S.carryEnd, S.team]); }
   function lastBackup() { try { return JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { return null; } }
   function markBackup() { try { localStorage.setItem(BK, JSON.stringify({ at: key(new Date()), h: planHash() })); } catch (e) {} renderBackup(); }
   function renderBackup() {
@@ -2495,7 +2699,8 @@
     $('backup').hidden = sharedView;
   }
   function backupJson() {
-    return JSON.stringify({ app: 'leave-planner', v: 1, saved: key(new Date()), bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang });
+    return JSON.stringify({ app: 'leave-planner', v: 1, saved: key(new Date()), bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
+      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team });
   }
   function readBackup(text) { // returns clean data, or null if it is not one of our backups
     try {
@@ -2507,7 +2712,7 @@
                 weekend: ['sat-sun', 'sun', 'fri-sat'].indexOf(o.weekend) > -1 ? o.weekend : COUNTRIES[o.country].weekend,
                 offset: [-1, 0, 1, 2].indexOf(o.offset) > -1 ? o.offset : COUNTRIES[o.country].offset,
                 active: TYPE[o.active] ? o.active : 'annual', maxDays: o.maxDays === 10 ? 10 : 7, theme: o.theme === 'dark' ? 'dark' : 'light', lang: LANGS[o.lang] || PACKS[o.lang] ? o.lang : S.lang };
-      function good(k) { return /^\d{4}-\d{2}-\d{2}$/.test(k) && key(parse(k)) === k; }
+      cleanExtra(o, r);
       Object.keys(o.leaves || {}).forEach(function (k) { if (good(k) && TYPE[o.leaves[k]]) r.leaves[k] = o.leaves[k]; });
       Object.keys(o.hol || {}).forEach(function (k) { if (good(k) && typeof o.hol[k] === 'boolean') r.hol[k] = o.hol[k]; });
       return r;
@@ -2550,29 +2755,38 @@
   var TCODE = { annual: 'a', casual: 'c', sick: 's', maternity: 'm', paternity: 'p' };
   function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
-  function packPlan() { // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
+  function packPlan(a, b) { // a, b: only the leave between these days // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
     var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''), l: {}, h: [[], []] };
-    Object.keys(leaveSet).sort().forEach(function (k) { var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
+    Object.keys(leaveSet).sort().forEach(function (k) { if (a && (k < a || k > b)) return; var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.hol).sort().forEach(function (k) { o.h[S.hol[k] ? 0 : 1].push(k.replace(/-/g, '').slice(2)); });
+    Object.keys(S.notes).forEach(function (k) { if (S.notes[k].t && !(a && (k < a || k > b))) (o.n = o.n || {})[k.replace(/-/g, '').slice(2)] = S.notes[k].t; });
+    if (S.name) o.u = S.name;
     return b64e(JSON.stringify(o));
   }
-  function planUrl() { return (/^https?:$/.test(location.protocol) ? location.href.split('#')[0] : SITE) + '#p=' + packPlan(); }
+  function base() { return /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : SITE; }
+  function planUrl(a, b) { return base() + '#p=' + packPlan(a, b); }
   function unKey(t) { return '20' + t.slice(0, 2) + '-' + t.slice(2, 4) + '-' + t.slice(4, 6); }
+  var REV = { a: 'annual', c: 'casual', s: 'sick', m: 'maternity', p: 'paternity' };
+  function readLeaves(l) { // the leave days inside a plan link
+    var r = {};
+    Object.keys(l || {}).forEach(function (c) { if (REV[c] && Array.isArray(l[c])) l[c].forEach(function (t) { if (/^\d{6}$/.test(t)) r[unKey(t)] = REV[c]; }); });
+    return r;
+  }
   function loadShared() {
     var m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash || '');
     if (!m) return false;
     try {
       var o = JSON.parse(b64d(m[1]));
       if (!o || o.v !== 1 || !COUNTRIES[o.c]) return false;
+      S.notes = {}; sharedName = txt(o.u, 60);
+      Object.keys(o.n && typeof o.n === 'object' ? o.n : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) S.notes[unKey(t)] = { t: txt(o.n[t], 300), s: '' }; });
       S.country = o.c; S.weekend = (o.w === 'sun' || o.w === 'fri-sat') ? o.w : 'sat-sun';
       S.offset = [-1, 0, 1, 2].indexOf(o.o) > -1 ? o.o : cur().offset;
       var yy = parseInt(o.y, 10), mm = parseInt(o.m, 10);
       if (yy >= 2000 && yy <= 2100 && mm >= 0 && mm < 12) { S.year = yy; S.month = mm; }
       S.count = {}; // one digit per type; links from version 1.0 hold a single number for all types
       TYPES.forEach(function (t, i) { S.count[t.id] = COUNTS[typeof o.r === 'string' ? o.r.charAt(i) : o.r] || 'none'; });
-      leaveSet = {}; S.hol = {};
-      var rev = { a: 'annual', c: 'casual', s: 'sick', m: 'maternity', p: 'paternity' };
-      Object.keys(o.l || {}).forEach(function (c) { if (rev[c] && Array.isArray(o.l[c])) o.l[c].forEach(function (t) { if (/^\d{6}$/.test(t)) leaveSet[unKey(t)] = rev[c]; }); });
+      leaveSet = readLeaves(o.l); S.hol = {};
       ((o.h && o.h[0]) || []).forEach(function (t) { if (/^\d{6}$/.test(t)) S.hol[unKey(t)] = true; });
       ((o.h && o.h[1]) || []).forEach(function (t) { if (/^\d{6}$/.test(t)) S.hol[unKey(t)] = false; });
       sharedView = true; sharedToken = m[1];
@@ -2619,12 +2833,13 @@
   }
   $('bFmtLink').addEventListener('click', function () {
     var p = needPlan(); if (!p) return;
-    var url = planUrl();
+    shareLink(planUrl());
+  });
+  function shareLink(url) {
     if (APP) { APP.shareText(url); return; }
     if (navigator.share) { navigator.share({ url: url }).catch(function () {}); return; }
-    function fb() { var ta = document.createElement('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(T('Link copied')); } catch (e) { toast(T('Copy is not supported here')); } document.body.removeChild(ta); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(T('Link copied')); }, fb); else fb();
-  });
+    copyText(url, function () { toast(T('Link copied')); });
+  }
   $('bFmtPng').addEventListener('click', function () { doFormat('png'); });
   $('bFmtHtml').addEventListener('click', function () { doFormat('html'); });
   $('bFmtIcs').addEventListener('click', function () { doFormat('ics'); });
@@ -2668,6 +2883,9 @@
     $('verNow').textContent = T('Version {v}', { v: VERSION }); $('updSt').textContent = '';
     if (newVer) { $('updMsg').textContent = T('Version {v} is ready.', { v: newVer }); $('updGo').textContent = T(LIVE ? 'Update now' : 'Get the new version'); }
     if (sharedView) $('shareTxt').textContent = T('Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.', { c: CN(S.country), l: N(Object.keys(leaveSet).length, 'leave day') });
+    $('wType').innerHTML = $('sugType').innerHTML;
+    $('selExp').innerHTML = opts([[0, T('No expiry date')]].concat(MON3.map(function (m, i) { return [i + 1, short(new Date(2027, i + 1, 0, 12))]; })));
+    $('selRem').innerHTML = opts([[0, T('Off')]].concat([7, 14, 30].map(function (n) { return [n, T('{d} before', { d: N(n, 'day') })]; })));
     buildSelects(); applyCountryText(); buildBalances(); buildTypeBar();
   }
   function langLists() { // installed languages can be chosen, the others can be downloaded
@@ -2709,6 +2927,7 @@
   if (wantPack) addLang(wantPack, true); // this device's own language, on the first visit
   else if (PACK && PACK.v !== PACK_V) getPack(S.lang, function (good) { if (good) { applyLang(); renderAll(); } });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
+  readIncoming();
   try { // just restored a backup: confirm it and offer a way back
     var undoRaw = sessionStorage.getItem('lpUndo');
     if (undoRaw !== null) {
@@ -2720,6 +2939,222 @@
   if (navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(function () {});
   var lastDay = key(new Date());
   document.addEventListener('visibilitychange', function () { if (!document.hidden && key(new Date()) !== lastDay) { lastDay = key(new Date()); renderAll(); } });
+  /* ---------- Notes, tracker and reminders ---------- */
+  function daysIn(b) { var s = key(b.start), e = key(b.end); return Object.keys(leaveSet).filter(function (k) { return k >= s && k <= e; }).sort(); }
+  function metaKey(b) { var s = key(b.start), e = key(b.end); return Object.keys(S.notes).filter(function (k) { return k >= s && k <= e; }).sort()[0]; }
+  function metaOf(b) { return S.notes[metaKey(b)] || { t: '', s: '', r: '', b: '' }; }
+  function setMeta(b, patch) {
+    var old = metaKey(b), m = { t: '', s: '', r: '', b: '', k: '', x: false }, x, ks = daysIn(b);
+    if (!ks.length) return;
+    if (old) { for (x in S.notes[old]) m[x] = S.notes[old][x]; }
+    for (x in patch) m[x] = patch[x];
+    if (patch.s !== undefined) { m.k = ks.join(); m.x = false; }
+    if (old) delete S.notes[old];
+    S.notes[ks[0]] = m;
+  }
+  function pruneNotes() { // a removed break loses its note, and changed dates need a new answer
+    var keep = {};
+    if (Object.keys(S.notes).length) allBreaks().forEach(function (b) {
+      var k = metaKey(b), m = S.notes[k]; if (!m) return;
+      if (m.s && m.k !== daysIn(b).join()) { m.s = ''; m.x = true; }
+      if (m.t || m.s || m.r || m.x) keep[k] = m;
+    });
+    S.notes = keep;
+  }
+  function statusOpts(ids) { return opts(ids.map(function (i) { return [i, T(SNAME[i])]; })); }
+  function lost(t, y) { var p = partsOf(t, y, usedByYear(t)); return Math.max(0, p.own + p.carried - Math.min(Math.max(0, p.own), S.carry[t])); }
+  function due() { // carried days that expire: [{ d: date, t: text }]
+    var y = new Date().getFullYear(), out = [];
+    if (S.carryEnd) TYPES.forEach(function (t) {
+      var c = partsOf(t.id, y, usedByYear(t.id)).carried, d = parse(expiryOf(y));
+      if (c) out.push({ d: d, t: T('{l} from {y} must be used by {d}.', { l: N(c, 'leave day') + ' (' + T(t.name) + ')', y: y - 1, d: short(d) }) });
+    });
+    return out;
+  }
+  function reminders() {
+    var out = [], y = new Date().getFullYear(), end = new Date(y, 11, 31, 12);
+    if (!S.rem) return out;
+    allBreaks().forEach(function (b) {
+      var n = daysTo(b.start);
+      if (n >= 0 && n <= S.rem && !metaOf(b).s) out.push(T('You have not applied for {r} yet. It starts {w}.', { r: span(b.start, b.end), w: inDays(n) }));
+    });
+    due().forEach(function (x) { if (daysTo(x.d) <= 60) out.push(x.t); });
+    if (daysTo(end) <= 60) ['annual', 'casual'].forEach(function (t) {
+      var p = partsOf(t, y, usedByYear(t)), n = Math.max(0, p.own - S.carry[t]);
+      if (n) out.push(T('{l} will be lost after {d}.', { l: N(n, 'leave day') + ' (' + T(TYPE[t].name) + ')', d: short(end) }));
+    });
+    return out;
+  }
+  function renderTracker() {
+    var list = sharedView ? [] : reminders(), off = !S.setup || sharedView;
+    $('remCard').hidden = off || !list.length;
+    $('remList').innerHTML = list.map(function (x) { return '<a class="rem" href="#/tracker">' + esc(x) + '</a>'; }).join('');
+    $('hrTk').hidden = $('hrTm').hidden = sharedView;
+    $('askCard').hidden = off || !S.ask;
+    if (S.ask) {
+      $('askTxt').textContent = T('{x} asks which leave you plan between {a} and {b}. Mark your days, then share them.', { x: S.ask.u || T('Your manager'), a: short(parse(S.ask.a)), b: short(parse(S.ask.b)) });
+      $('askMsg').textContent = S.ask.m; $('askMsg').hidden = !S.ask.m;
+      if (document.activeElement !== $('askName')) $('askName').value = S.name;
+    }
+    var m = curPlan ? metaOf(curPlan) : null;
+    $('noteBox').hidden = !m || sharedView;
+    if (m && document.activeElement !== $('noteIn')) $('noteIn').value = m.t;
+    $('noteOut').hidden = !(sharedView && m && m.t);
+    if (sharedView && m) $('noteOut').textContent = T('Reason') + ': ' + m.t;
+    $('replyCard').hidden = !sharedView || !curPlan; $('rpTeam').hidden = !sharedName;
+    if (sharedView) {
+      if (!$('rpBreaks').children.length) $('rpBreaks').innerHTML = allBreaks().map(function (b, i) {
+        return '<div class="tk"><b>' + span(b.start, b.end) + '</b><small>' + offText(b.len) + ' · ' + N(b.used, 'leave') + (metaOf(b).t ? ' · ' + esc(metaOf(b).t) : '') + '</small><select data-i="' + i + '" aria-label="' + T('Reply to this plan') + '">' + statusOpts(['ok', 'talk', 'no']) + '</select></div>';
+      }).join('');
+      return;
+    }
+    if (view !== 'tracker') return;
+    var bs = allBreaks();
+    $('tkList').innerHTML = bs.length ? bs.map(function (b, i) {
+      var m = metaOf(b);
+      return '<div class="tk"><b>' + span(b.start, b.end) + ' (' + b.end.getFullYear() + ')</b><small>' + offText(b.len) + ' · ' + N(b.used, 'leave') + (m.t ? ' · ' + esc(m.t) : '') + '</small>' +
+        '<select data-i="' + i + '" aria-label="' + T('Status') + ': ' + span(b.start, b.end) + '">' + statusOpts(STATUS) + '</select>' +
+        (m.x ? '<p class="warn">' + T('The dates changed after the last answer, so check it again.') + '</p>' : '') +
+        (m.r ? '<p class="quote">' + esc((m.b ? m.b + ': ' : '') + m.r) + '</p>' : '') + '</div>';
+    }).join('') : '<p class="none">' + T('Mark some days on the Calendar, or pick one from Ideas.') + '</p>';
+    bs.forEach(function (b, i) { $('tkList').querySelector('[data-i="' + i + '"]').value = metaOf(b).s; });
+    $('wList').innerHTML = S.wish.length ? S.wish.map(function (w, i) {
+      return '<div class="tk"><b>' + span(parse(w.a), parse(w.b)) + ' (' + w.b.slice(0, 4) + ')</b><small>' + LV(w.t) + (w.n ? ' · ' + esc(w.n) : '') + '</small><div class="actions" style="margin-top:0"><button class="btn" data-mark="' + i + '">' + T('Mark on calendar') + '</button><button class="btn" data-del="' + i + '">' + T('Remove') + '</button></div></div>';
+    }).join('') : '';
+  }
+  function curBreak() { return pickBreak(allBreaks()); }
+  $('noteIn').addEventListener('input', function () { var b = curBreak(); if (b) { setMeta(b, { t: txt(this.value, 300) }); curPlan.note = txt(this.value, 300); save(); renderBackup(); } });
+  $('tkList').addEventListener('change', function (e) { var b = allBreaks()[+e.target.getAttribute('data-i')]; if (b) { setMeta(b, { s: e.target.value }); save(); renderAll(); } });
+  $('selRem').addEventListener('change', function () { S.rem = +this.value; save(); renderAll(); });
+  $('selExp').addEventListener('change', function () { S.carryEnd = +this.value; save(); renderAll(); });
+  function range(a, b) { // two date boxes; a missing end means one day
+    var x = $(a).value, y = $(b).value || x;
+    if (!good(x) || !good(y) || y < x) { toast(T('Check the dates')); return null; }
+    return [x, y];
+  }
+  $('wAdd').addEventListener('click', function () {
+    var r = range('wA', 'wB'); if (!r) return;
+    S.wish.push({ a: r[0], b: r[1], t: $('wType').value, n: txt($('wN').value, 300) });
+    S.wish.sort(function (x, y) { return x.a < y.a ? -1 : 1; });
+    $('wA').value = $('wB').value = $('wN').value = ''; save(); renderAll(); toast(T('Added to your list'));
+  });
+  $('wList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+    var u = undoer(), i = +(b.getAttribute('data-mark') || b.getAttribute('data-del')), w = S.wish[i];
+    if (b.hasAttribute('data-del')) { S.wish.splice(i, 1); save(); renderAll(); toast(T('Removed'), T('Undo'), u); return; }
+    var r = addRange(parse(w.a), parse(w.b), w.t);
+    if (r.added && !r.stopped) {
+      S.wish.splice(i, 1);
+      var first = Object.keys(leaveSet).filter(function (k) { return k >= w.a && k <= w.b; }).sort()[0];
+      if (w.n) allBreaks().forEach(function (x) { if (first >= key(x.start) && first <= key(x.end) && !metaOf(x).t) setMeta(x, { t: w.n }); });
+      selKey = first;
+    }
+    save(); renderAll();
+    toast(r.stopped ? T('Added {n}. No {t} left for {y}.', { n: r.added, t: LV(w.t), y: r.stopped }) : (r.added ? T('Added: {l} ({t})', { l: N(r.added, 'leave day'), t: T(TYPE[w.t].name) }) : T('No workdays in that range')), r.added ? T('Undo') : null, u);
+  });
+  $('remCal').addEventListener('click', function () {
+    var list = allBreaks().filter(function (b) { return daysTo(b.start) >= 0; }), ex = due();
+    if (!list.length && !ex.length) { toast(T('Nothing to remind you about yet')); return; }
+    saveBlob(new Blob([icsDoc(list, ex)], { type: 'text/calendar' }), 'leave-reminders.ics');
+    if (!APP) toast(T('Open the downloaded file to add the reminders'));
+  });
+
+  /* ---------- Replies and team, all through links ---------- */
+  function tokens(text, c) { var out = [], m, re = new RegExp('[#&]' + c + '=([A-Za-z0-9_-]+)', 'g'); while ((m = re.exec(text))) out.push(m[1]); return out; }
+  function unpack(t) { try { var o = JSON.parse(b64d(t)); return o && o.v === 1 ? o : null; } catch (e) { return null; } }
+  function day6(k) { return k.replace(/-/g, '').slice(2); }
+  $('rpGo').addEventListener('click', function () {
+    var bs = allBreaks(), o = { v: 1, u: txt($('rpU').value.trim(), 60), n: txt($('rpN').value.trim(), 500), b: [] };
+    if (!o.u) { toast(T('Enter your name first')); $('rpU').focus(); return; }
+    Array.prototype.forEach.call($('rpBreaks').querySelectorAll('select'), function (x) { o.b.push([daysIn(bs[+x.getAttribute('data-i')]).map(day6), STATUS.indexOf(x.value)]); });
+    shareLink(base() + '#r=' + b64e(JSON.stringify(o)));
+  });
+  function addReply(text) { // returns the number of breaks the reply was for, or -1 if there is no reply in the text
+    var t = tokens(text, 'r'), o = t.length ? unpack(t[0]) : null, n = 0;
+    if (!o || !Array.isArray(o.b)) return -1;
+    o.b.forEach(function (x) {
+      if (!Array.isArray(x) || !Array.isArray(x[0]) || !STATUS[x[1]]) return;
+      allBreaks().forEach(function (b) { // only if the dates are still the ones the manager saw
+        if (daysIn(b).map(day6).join() === x[0].join()) { setMeta(b, { s: STATUS[x[1]], r: txt(o.n, 500), b: txt(o.u, 60) }); n++; }
+      });
+    });
+    save();
+    return n;
+  }
+  function replyToast(n) { toast(T(n < 0 ? 'There is no reply in that text' : (n ? 'Reply added to your tracker' : 'That reply is for dates you have changed or removed'))); }
+  $('rpAdd').addEventListener('click', function () { var n = addReply($('rpText').value); if (n > 0) $('rpText').value = ''; renderAll(); replyToast(n); });
+  function addTeam(list, text) { // adds or replaces people from plan links, returns how many
+    var n = 0;
+    tokens(text, 'p').forEach(function (t) {
+      var o = unpack(t), nm = o ? txt(o.u, 60) : ''; if (!nm) return;
+      for (var i = list.length - 1; i >= 0; i--) if (list[i].n === nm) list.splice(i, 1);
+      list.push({ n: nm, l: readLeaves(o.l) }); n++;
+    });
+    list.sort(function (a, b) { return a.n < b.n ? -1 : 1; });
+    return n;
+  }
+  $('tAdd').addEventListener('click', function () {
+    var n = addTeam(S.team, $('tText').value);
+    if (!n) { toast(T('There are no team dates in that text')); return; }
+    $('tText').value = ''; save(); renderAll(); toast(T('People added: {n}', { n: n }));
+  });
+  $('rpTeam').addEventListener('click', function () { // the shared plan is on screen, so change the saved data directly
+    try {
+      var o = JSON.parse(localStorage.getItem(STORE) || '{}'), list = Array.isArray(o.team) ? o.team : [];
+      if (o.setup === undefined) o.setup = false;
+      if (!o.bals) o.bals = oneYear({ annual: 4 });
+      addTeam(list, location.hash); o.team = list;
+      localStorage.setItem(STORE, JSON.stringify(o)); toast(T('People added: {n}', { n: 1 }));
+    } catch (e) { toast(T('This device is blocking storage, so it cannot restore.')); }
+  });
+  $('qGo').addEventListener('click', function () {
+    var r = range('qA', 'qB'), nm = txt($('qName').value.trim(), 60); if (!r) return;
+    if (!nm) { toast(T('Enter your name first')); $('qName').focus(); return; }
+    S.name = nm; save();
+    shareLink(base() + '#q=' + b64e(JSON.stringify({ v: 1, u: nm, a: r[0], b: r[1], m: txt($('qM').value.trim(), 500) })));
+  });
+  $('askGo').addEventListener('click', function () {
+    var nm = txt($('askName').value.trim(), 60), q = S.ask;
+    if (!nm) { toast(T('Enter your name first')); $('askName').focus(); return; }
+    S.name = nm; save();
+    if (!effectiveLeaves().some(function (k) { return k >= q.a && k <= q.b; })) { toast(T('Mark your days in that period first')); return; }
+    shareLink(planUrl(q.a, q.b));
+  });
+  $('askNo').addEventListener('click', function () { S.ask = null; save(); renderAll(); });
+  $('tPrev').addEventListener('click', function () { go(-1); });
+  $('tNext').addEventListener('click', function () { go(1); });
+  $('tList').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-del]') : null; if (!b) return;
+    S.team.splice(+b.getAttribute('data-del'), 1); save(); renderAll(); toast(T('Removed'));
+  });
+  function renderTeam() {
+    if (view !== 'team') return;
+    if (document.activeElement !== $('qName') && !$('qName').value) $('qName').value = S.name;
+    $('tTitle').textContent = monthYear(S.year, S.month);
+    $('tWds').innerHTML = $('wds').innerHTML;
+    var pre = S.year + '-' + pad(S.month + 1) + '-', n = new Date(S.year, S.month + 1, 0).getDate(), h = '', i;
+    for (i = dow(new Date(S.year, S.month, 1, 12)); i > 0; i--) h += '<span></span>';
+    for (i = 1; i <= n; i++) {
+      var k = pre + pad(i), who = S.team.filter(function (m) { return m.l[k]; }).map(function (m) { return m.n; });
+      h += '<div class="' + (who.length ? 'n' + Math.min(2, who.length) : (isWeekend(parse(k)) || holidayInfo(parse(k)) ? 'o' : '')) + '" title="' + esc(who.join(', ')) + '">' + i + (who.length ? '<small>' + who.length + '</small>' : '') + '</div>';
+    }
+    $('tGrid').innerHTML = h;
+    $('tList').innerHTML = S.team.length ? S.team.map(function (m, j) {
+      var ds = Object.keys(m.l).filter(function (k) { return k.indexOf(pre) === 0; }).sort();
+      return '<div class="tk"><b>' + esc(m.n) + '</b><small>' + (ds.length ? ds.map(function (k) { return short(parse(k)); }).join(', ') : T('Not away this month')) + '</small><button class="btn" data-del="' + j + '" aria-label="' + T('Remove') + ': ' + esc(m.n) + '">' + T('Remove') + '</button></div>';
+    }).join('') : '<p class="none">' + T('No team dates yet.') + '</p>';
+  }
+  function readIncoming() { // a request (#q=) or a manager's reply (#r=) was opened
+    var h = location.hash || '', q = tokens(h, 'q'), r = tokens(h, 'r');
+    if (sharedView || !(q.length || r.length)) return;
+    var to = 'home', n;
+    if (q.length) { var o = unpack(q[0]) || {}, c = {}; cleanExtra({ ask: { u: o.u, a: o.a, b: o.b, m: o.m } }, c); if (c.ask) { S.ask = c.ask; S.year = +c.ask.a.slice(0, 4); S.month = +c.ask.a.slice(5, 7) - 1; save(); } }
+    else { n = addReply(h); to = 'tracker'; }
+    try { history.replaceState(null, '', hashFor(to)); } catch (e) { location.hash = hashFor(to); }
+    showView(to);
+    if (r.length) replyToast(n);
+  }
+
   /* ---------- Updates ----------
      On the website, and in an app that opens the website, the newest version is one reload away.
      An app with the files built in cannot replace them, so it links to the download page instead. */

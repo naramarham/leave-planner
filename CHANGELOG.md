@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0
+
+- **Reason** for a break, included when you share the plan
+- **Tracker:** a list of leave you are thinking about, and a status for each marked break (applied, approved, needs discussion, not approved)
+- **Manager replies:** whoever opens a shared plan can send back an answer and a comment as a link
+- **Team:** a manager can ask a group for their leave dates and see who is away on each day
+- **Reminders** on Home, and alerts through the phone's calendar
+- **Expiry date** for days carried over from last year
+
 ## 1.1.1
 
 - The Android app can be downloaded from the README and Settings
