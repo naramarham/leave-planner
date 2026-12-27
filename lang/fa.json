@@ -391,7 +391,9 @@
   "Add team dates": "افزودن تاریخ‌های تیم",
   "Paste one or more links your team sent back": "یک یا چند پیوند ارسالی تیم را اینجا بچسبانید",
   "Team dates stay on this device. Nothing is sent to a server.": "تاریخ‌های تیم روی همین دستگاه می‌مانند. چیزی به سرور فرستاده نمی‌شود.",
-  "Last day to use carried days": "آخرین روز استفاده از روزهای انتقالی"
+  "Last day to use carried days": "آخرین روز استفاده از روزهای انتقالی",
+  "Open in the app": "باز کردن در برنامه",
+  "Do you use the Android app?": "از برنامهٔ اندروید استفاده می‌کنید؟"
  },
  "units": {
   "day": "{n} روز",

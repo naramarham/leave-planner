@@ -391,7 +391,9 @@
   "Add team dates": "チームの日程を追加",
   "Paste one or more links your team sent back": "チームから届いたリンクを貼り付け（複数可）",
   "Team dates stay on this device. Nothing is sent to a server.": "チームの日程はこの端末にだけ保存され、サーバーには送信されません。",
-  "Last day to use carried days": "繰り越し日数の使用期限"
+  "Last day to use carried days": "繰り越し日数の使用期限",
+  "Open in the app": "アプリで開く",
+  "Do you use the Android app?": "Androidアプリをお使いですか？"
  },
  "units": {
   "day": "{n}日",

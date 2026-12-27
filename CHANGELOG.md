@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- **Android app 1.1:** plan, request and reply links open in the app, so a manager's reply is added with one tap. Install it over the old app, your leaves stay
+- Links opened in a phone browser offer **Open in the app**
+
 ## 1.2.0
 
 - **Reason** for a break, included when you share the plan

@@ -56,7 +56,7 @@ No account setup required.
 | **Your employer's rules** | For each leave type, count working days, working days + holidays, or calendar days |
 | **Carry over** | Set how many unused days your employer lets you take into next year, and when they expire |
 | **Tracker** | Keep a list of leave you are thinking about, and follow each break from applied to approved |
-| **Manager replies** | Your manager opens your link, then approves or comments. No account needed |
+| **Manager replies** | Your manager opens your link, approves or comments, and sends a reply link. Tap it and the answer is in your Tracker |
 | **Team view** | Managers can ask a group for their dates and see who is away on each day |
 | **Reminders** | Before a break you have not applied for, and before unused days are lost |
 | **Honest dates** | Holidays that depend on moon sighting are marked as tentative |
@@ -116,7 +116,7 @@ The app starts in your browser's language when it is available. Translations wer
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 
-**Android app:** [download the APK](https://github.com/naramarham/leave-planner/raw/main/download/leave-planner.apk) and open it on your phone (Android 6 or later). An "unknown developer" message is normal for apps from outside the Play Store. It has no ads and updates itself from the website.
+**Android app:** [download the APK](https://github.com/naramarham/leave-planner/raw/main/download/leave-planner.apk) and open it on your phone (Android 6 or later). An "unknown developer" message is normal for apps from outside the Play Store. It has no ads, opens shared links directly, and updates itself from the website.
 
 **Run it on your computer:**
 

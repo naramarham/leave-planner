@@ -24,6 +24,12 @@ KEYSTORE=/path/to/leave-planner-key.p12 KEYPASS='your password' ./android/build.
 
 The result is `android/build/leave-planner.apk`. For each new APK, raise `versionCode` and `versionName` in `android/AndroidManifest.xml`.
 
+When a new APK is needed, also raise the number in `shell()` in `MainActivity.java` and `SHELL` in `index.html`. People with an older app then see the download link in **Settings**.
+
+## Links that open in the app
+
+Android opens `https://naramarham.github.io/leave-planner/` links in the app only if the website confirms it. That confirmation is `/.well-known/assetlinks.json` at the root of the address, which lives in the separate repo [naramarham.github.io](https://github.com/naramarham/naramarham.github.io). It holds the package name and the fingerprint of the signing key. **Don't delete that repo.** If the file is missing, links open in the browser, which offers an **Open in the app** button.
+
 If you run your own copy, change the package name, `HOST` and `PATH` in `MainActivity.java`, and use your own key.
 
 ## Share it on GitHub
@@ -39,6 +45,7 @@ Before you publish, check the file on [virustotal.com](https://www.virustotal.co
 - **My plan → Share**: send a picture and a link.
 - **Settings**: save a backup file, then restore it with **Choose file**.
 - Turn on airplane mode and reopen the app.
+- Send yourself a plan link on WhatsApp and tap it. The app should open, not the browser.
 - **View this project on GitHub** should open in the browser.
 - Press Back on several pages.
 - Switch dark mode on, and try the phone's largest text size.

@@ -391,7 +391,9 @@
   "Add team dates": "Tambah tanggal tim",
   "Paste one or more links your team sent back": "Tempel satu atau beberapa tautan dari tim Anda",
   "Team dates stay on this device. Nothing is sent to a server.": "Tanggal tim tetap di perangkat ini. Tidak ada yang dikirim ke server.",
-  "Last day to use carried days": "Hari terakhir memakai cuti bawaan"
+  "Last day to use carried days": "Hari terakhir memakai cuti bawaan",
+  "Open in the app": "Buka di aplikasi",
+  "Do you use the Android app?": "Anda memakai aplikasi Android?"
  },
  "units": {
   "day": "{n} hari",

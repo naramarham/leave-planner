@@ -391,7 +391,9 @@
   "Add team dates": "Добавить даты команды",
   "Paste one or more links your team sent back": "Вставьте одну или несколько ссылок от команды",
   "Team dates stay on this device. Nothing is sent to a server.": "Даты команды остаются на этом устройстве. На сервер ничего не отправляется.",
-  "Last day to use carried days": "Последний день для перенесённых дней"
+  "Last day to use carried days": "Последний день для перенесённых дней",
+  "Open in the app": "Открыть в приложении",
+  "Do you use the Android app?": "Пользуетесь приложением для Android?"
  },
  "units": {
   "day": {

@@ -391,7 +391,9 @@
   "Add team dates": "Ekip tarihlerini ekle",
   "Paste one or more links your team sent back": "Ekibinizin gönderdiği bir veya daha fazla bağlantıyı yapıştırın",
   "Team dates stay on this device. Nothing is sent to a server.": "Ekip tarihleri bu cihazda kalır. Hiçbir sunucuya bir şey gönderilmez.",
-  "Last day to use carried days": "Devreden günleri kullanmak için son gün"
+  "Last day to use carried days": "Devreden günleri kullanmak için son gün",
+  "Open in the app": "Uygulamada aç",
+  "Do you use the Android app?": "Android uygulamasını kullanıyor musunuz?"
  },
  "units": {
   "day": "{n} gün",

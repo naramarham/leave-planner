@@ -655,11 +655,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.2.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.2.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 4, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 5, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -976,6 +976,8 @@
     "Paste one or more links your team sent back": ["ٹیم کے بھیجے ہوئے ایک یا زیادہ لنک یہاں پیسٹ کریں","الصق رابطًا أو أكثر مما أرسله فريقك","粘贴团队发回的一个或多个链接","टीम के भेजे एक या ज़्यादा लिंक यहाँ पेस्ट करें","Pega uno o más enlaces que te envió tu equipo"],
     "Team dates stay on this device. Nothing is sent to a server.": ["ٹیم کی تاریخیں اسی ڈیوائس پر رہتی ہیں۔ کسی سرور کو کچھ نہیں بھیجا جاتا۔","تبقى تواريخ الفريق على هذا الجهاز. لا يُرسل أي شيء إلى خادم.","团队日期只保存在此设备上，不会发送到服务器。","टीम की तारीखें इसी डिवाइस पर रहती हैं। किसी सर्वर को कुछ नहीं भेजा जाता।","Las fechas del equipo se quedan en este dispositivo. No se envía nada a ningún servidor."],
     "Last day to use carried days": ["منتقل شدہ چھٹیاں استعمال کرنے کا آخری دن","آخر يوم لاستخدام الأيام المرحّلة","结转假期的最后使用日","आगे लाई गई छुट्टियाँ इस्तेमाल करने का आखिरी दिन","Último día para usar los días acumulados"],
+    "Open in the app": ["ایپ میں کھولیں","افتح في التطبيق","在应用中打开","ऐप में खोलें","Abrir en la app"],
+    "Do you use the Android app?": ["کیا آپ اینڈرائیڈ ایپ استعمال کرتے ہیں؟","هل تستخدم تطبيق أندرويد؟","您使用安卓应用吗？","क्या आप एंड्रॉइड ऐप इस्तेमाल करते हैं?","¿Usas la app para Android?"],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -2245,7 +2247,7 @@
   function updateReportLink() {
     var ok = REPO.indexOf('YOUR-USERNAME') < 0;
     $('reportP').hidden = !ok;
-    $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || IN_APK; // the installed app does not need the download
+    $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || (IN_APK && !(APP && !(APP.shell && APP.shell() >= SHELL))); // inside the app: only when a newer APK exists
     if (!ok) return;
     $('ghLink').href = 'https://github.com/' + REPO; $('apkLink').href = apkUrl();
     var body = 'Country: ' + cur().name + '\nYear viewed: ' + S.year + '\nDate(s) affected: \nWhat is wrong (wrong date, missing, should not be a holiday): \nOfficial source link (please): \n';
@@ -2688,7 +2690,7 @@
   }
 
   /* ---------- Backup and restore ---------- */
-  var BK = 'leavePlannerBackup', IN_APK = /; wv\)/.test(navigator.userAgent); // Android app shells often cannot save files
+  var BK = 'leavePlannerBackup', SHELL = 2, IN_APK = /; wv\)/.test(navigator.userAgent); // SHELL: newest version of our Android app, see shell() in android/. // Android app shells often cannot save files
   function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset, S.notes, S.wish, S.carryEnd, S.team]); }
   function lastBackup() { try { return JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { return null; } }
   function markBackup() { try { localStorage.setItem(BK, JSON.stringify({ at: key(new Date()), h: planHash() })); } catch (e) {} renderBackup(); }
@@ -3153,6 +3155,13 @@
     try { history.replaceState(null, '', hashFor(to)); } catch (e) { location.hash = hashFor(to); }
     showView(to);
     if (r.length) replyToast(n);
+    // a browser on an Android phone keeps its own data, so offer to hand the link to the installed app
+    if (!APP && !IN_APK && /Android/.test(navigator.userAgent) && (q.length || n < 1)) {
+      var tk = q.length ? 'q=' + q[0] : 'r=' + r[0];
+      toast(T(q.length ? 'Do you use the Android app?' : (n < 0 ? 'There is no reply in that text' : 'That reply is for dates you have changed or removed')), T('Open in the app'), function () {
+        location.href = 'intent://open/#' + tk + '#Intent;scheme=leaveplanner;package=com.naramarham.leaveplanner;S.browser_fallback_url=' + encodeURIComponent(apkUrl()) + ';end';
+      });
+    }
   }
 
   /* ---------- Updates ----------

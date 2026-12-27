@@ -69,7 +69,27 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
+        if (state == null || web.restoreState(state) == null) {
+            boolean again = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0; // don't replay an old link
+            String link = again ? null : linkIn(getIntent());
+            web.loadUrl(link == null ? HOME : link);
+        }
+    }
+
+    /** The app is already open and a Leave Planner link was tapped. */
+    @Override protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        String link = linkIn(i);
+        if (link != null) web.loadUrl(link);
+    }
+
+    /** Only the plan, request or reply inside a link is used, never the address itself. */
+    private static String linkIn(Intent i) {
+        Uri u = i == null ? null : i.getData();
+        if (u == null || !(ours(u) || "leaveplanner".equals(u.getScheme()))) return null;
+        String f = u.getEncodedFragment();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?:^|&)([pqr]=[A-Za-z0-9_-]+)").matcher(f == null ? "" : f);
+        return m.find() ? HOME + "#" + m.group(1) : null;
     }
 
     private static final String OFFLINE = "<!DOCTYPE html><meta name=viewport content='width=device-width'>"
@@ -148,6 +168,8 @@ public class MainActivity extends Activity {
                 open(Intent.createChooser(i, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
             } });
         }
+        /** Version of this shell, so the website can tell when a new APK is needed. */
+        @JavascriptInterface public int shell() { return 2; }
         @JavascriptInterface public void copy(final String text) {
             runOnUiThread(new Runnable() { public void run() {
                 ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Leave Planner", text));

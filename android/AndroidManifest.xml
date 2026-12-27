@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.naramarham.leaveplanner" android:versionCode="1" android:versionName="1.0">
+    package="com.naramarham.leaveplanner" android:versionCode="2" android:versionName="1.1">
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
   <uses-permission android:name="android.permission.INTERNET" />
   <application android:label="Leave Planner" android:icon="@mipmap/icon" android:theme="@style/App"
@@ -11,6 +11,20 @@
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- Shared plans, requests and replies open here. Android checks /.well-known/assetlinks.json on the website first. -->
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="https" android:host="naramarham.github.io" android:pathPrefix="/leave-planner/" />
+      </intent-filter>
+      <!-- Fallback used by the "Open in the app" button on the website. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="leaveplanner" android:host="open" />
       </intent-filter>
     </activity>
     <provider android:name=".ShareProvider" android:authorities="com.naramarham.leaveplanner.files"

@@ -391,7 +391,9 @@
   "Add team dates": "Ajouter les dates de l’équipe",
   "Paste one or more links your team sent back": "Collez un ou plusieurs liens renvoyés par votre équipe",
   "Team dates stay on this device. Nothing is sent to a server.": "Les dates de l’équipe restent sur cet appareil. Rien n’est envoyé à un serveur.",
-  "Last day to use carried days": "Dernier jour pour utiliser les jours reportés"
+  "Last day to use carried days": "Dernier jour pour utiliser les jours reportés",
+  "Open in the app": "Ouvrir dans l’application",
+  "Do you use the Android app?": "Utilisez-vous l’application Android ?"
  },
  "units": {
   "day": {

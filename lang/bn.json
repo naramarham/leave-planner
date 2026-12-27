@@ -391,7 +391,9 @@
   "Add team dates": "দলের তারিখ যোগ করুন",
   "Paste one or more links your team sent back": "দলের পাঠানো এক বা একাধিক লিংক এখানে পেস্ট করুন",
   "Team dates stay on this device. Nothing is sent to a server.": "দলের তারিখ এই ডিভাইসেই থাকে। কোনো সার্ভারে কিছু পাঠানো হয় না।",
-  "Last day to use carried days": "জের টানা ছুটি ব্যবহারের শেষ দিন"
+  "Last day to use carried days": "জের টানা ছুটি ব্যবহারের শেষ দিন",
+  "Open in the app": "অ্যাপে খুলুন",
+  "Do you use the Android app?": "আপনি কি অ্যান্ড্রয়েড অ্যাপ ব্যবহার করেন?"
  },
  "units": {
   "day": "{n} দিন",
