@@ -311,7 +311,18 @@
   "View this project on GitHub": "Bu projeyi GitHub’da görüntüle",
   "Download the Android app (APK)": "Android uygulamasını indir (APK)",
   "File saved": "Dosya kaydedildi",
-  "Could not save the file": "Dosya kaydedilemedi"
+  "Could not save the file": "Dosya kaydedilemedi",
+  "Shab-e-Barat": "Berat Kandili",
+  "Shab-e-Qadr": "Kadir Gecesi",
+  "Jumatul Bida": "Ramazanın son cuması",
+  "Buddha Purnima": "Vesak (Buda Purnima)",
+  "Janmashtami": "Krişna Canmaştami",
+  "Durga Puja": "Durga Puca",
+  "National Revolution and Solidarity Day": "Ulusal Devrim ve Dayanışma Günü",
+  "Deepavali": "Divali",
+  "Revolution Day (January 25)": "Devrim Günü (25 Ocak)",
+  "Revolution Day (June 30)": "Devrim Günü (30 Haziran)",
+  "Armed Forces Day": "Silahlı Kuvvetler Günü"
  },
  "units": {
   "day": "{n} gün",

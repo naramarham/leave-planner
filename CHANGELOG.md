@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1
+
+- Official 2027 holiday lists for Bangladesh, Indonesia and Malaysia
+- Kuwait: the announced January 2027 dates. Egypt: usual 2027 dates, shown as tentative
+- Fixed: Saudi Arabia's Eid al-Fitr holiday was shown one or two days early
+- Fixed: Qatar's government Eid al-Fitr holiday was missing its first days
+- Fixed: Kuwait, Egypt and Malaysia showed extra Eid days that belonged to 2026 only
+- Deepavali added for Malaysia, and 30 Ramadan for the United Arab Emirates
+
 ## 1.1.0
 
 - Each leave type has its own counting rule: working days, working days + holidays, or calendar days. Maternity and paternity leave start on calendar days

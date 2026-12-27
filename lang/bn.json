@@ -311,7 +311,18 @@
   "View this project on GitHub": "GitHub-এ এই প্রকল্প দেখুন",
   "Download the Android app (APK)": "অ্যান্ড্রয়েড অ্যাপ (APK) ডাউনলোড করুন",
   "File saved": "ফাইল সংরক্ষিত হয়েছে",
-  "Could not save the file": "ফাইল সংরক্ষণ করা যায়নি"
+  "Could not save the file": "ফাইল সংরক্ষণ করা যায়নি",
+  "Shab-e-Barat": "শবে বরাত",
+  "Shab-e-Qadr": "শবে কদর",
+  "Jumatul Bida": "জুমাতুল বিদা",
+  "Buddha Purnima": "বুদ্ধ পূর্ণিমা",
+  "Janmashtami": "জন্মাষ্টমী",
+  "Durga Puja": "দুর্গাপূজা",
+  "National Revolution and Solidarity Day": "জাতীয় বিপ্লব ও সংহতি দিবস",
+  "Deepavali": "দীপাবলি",
+  "Revolution Day (January 25)": "বিপ্লব দিবস (২৫ জানুয়ারি)",
+  "Revolution Day (June 30)": "বিপ্লব দিবস (৩০ জুন)",
+  "Armed Forces Day": "সশস্ত্র বাহিনী দিবস"
  },
  "units": {
   "day": "{n} দিন",

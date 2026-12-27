@@ -311,7 +311,18 @@
   "View this project on GitHub": "Ver este projeto no GitHub",
   "Download the Android app (APK)": "Baixar o aplicativo Android (APK)",
   "File saved": "Arquivo salvo",
-  "Could not save the file": "Não foi possível salvar o arquivo"
+  "Could not save the file": "Não foi possível salvar o arquivo",
+  "Shab-e-Barat": "Noite de Barat",
+  "Shab-e-Qadr": "Noite do Destino",
+  "Jumatul Bida": "Última sexta-feira do Ramadã",
+  "Buddha Purnima": "Vesak (Buddha Purnima)",
+  "Janmashtami": "Krishna Janmashtami",
+  "Durga Puja": "Durga Puja (festa de Durga)",
+  "National Revolution and Solidarity Day": "Dia da Revolução e da Solidariedade Nacional",
+  "Deepavali": "Diwali",
+  "Revolution Day (January 25)": "Dia da Revolução (25 de janeiro)",
+  "Revolution Day (June 30)": "Dia da Revolução (30 de junho)",
+  "Armed Forces Day": "Dia das Forças Armadas"
  },
  "units": {
   "day": {

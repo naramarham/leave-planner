@@ -311,7 +311,18 @@
   "View this project on GitHub": "Lihat projek ini di GitHub",
   "Download the Android app (APK)": "Muat turun aplikasi Android (APK)",
   "File saved": "Fail disimpan",
-  "Could not save the file": "Fail tidak dapat disimpan"
+  "Could not save the file": "Fail tidak dapat disimpan",
+  "Shab-e-Barat": "Nisfu Syaaban",
+  "Shab-e-Qadr": "Lailatulqadar",
+  "Jumatul Bida": "Jumaat terakhir Ramadan",
+  "Buddha Purnima": "Wesak (Buddha Purnima)",
+  "Janmashtami": "Janmashtami",
+  "Durga Puja": "Durga Puja",
+  "National Revolution and Solidarity Day": "Hari Revolusi dan Perpaduan Negara",
+  "Deepavali": "Deepavali",
+  "Revolution Day (January 25)": "Hari Revolusi (25 Januari)",
+  "Revolution Day (June 30)": "Hari Revolusi (30 Jun)",
+  "Armed Forces Day": "Hari Angkatan Tentera"
  },
  "units": {
   "day": "{n} hari",

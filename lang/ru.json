@@ -311,7 +311,18 @@
   "View this project on GitHub": "Открыть проект на GitHub",
   "Download the Android app (APK)": "Скачать приложение для Android (APK)",
   "File saved": "Файл сохранён",
-  "Could not save the file": "Не удалось сохранить файл"
+  "Could not save the file": "Не удалось сохранить файл",
+  "Shab-e-Barat": "Ночь Бараат",
+  "Shab-e-Qadr": "Ночь Предопределения",
+  "Jumatul Bida": "Последняя пятница Рамадана",
+  "Buddha Purnima": "Весак (Будда-пурнима)",
+  "Janmashtami": "Кришна-джанмаштами",
+  "Durga Puja": "Дурга-пуджа",
+  "National Revolution and Solidarity Day": "День национальной революции и солидарности",
+  "Deepavali": "Дивали",
+  "Revolution Day (January 25)": "День революции (25 января)",
+  "Revolution Day (June 30)": "День революции (30 июня)",
+  "Armed Forces Day": "День вооружённых сил"
  },
  "units": {
   "day": {

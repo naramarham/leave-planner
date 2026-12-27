@@ -311,7 +311,18 @@
   "View this project on GitHub": "GitHubでプロジェクトを見る",
   "Download the Android app (APK)": "Androidアプリ（APK）をダウンロード",
   "File saved": "ファイルを保存しました",
-  "Could not save the file": "ファイルを保存できませんでした"
+  "Could not save the file": "ファイルを保存できませんでした",
+  "Shab-e-Barat": "シャベ・バラート",
+  "Shab-e-Qadr": "ライラトル・カドル",
+  "Jumatul Bida": "ラマダン最後の金曜日",
+  "Buddha Purnima": "仏誕祭（ブッダ・プルニマ）",
+  "Janmashtami": "クリシュナ生誕祭",
+  "Durga Puja": "ドゥルガー・プージャー",
+  "National Revolution and Solidarity Day": "国民革命と連帯の日",
+  "Deepavali": "ディーパバリ",
+  "Revolution Day (January 25)": "革命記念日（1月25日）",
+  "Revolution Day (June 30)": "革命記念日（6月30日）",
+  "Armed Forces Day": "軍隊記念日"
  },
  "units": {
   "day": "{n}日",

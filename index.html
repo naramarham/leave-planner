@@ -574,11 +574,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.1.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.1.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 2, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 3, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -893,6 +893,17 @@
     "Revolution Day (January 25, moved)": ["یوم انقلاب (25 جنوری، منتقل شدہ)","ثورة 25 يناير (منقولة)","革命日（1月25日，调休）","क्रांति दिवस (25 जनवरी, बदली तारीख)","Día de la Revolución (25 de enero, trasladado)"],
     "Revolution Day (June 30, moved)": ["یوم انقلاب (30 جون، منتقل شدہ)","ثورة 30 يونيو (منقولة)","革命日（6月30日，调休）","क्रांति दिवस (30 जून, बदली तारीख)","Día de la Revolución (30 de junio, trasladado)"],
     "Armed Forces Day (moved)": ["یوم مسلح افواج (منتقل شدہ)","عيد القوات المسلحة (منقول)","建军节（调休）","सशस्त्र बल दिवस (बदली तारीख)","Día de las Fuerzas Armadas (trasladado)"],
+    "Shab-e-Barat": ["شبِ برات","ليلة النصف من شعبان","拜拉特夜","शब-ए-बारात","Noche de Barat"],
+    "Shab-e-Qadr": ["شبِ قدر","ليلة القدر","盖德尔夜","शब-ए-क़द्र","Noche del Destino"],
+    "Jumatul Bida": ["جمعۃ الوداع","الجمعة اليتيمة","斋月最后聚礼日","जुमातुल विदा","Último viernes de Ramadán"],
+    "Buddha Purnima": ["بدھ پورنیما","بوذا بورنيما","佛诞节","बुद्ध पूर्णिमा","Vesak (Buddha Purnima)"],
+    "Janmashtami": ["جنم اشٹمی","جانماشتامي","克里希纳诞辰节","जन्माष्टमी","Krishna Janmashtami"],
+    "Durga Puja": ["درگا پوجا","دورغا بوجا","杜尔迦节","दुर्गा पूजा","Durga Puya"],
+    "National Revolution and Solidarity Day": ["قومی انقلاب و یکجہتی کا دن","يوم الثورة الوطنية والتضامن","国家革命与团结日","राष्ट्रीय क्रांति और एकजुटता दिवस","Día de la Revolución y la Solidaridad Nacional"],
+    "Deepavali": ["دیپاولی","ديبافالي","屠妖节","दीपावली","Diwali"],
+    "Revolution Day (January 25)": ["یومِ انقلاب (25 جنوری)","عيد ثورة 25 يناير","革命日（1月25日）","क्रांति दिवस (25 जनवरी)","Día de la Revolución (25 de enero)"],
+    "Revolution Day (June 30)": ["یومِ انقلاب (30 جون)","عيد ثورة 30 يونيو","革命日（6月30日）","क्रांति दिवस (30 जून)","Día de la Revolución (30 de junio)"],
+    "Armed Forces Day": ["یومِ مسلح افواج","عيد القوات المسلحة","武装部队日","सशस्त्र बल दिवस","Día de las Fuerzas Armadas"],
     "Coptic Easter": ["قبطی ایسٹر","عيد القيامة المجيد","科普特复活节","कॉप्टिक ईस्टर","Pascua copta"],
     "Sham El Nessim": ["شم النسیم","شم النسيم","闻风节","शाम अल-नसीम","Sham el-Nessim"],
     "Pancasila Day": ["یوم پنچ شیلا","يوم البانتشاسيلا","建国五原则日","पंचशील दिवस","Día de Pancasila"],
@@ -1127,26 +1138,26 @@
     SA: { name: 'Saudi Arabia', weekend: 'fri-sat', offset: 0,
       fixed: [[1, 22, 'Founding Day'], [8, 23, 'Saudi National Day']],
       lunar: [
-        { a: '10-1', from: -2, to: 1, name: 'Eid al-Fitr holiday' },
+        { a: '9-29', from: 1, to: 4, name: 'Eid al-Fitr holiday' },
         { a: '12-9', from: 0, to: 3, name: 'Arafat Day / Eid al-Adha holiday' }
       ],
-      note: 'Fixed holidays: Founding Day (Feb 22) and National Day (Sep 23). The Eid al-Fitr holiday is shown as 4 days starting on 29 Ramadan, and the Eid al-Adha holiday as 4 days starting on Arafat Day. Exact days are announced by royal decree and can differ from year to year. Private-sector and government rules can differ.' },
+      note: 'Fixed holidays: Founding Day (Feb 22) and National Day (Sep 23). The Eid al-Fitr holiday is shown as 4 days starting the day after 29 Ramadan (the private-sector rule), and the Eid al-Adha holiday as 4 days starting on Arafat Day. Exact days are announced by royal decree and can differ from year to year. Private-sector and government rules can differ.' },
     AE: { name: 'United Arab Emirates', weekend: 'sat-sun', offset: 0,
       fixed: [[0, 1, 'New Year\'s Day'], [11, 2, 'National Day'], [11, 3, 'National Day']],
       lunar: [
-        { a: '10-1', from: 0, to: 2, name: 'Eid Al Fitr' }, { a: '12-9', from: 0, to: 0, name: 'Arafah Day' },
+        { a: '9-30', from: 0, to: 0, name: 'Eid Al Fitr' }, { a: '10-1', from: 0, to: 2, name: 'Eid Al Fitr' }, { a: '12-9', from: 0, to: 0, name: 'Arafah Day' },
         { a: '12-10', from: 0, to: 2, name: 'Eid Al Adha' }, { a: '1-1', from: 0, to: 0, name: 'Hijri New Year' },
         { a: '3-12', from: 0, to: 0, name: 'Prophet\'s Birthday' }
       ],
       note: 'Fixed holidays per the UAE government portal: New Year\'s Day (Jan 1) and National Day (Dec 2 and 3). Islamic holidays follow the moon and are announced shortly before. If Ramadan has 30 days, its last day is also a holiday. Holidays that fall on a weekend are not moved. Emirates and sectors can differ.' },
-    TR: { name: 'Türkiye', weekend: 'sat-sun', offset: 0,
+    TR: { name: 'Türkiye', weekend: 'sat-sun', offset: 0, checked: 2027,
       fixed: [[0, 1, 'New Year\'s Day'], [3, 23, 'National Sovereignty and Children\'s Day'], [4, 1, 'Labour and Solidarity Day'],
         [4, 19, 'Atatürk, Youth and Sports Day'], [6, 15, 'Democracy and National Unity Day'], [7, 30, 'Victory Day'], [9, 29, 'Republic Day']],
       lunar: [
         { a: '10-1', from: 0, to: 2, name: 'Ramazan Bayramı' }, { a: '12-10', from: 0, to: 3, name: 'Kurban Bayramı' }
       ],
       note: 'Fixed holidays: Jan 1, Apr 23, May 1, May 19, Jul 15, Aug 30 and Oct 29. Ramazan Bayramı is 3 days and Kurban Bayramı is 4 days. The half-day holidays on the eves (arife) are not shown. The government sometimes adds bridge days to extend Eid, announced shortly before.' },
-    BD: { name: 'Bangladesh', weekend: 'fri-sat', offset: 1,
+    BD: { name: 'Bangladesh', weekend: 'fri-sat', offset: 1, checked: 2027, full: { 2027: true },
       fixed: [
         [1, 21, 'Shaheed Day / International Mother Language Day'], [2, 26, 'Independence Day'],
         [3, 14, 'Pohela Boishakh', 'Declared by executive order in 2026. Confirm yearly.'], [4, 1, 'May Day'],
@@ -1156,61 +1167,90 @@
         { a: '10-1', from: 0, to: 2, name: 'Eid ul Fitr' }, { a: '12-10', from: 0, to: 2, name: 'Eid ul Adha' },
         { a: '1-10', from: 0, to: 0, name: 'Ashura' }, { a: '3-12', from: 0, to: 0, name: 'Eid-e-Miladunnabi' }
       ],
-      note: 'Based on the government\'s approved 2026 holiday list. Pohela Boishakh and Mass Uprising Day (Aug 5) can change yearly. The government usually adds extra days around Eid by notice, and Shab-e-Barat, Shab-e-Qadr, Jumatul Bida, Buddha Purnima, Janmashtami and Durga Puja are not included, so check the official list.' }
+      note: 'For 2027 this is the full government list approved on 2 November 2026, including executive-order days (Chaitra Sankranti is left out, as it applies to three hill districts only). For other years only the main holidays are shown: extra Eid days, Shab-e-Barat, Shab-e-Qadr, Jumatul Bida, Buddha Purnima, Janmashtami and Durga Puja are not included, so check the official list.',
+      years: { 2027: [
+        [0, 24, 'Shab-e-Barat', '', true], [1, 21, 'Shaheed Day / International Mother Language Day'], [2, 5, 'Jumatul Bida', '', true], [2, 7, 'Shab-e-Qadr', '', true],
+        [2, 8, 'Eid ul Fitr (Day 1)', '', true], [2, 9, 'Eid ul Fitr (Day 2)', '', true], [2, 10, 'Eid ul Fitr (Day 3)', '', true], [2, 11, 'Eid ul Fitr (Day 4)', '', true],
+        [2, 12, 'Eid ul Fitr (Day 5)', '', true], [2, 26, 'Independence Day'], [3, 14, 'Pohela Boishakh'], [4, 1, 'May Day'],
+        [4, 15, 'Eid ul Adha (Day 1)', '', true], [4, 16, 'Eid ul Adha (Day 2)', '', true], [4, 17, 'Eid ul Adha (Day 3)', '', true], [4, 18, 'Eid ul Adha (Day 4)', '', true],
+        [4, 19, 'Eid ul Adha (Day 5)', '', true], [4, 20, 'Buddha Purnima / Eid ul Adha (Day 6)'], [5, 16, 'Ashura', '', true], [7, 5, 'Mass Uprising Day'],
+        [7, 15, 'Eid-e-Miladunnabi', '', true], [7, 25, 'Janmashtami'], [9, 9, 'Durga Puja (Day 1)'], [9, 10, 'Durga Puja (Day 2)'],
+        [10, 7, 'National Revolution and Solidarity Day'], [11, 16, 'Victory Day'], [11, 25, 'Christmas Day'] ] } }
   };
   Object.assign(COUNTRIES, {
     KW: { name: 'Kuwait', weekend: 'fri-sat', offset: 0,
       fixed: [[0, 1, 'New Year\'s Day'], [1, 25, 'National Day'], [1, 26, 'Liberation Day']],
       lunar: [
-        { a: '7-27', from: 0, to: 0, name: 'Isra and Mi\'raj' }, { a: '10-1', from: -1, to: 2, name: 'Eid al-Fitr holiday' },
-        { a: '12-9', from: 0, to: 5, name: 'Arafat Day / Eid al-Adha holiday' }, { a: '1-1', from: 0, to: 0, name: 'Hijri New Year' },
+        { a: '7-27', from: 0, to: 0, name: 'Isra and Mi\'raj' }, { a: '10-1', from: 0, to: 2, name: 'Eid al-Fitr holiday' },
+        { a: '12-9', from: 0, to: 3, name: 'Arafat Day / Eid al-Adha holiday' }, { a: '1-1', from: 0, to: 0, name: 'Hijri New Year' },
         { a: '3-12', from: 0, to: 0, name: 'Prophet\'s Birthday', note: 'Can be moved to a Thursday by cabinet decision.' }
       ],
-      note: 'Fixed holidays: New Year (Jan 1), National Day (Feb 25) and Liberation Day (Feb 26). Eid holiday lengths are set by cabinet decision each year and often get extra days, so the Eid ranges shown are the 2026 pattern. In 2026 Isra and Mi\'raj was listed on Jan 18 and the Prophet\'s Birthday on Aug 27 (moved days), while the calculation gives Jan 16 and Aug 25, so treat those two as tentative.' },
+      note: 'Fixed holidays: New Year (Jan 1), National Day (Feb 25) and Liberation Day (Feb 26). The Eid holidays are shown at their legal length (3 days, plus Arafat Day) and often get extra days by cabinet decision. For January 2027 the Civil Service Commission announced Sunday, Jan 3 (New Year) and Thursday, Jan 7 (Isra and Mi\'raj) for government bodies, so private employers may differ.',
+      moved: { 2026: ['7-27@1', '3-12@8'], 2027: ['7-27@1'] },
+      years: { 2026: [[0, 18, 'Isra and Mi\'raj'], [2, 19, 'Eid al-Fitr holiday', '', true], [4, 30, 'Arafat Day / Eid al-Adha holiday', '', true], [4, 31, 'Arafat Day / Eid al-Adha holiday', '', true], [7, 27, 'Prophet\'s Birthday']],
+        2027: [[0, 3, 'New Year\'s Day'], [0, 7, 'Isra and Mi\'raj']] } },
     QA: { name: 'Qatar', weekend: 'fri-sat', offset: 0,
       fixed: [[1, { nth: 2, dow: 1 }, 'National Sports Day', 'Second Tuesday of February.'], [11, 18, 'Qatar National Day']],
       lunar: [
-        { a: '10-1', from: 0, to: 3, name: 'Eid al-Fitr' }, { a: '12-10', from: -1, to: 3, name: 'Eid al-Adha holiday' }
+        { a: '9-28', from: 0, to: 1, name: 'Eid al-Fitr holiday' }, { a: '9-30', from: 0, to: 0, name: 'Eid al-Fitr holiday' }, { a: '10-1', from: 0, to: 3, name: 'Eid al-Fitr' },
+        { a: '12-10', from: -1, to: 3, name: 'Eid al-Adha holiday' }
       ],
-      note: 'Fixed holidays: National Sports Day (second Tuesday of February) and Qatar National Day (Dec 18). Eid holidays are announced by the Emir and can be longer for government staff than for the private sector. One-off holidays, such as the July 2026 national mourning days, are shown only for the year they were announced.',
+      note: 'Fixed holidays: National Sports Day (second Tuesday of February) and Qatar National Day (Dec 18). The Eid holidays shown are the government ones: 28 Ramadan to 4 Shawwal, and 9 to 13 Dhu al-Hijjah. The private sector usually gets fewer days, so check with your employer. One-off holidays, such as the July 2026 national mourning days, are shown only for the year they were announced.',
       years: { 2026: [[6, 13, 'National mourning holiday (Day 1)', 'One-off 2026 government holiday.', true], [6, 14, 'National mourning holiday (Day 2)', 'One-off 2026 government holiday.', true], [6, 15, 'National mourning holiday (Day 3)', 'One-off 2026 government holiday.', true], [6, 16, 'National mourning holiday (Day 4)', 'One-off 2026 government holiday.', true]] },
       },
     EG: { name: 'Egypt', weekend: 'fri-sat', offset: 0,
       fixed: [[0, 7, 'Coptic Christmas'], [3, 25, 'Sinai Liberation Day'], [6, 23, 'Revolution Day (July 23)']],
       lunar: [
-        { a: '10-1', from: -1, to: 3, name: 'Eid al-Fitr holiday' }, { a: '12-9', from: 0, to: 5, name: 'Arafat Day / Eid al-Adha holiday' }
+        { a: '10-1', from: 0, to: 2, name: 'Eid al-Fitr holiday' }, { a: '12-9', from: 0, to: 3, name: 'Arafat Day / Eid al-Adha holiday' }
       ],
-      note: 'Egypt often moves mid-week holidays to a Thursday and decides the Eid length by cabinet decision. For 2026 the moved dates (Jan 25 Revolution Day, Labour Day, June 30, Armed Forces Day), Coptic Easter and Sham El Nessim, Hijri New Year and the Prophet\'s Birthday are listed from the published 2026 calendar. Those are available for 2026 only.',
+      note: 'Egypt often moves mid-week holidays to a Thursday and decides the Eid length by cabinet decision. For 2026 the moved dates (Jan 25 Revolution Day, Labour Day, June 30, Armed Forces Day), Coptic Easter and Sham El Nessim, Hijri New Year and the Prophet\'s Birthday are listed from the published 2026 calendar. For 2027 the usual dates are shown as tentative, because the cabinet decides on moves shortly before each holiday. Coptic Easter is normally a day off for Christian employees only.',
       years: { 2026: [
-        [0, 29, 'Revolution Day (January 25, moved)', 'Moved to Thursday in 2026.', true], [3, 12, 'Coptic Easter', '', false], [3, 13, 'Sham El Nessim', '', false],
+        [0, 29, 'Revolution Day (January 25, moved)', 'Moved to Thursday in 2026.', true], [2, 19, 'Eid al-Fitr holiday', '', true], [2, 23, 'Eid al-Fitr holiday', '', true], [4, 30, 'Arafat Day / Eid al-Adha holiday', '', true], [4, 31, 'Arafat Day / Eid al-Adha holiday', '', true],
+        [3, 12, 'Coptic Easter', '', true], [3, 13, 'Sham El Nessim', '', false],
         [4, 7, 'Labour Day (moved)', 'Moved to Thursday in 2026.', true], [5, 18, 'Hijri New Year', 'Moved to Thursday in 2026.', true],
         [6, 2, 'Revolution Day (June 30, moved)', 'Moved to Thursday in 2026.', true], [7, 27, 'Prophet\'s Birthday', 'Moved to Thursday in 2026.', true],
-        [9, 8, 'Armed Forces Day (moved)', 'Moved to Thursday in 2026.', true] ] },
+        [9, 8, 'Armed Forces Day (moved)', 'Moved to Thursday in 2026.', true] ],
+        2027: [[0, 25, 'Revolution Day (January 25)', '', true], [4, 1, 'Labour Day', '', true], [4, 3, 'Sham El Nessim'], [5, 6, 'Hijri New Year', '', true], [5, 30, 'Revolution Day (June 30)', '', true], [7, 14, 'Prophet\'s Birthday', '', true], [9, 6, 'Armed Forces Day', '', true]] },
       yearsOnly: 'Coptic Easter, Sham El Nessim, moved holidays, Hijri New Year and Prophet\'s Birthday' },
-    ID: { name: 'Indonesia', weekend: 'sat-sun', offset: 0,
+    ID: { name: 'Indonesia', weekend: 'sat-sun', offset: 0, checked: 2027, full: { 2027: true },
       fixed: [[0, 1, 'New Year\'s Day'], [4, 1, 'Labour Day'], [5, 1, 'Pancasila Day'], [7, 17, 'Independence Day'], [11, 25, 'Christmas Day']],
       lunar: [
         { a: '7-27', from: 0, to: 0, name: 'Isra Mi\'raj' }, { a: '10-1', from: 0, to: 1, name: 'Idul Fitri', o: 1 },
         { a: '12-10', from: 0, to: 0, name: 'Idul Adha' }, { a: '1-1', from: 0, to: 0, name: 'Islamic New Year (1 Muharram)' },
         { a: '3-12', from: 0, to: 0, name: 'Maulid Nabi' }
       ],
-      note: 'Fixed national holidays plus calculated Islamic holidays. Chinese New Year, Nyepi, Good Friday, Easter, Ascension and Waisak do not follow the Islamic or fixed calendar, so they are listed from the published 2026 calendar. Collective leave days (cuti bersama) are shown as tentative because private employers may not give them.',
+      note: 'Fixed national holidays plus calculated Islamic holidays. Chinese New Year, Nyepi, Good Friday, Easter, Ascension and Waisak do not follow the Islamic or fixed calendar, so they are listed from the official 2026 and 2027 calendars (the 2027 joint ministerial decree was signed on 15 September 2026). Collective leave days (cuti bersama) are shown as tentative because private employers may not give them.',
       years: { 2026: [
         [1, 17, 'Imlek (Chinese New Year)'], [2, 19, 'Nyepi'], [3, 3, 'Good Friday'], [3, 5, 'Easter Sunday'], [4, 14, 'Ascension Day'], [4, 31, 'Waisak'],
         [1, 16, 'Cuti bersama: Imlek', 'Collective leave. Check with your employer.', true], [2, 18, 'Cuti bersama: Nyepi', 'Collective leave. Check with your employer.', true],
         [2, 20, 'Cuti bersama: Idul Fitri', 'Collective leave. Check with your employer.', true], [2, 23, 'Cuti bersama: Idul Fitri', 'Collective leave. Check with your employer.', true],
         [2, 24, 'Cuti bersama: Idul Fitri', 'Collective leave. Check with your employer.', true], [4, 15, 'Cuti bersama: Ascension Day', 'Collective leave. Check with your employer.', true],
-        [4, 28, 'Cuti bersama: Idul Adha', 'Collective leave. Check with your employer.', true], [11, 24, 'Cuti bersama: Christmas', 'Collective leave. Check with your employer.', true] ] },
+        [4, 28, 'Cuti bersama: Idul Adha', 'Collective leave. Check with your employer.', true], [11, 24, 'Cuti bersama: Christmas', 'Collective leave. Check with your employer.', true] ],
+        2027: [
+        [0, 1, 'New Year\'s Day'], [0, 5, 'Isra Mi\'raj'], [1, 6, 'Imlek (Chinese New Year)'],
+        [2, 8, 'Nyepi'], [2, 10, 'Idul Fitri (Day 1)', '', true], [2, 11, 'Idul Fitri (Day 2)', '', true],
+        [2, 26, 'Good Friday'], [2, 28, 'Easter Sunday'], [4, 1, 'Labour Day'],
+        [4, 6, 'Ascension Day'], [4, 17, 'Idul Adha', '', true], [4, 20, 'Waisak'],
+        [5, 1, 'Pancasila Day'], [5, 6, 'Islamic New Year (1 Muharram)'], [7, 15, 'Maulid Nabi'],
+        [7, 17, 'Independence Day'], [11, 25, 'Christmas Day'], [11, 26, 'Isra Mi\'raj'],
+        [1, 5, 'Cuti bersama: Imlek', 'Collective leave. Check with your employer.', true], [2, 9, 'Cuti bersama: Idul Fitri', 'Collective leave. Check with your employer.', true], [2, 12, 'Cuti bersama: Idul Fitri', 'Collective leave. Check with your employer.', true],
+        [2, 15, 'Cuti bersama: Idul Fitri', 'Collective leave. Check with your employer.', true], [2, 25, 'Cuti bersama: Good Friday', 'Collective leave. Check with your employer.', true], [4, 18, 'Cuti bersama: Idul Adha', 'Collective leave. Check with your employer.', true],
+        [4, 19, 'Cuti bersama: Waisak', 'Collective leave. Check with your employer.', true], [11, 24, 'Cuti bersama: Christmas', 'Collective leave. Check with your employer.', true] ] },
       yearsOnly: 'Chinese New Year, Nyepi, Easter holidays, Waisak and collective leave' },
-    MY: { name: 'Malaysia', weekend: 'sat-sun', offset: 0,
+    MY: { name: 'Malaysia', weekend: 'sat-sun', offset: 0, checked: 2027, full: { 2027: true },
       fixed: [[4, 1, 'Labour Day'], [7, 31, 'National Day'], [8, 16, 'Malaysia Day'], [5, { nth: 1, dow: 0 }, 'Birthday of the Yang di-Pertuan Agong', 'First Monday of June.'], [11, 25, 'Christmas Day']],
       lunar: [
-        { a: '10-1', from: -1, to: 2, name: 'Hari Raya Aidilfitri', o: 1 }, { a: '12-10', from: 0, to: 0, name: 'Hari Raya Haji' },
+        { a: '10-1', from: 0, to: 1, name: 'Hari Raya Aidilfitri', o: 1 }, { a: '12-10', from: 0, to: 0, name: 'Hari Raya Haji' },
         { a: '1-1', from: 0, to: 0, name: 'Awal Muharram', o: 1 }, { a: '3-12', from: 0, to: 0, name: 'Maulidur Rasul' }
       ],
-      note: 'Federal holidays only. State holidays (such as sultans\' birthdays) and Deepavali, which is a state-level holiday in some states, are not included. Some states (Kelantan, Terengganu, Kedah and Johor, depending on the year) use a Friday–Saturday weekend, so check the Weekend setting. Chinese New Year and Wesak are listed from the published 2026 calendar.',
-      years: { 2026: [[1, 17, 'Chinese New Year'], [1, 18, 'Chinese New Year (Day 2)'], [4, 31, 'Wesak Day']] },
-      yearsOnly: 'Chinese New Year and Wesak' }
+      note: 'Federal holidays only. State holidays (such as sultans\' birthdays) are not included, and a few federal holidays differ by state (Deepavali is not a holiday in Sarawak, for example). Some states (Kelantan, Terengganu, Kedah and Johor, depending on the year) use a Friday–Saturday weekend, so check the Weekend setting. For 2027 this is the official list from the Prime Minister\'s Department. Replacement days for holidays on a weekend are not shown.',
+      years: { 2026: [[1, 17, 'Chinese New Year'], [1, 18, 'Chinese New Year (Day 2)'], [4, 31, 'Wesak Day'], [2, 20, 'Hari Raya Aidilfitri', '', true], [2, 23, 'Hari Raya Aidilfitri', '', true], [10, 8, 'Deepavali']],
+        2027: [
+        [1, 6, 'Chinese New Year'], [1, 7, 'Chinese New Year (Day 2)'], [2, 10, 'Hari Raya Aidilfitri (Day 1)', '', true], [2, 11, 'Hari Raya Aidilfitri (Day 2)', '', true],
+        [4, 1, 'Labour Day'], [4, 17, 'Hari Raya Haji (Day 1)', '', true], [4, 18, 'Hari Raya Haji (Day 2)', '', true], [4, 20, 'Wesak Day'],
+        [5, 6, 'Awal Muharram'], [5, 7, 'Birthday of the Yang di-Pertuan Agong'], [7, 15, 'Maulidur Rasul'], [7, 31, 'National Day'],
+        [8, 16, 'Malaysia Day'], [9, 28, 'Deepavali', '', true], [11, 25, 'Christmas Day'] ] },
+      yearsOnly: 'Chinese New Year, Wesak and Deepavali' }
   });
   var COUNTRY_ORDER = ['PK', 'SA', 'AE', 'TR', 'BD', 'KW', 'QA', 'EG', 'ID', 'MY'];
   var TZ_COUNTRY = { 'Asia/Karachi': 'PK', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Europe/Istanbul': 'TR', 'Asia/Istanbul': 'TR', 'Asia/Dhaka': 'BD', 'Asia/Kuwait': 'KW', 'Asia/Qatar': 'QA', 'Africa/Cairo': 'EG', 'Asia/Jakarta': 'ID', 'Asia/Pontianak': 'ID', 'Asia/Makassar': 'ID', 'Asia/Jayapura': 'ID', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Kuching': 'MY' };
@@ -1238,8 +1278,8 @@
   function ensureYear(y) {
     if (genYears[y]) return;
     genYears[y] = true;
-    var C = cur();
-    C.fixed.forEach(function (f) {
+    var C = cur(), full = !!(C.full && C.full[y]); // full: C.years[y] is the complete official list, so nothing is calculated
+    if (!full) C.fixed.forEach(function (f) {
       var fd = f[1];
       if (typeof fd === 'object') { // "nth weekday of the month"
         var first = dow(new Date(y, f[0], 1, 12));
@@ -1254,7 +1294,7 @@
       if (H[k] && H[k].name.indexOf(name) < 0) H[k].name += ' / ' + name;
       else if (!H[k]) H[k] = { name: name, approx: !!f[4], note: f[3] || '' };
     });
-    if (hijriOK) {
+    if (hijriOK && !full) {
       // scan a little beyond the year so events that straddle New Year are found
       var d = new Date(y - 1, 11, 20, 12), end = new Date(y + 1, 0, 10, 12);
       while (d <= end) {
@@ -1264,6 +1304,7 @@
           for (var r = ev.from; r <= ev.to; r++) {
             var day = addDays(d, r + S.offset + (ev.o || 0));
             if (day.getFullYear() !== y) continue;
+            if (C.moved && (C.moved[y] || []).indexOf(ev.a + '@' + (day.getMonth() + 1)) > -1) continue; // the government gave it another date, listed in years
             var n = r - ev.from + 1;
             var name = ev.labels ? ev.labels[n - 1] : (ev.to > ev.from ? ev.name + ' (Day ' + n + ')' : ev.name);
             var hk = key(day);
@@ -1993,10 +2034,11 @@
   $('bClear').addEventListener('click', function () { var u = undoer(); leaveSet = {}; anchor = null; save(); renderAll(); toast(T('All leaves cleared'), T('Undo'), u); });
   $('bResetHol').addEventListener('click', function () { var u = undoer(); S.hol = {}; pruneLeaves(); save(); renderAll(); toast(T('Custom holidays reset'), T('Undo'), u); });
 
-  var CHECKED = 2026; // the last year whose holiday lists were checked against published calendars
+  // the last year whose holiday list was checked against a published one, unless the country has its own "checked"
+  var CHECKED = 2026;
   function renderYearNote() {
     var C = cur(), el = $('yrNote'), t = '';
-    if (S.year > CHECKED) t = T('Holidays for {y} are expected dates. Check them once {c} publishes the official list.', { y: S.year, c: CN(S.country) });
+    if (S.year > (C.checked || CHECKED)) t = T('Holidays for {y} are expected dates. Check them once {c} publishes the official list.', { y: S.year, c: CN(S.country) });
     if (C.yearsOnly && !(C.years && C.years[S.year])) t += (t ? ' ' : '') + T('Not included for {y}: {x}. You can add them in Holiday mode.', { y: S.year, x: EN ? C.yearsOnly : T('some holidays that change every year') });
     el.textContent = t; el.hidden = !t;
     $('yNote2').textContent = t; $('yNote2').hidden = !t;
