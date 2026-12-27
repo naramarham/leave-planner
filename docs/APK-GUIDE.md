@@ -24,7 +24,7 @@ KEYSTORE=/path/to/leave-planner-key.p12 KEYPASS='your password' ./android/build.
 
 The result is `android/build/leave-planner.apk`. For each new APK, raise `versionCode` and `versionName` in `android/AndroidManifest.xml`.
 
-When a new APK is needed, also raise the number in `shell()` in `MainActivity.java` and `SHELL` in `index.html`. People with an older app then see the download link in **Settings**.
+When a new APK is needed, also raise the number in `shell()` in `MainActivity.java` and `SHELL` in `index.html`. Settings shows it as the APK version: shell 2 is 1.1, shell 3 is 1.2, so keep `versionName` in step. People with an older app then see the download link in **Settings**.
 
 ## Links that open in the app
 

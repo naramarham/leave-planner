@@ -393,7 +393,9 @@
   "Team dates stay on this device. Nothing is sent to a server.": "チームの日程はこの端末にだけ保存され、サーバーには送信されません。",
   "Last day to use carried days": "繰り越し日数の使用期限",
   "Open in the app": "アプリで開く",
-  "Do you use the Android app?": "Androidアプリをお使いですか？"
+  "Do you use the Android app?": "Androidアプリをお使いですか？",
+  "Features and holidays: version {v} (updates by itself)": "機能と祝日：バージョン {v}（自動更新）",
+  "Android app (APK): version {v}": "Androidアプリ（APK）：バージョン {v}"
  },
  "units": {
   "day": "{n}日",

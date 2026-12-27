@@ -393,7 +393,9 @@
   "Team dates stay on this device. Nothing is sent to a server.": "দলের তারিখ এই ডিভাইসেই থাকে। কোনো সার্ভারে কিছু পাঠানো হয় না।",
   "Last day to use carried days": "জের টানা ছুটি ব্যবহারের শেষ দিন",
   "Open in the app": "অ্যাপে খুলুন",
-  "Do you use the Android app?": "আপনি কি অ্যান্ড্রয়েড অ্যাপ ব্যবহার করেন?"
+  "Do you use the Android app?": "আপনি কি অ্যান্ড্রয়েড অ্যাপ ব্যবহার করেন?",
+  "Features and holidays: version {v} (updates by itself)": "ফিচার ও ছুটির দিন: সংস্করণ {v} (নিজে থেকে আপডেট হয়)",
+  "Android app (APK): version {v}": "অ্যান্ড্রয়েড অ্যাপ (APK): সংস্করণ {v}"
  },
  "units": {
   "day": "{n} দিন",

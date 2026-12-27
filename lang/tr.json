@@ -393,7 +393,9 @@
   "Team dates stay on this device. Nothing is sent to a server.": "Ekip tarihleri bu cihazda kalır. Hiçbir sunucuya bir şey gönderilmez.",
   "Last day to use carried days": "Devreden günleri kullanmak için son gün",
   "Open in the app": "Uygulamada aç",
-  "Do you use the Android app?": "Android uygulamasını kullanıyor musunuz?"
+  "Do you use the Android app?": "Android uygulamasını kullanıyor musunuz?",
+  "Features and holidays: version {v} (updates by itself)": "Özellikler ve tatiller: sürüm {v} (kendiliğinden güncellenir)",
+  "Android app (APK): version {v}": "Android uygulaması (APK): sürüm {v}"
  },
  "units": {
   "day": "{n} gün",

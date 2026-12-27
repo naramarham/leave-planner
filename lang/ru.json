@@ -393,7 +393,9 @@
   "Team dates stay on this device. Nothing is sent to a server.": "Даты команды остаются на этом устройстве. На сервер ничего не отправляется.",
   "Last day to use carried days": "Последний день для перенесённых дней",
   "Open in the app": "Открыть в приложении",
-  "Do you use the Android app?": "Пользуетесь приложением для Android?"
+  "Do you use the Android app?": "Пользуетесь приложением для Android?",
+  "Features and holidays: version {v} (updates by itself)": "Функции и праздники: версия {v} (обновляется само)",
+  "Android app (APK): version {v}": "Приложение для Android (APK): версия {v}"
  },
  "units": {
   "day": {

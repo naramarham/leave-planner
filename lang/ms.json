@@ -393,7 +393,9 @@
   "Team dates stay on this device. Nothing is sent to a server.": "Tarikh pasukan kekal pada peranti ini. Tiada apa-apa dihantar ke pelayan.",
   "Last day to use carried days": "Hari terakhir menggunakan cuti bawa ke hadapan",
   "Open in the app": "Buka dalam aplikasi",
-  "Do you use the Android app?": "Anda guna aplikasi Android?"
+  "Do you use the Android app?": "Anda guna aplikasi Android?",
+  "Features and holidays: version {v} (updates by itself)": "Ciri dan cuti umum: versi {v} (dikemas kini sendiri)",
+  "Android app (APK): version {v}": "Aplikasi Android (APK): versi {v}"
  },
  "units": {
   "day": "{n} hari",

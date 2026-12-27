@@ -393,7 +393,9 @@
   "Team dates stay on this device. Nothing is sent to a server.": "تاریخ‌های تیم روی همین دستگاه می‌مانند. چیزی به سرور فرستاده نمی‌شود.",
   "Last day to use carried days": "آخرین روز استفاده از روزهای انتقالی",
   "Open in the app": "باز کردن در برنامه",
-  "Do you use the Android app?": "از برنامهٔ اندروید استفاده می‌کنید؟"
+  "Do you use the Android app?": "از برنامهٔ اندروید استفاده می‌کنید؟",
+  "Features and holidays: version {v} (updates by itself)": "امکانات و تعطیلات: نسخهٔ {v} (خودکار به‌روز می‌شود)",
+  "Android app (APK): version {v}": "برنامهٔ اندروید (APK): نسخهٔ {v}"
  },
  "units": {
   "day": "{n} روز",

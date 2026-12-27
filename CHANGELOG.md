@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+
+- Inside the Android app, Settings shows two labelled versions: the features (which update by themselves) and the APK
+
 ## 1.2.1
 
 - **Android app 1.1:** plan, request and reply links open in the app, so a manager's reply is added with one tap. Install it over the old app, your leaves stay

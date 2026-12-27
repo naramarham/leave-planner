@@ -619,6 +619,7 @@
     <div class="card" id="appVer">
       <h2>App version</h2>
       <p class="note" id="verNow" style="margin-top:0"></p>
+      <p class="note" id="verApk" style="margin-top:4px" hidden></p>
       <button class="btn" id="bUpd" style="margin-top:12px">Check for updates</button>
       <p class="hint" id="updSt" role="status"></p>
       <div class="links">
@@ -655,11 +656,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.2.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.2.2'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 5, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 6, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -978,6 +979,8 @@
     "Last day to use carried days": ["منتقل شدہ چھٹیاں استعمال کرنے کا آخری دن","آخر يوم لاستخدام الأيام المرحّلة","结转假期的最后使用日","आगे लाई गई छुट्टियाँ इस्तेमाल करने का आखिरी दिन","Último día para usar los días acumulados"],
     "Open in the app": ["ایپ میں کھولیں","افتح في التطبيق","在应用中打开","ऐप में खोलें","Abrir en la app"],
     "Do you use the Android app?": ["کیا آپ اینڈرائیڈ ایپ استعمال کرتے ہیں؟","هل تستخدم تطبيق أندرويد؟","您使用安卓应用吗？","क्या आप एंड्रॉइड ऐप इस्तेमाल करते हैं?","¿Usas la app para Android?"],
+    "Features and holidays: version {v} (updates by itself)": ["فیچرز اور تعطیلات: ورژن {v} (خود اپ ڈیٹ ہوتا ہے)","الميزات والعطلات: الإصدار {v} (يتحدّث تلقائيًا)","功能与假日：版本 {v}（自动更新）","फ़ीचर और अवकाश: वर्शन {v} (अपने आप अपडेट होता है)","Funciones y festivos: versión {v} (se actualiza sola)"],
+    "Android app (APK): version {v}": ["اینڈرائیڈ ایپ (APK): ورژن {v}","تطبيق أندرويد (APK): الإصدار {v}","安卓应用 (APK)：版本 {v}","एंड्रॉइड ऐप (APK): वर्शन {v}","App para Android (APK): versión {v}"],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -2882,7 +2885,9 @@
     langLists();
     $('sugType').innerHTML = opts(TYPES.map(function (t) { return [t.id, T(t.name)]; }));
     $('bkTip').textContent = T(IN_APK && !APP ? 'In this app, the backup code is the safer choice. Paste it into a note or a message to yourself.' : 'Anyone with your backup can read your leave days and balances.');
-    $('verNow').textContent = T('Version {v}', { v: VERSION }); $('updSt').textContent = '';
+    $('verNow').textContent = T(APP ? 'Features and holidays: version {v} (updates by itself)' : 'Version {v}', { v: VERSION });
+    $('verApk').hidden = !APP; // shell 1 is APK 1.0, shell 2 is APK 1.1, and so on
+    if (APP) $('verApk').textContent = T('Android app (APK): version {v}', { v: '1.' + ((APP.shell ? APP.shell() : 1) - 1) }); $('updSt').textContent = '';
     if (newVer) { $('updMsg').textContent = T('Version {v} is ready.', { v: newVer }); $('updGo').textContent = T(LIVE ? 'Update now' : 'Get the new version'); }
     if (sharedView) $('shareTxt').textContent = T('Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.', { c: CN(S.country), l: N(Object.keys(leaveSet).length, 'leave day') });
     $('wType').innerHTML = $('sugType').innerHTML;
