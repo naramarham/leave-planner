@@ -112,7 +112,7 @@ The app starts in your browser's language when it is available. Translations wer
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 
-**Android app:** download the APK from the [latest release](https://github.com/naramarham/leave-planner/releases/latest).
+**Android app:** [download the APK](https://github.com/naramarham/leave-planner/raw/main/download/leave-planner.apk) and open it on your phone (Android 6 or later). An "unknown developer" message is normal for apps from outside the Play Store. It has no ads and updates itself from the website.
 
 **Run it on your computer:**
 
@@ -162,6 +162,8 @@ leave-planner/
 ├── sw.js                  Offline support
 ├── manifest.webmanifest   Home Screen install details
 ├── lang/                  Downloadable languages
+├── android/               Source code of the Android app
+├── download/              The Android app (APK)
 ├── assets/                Icons and social preview
 ├── docs/                  APK guide and screenshots
 └── .github/               Issue and pull request templates

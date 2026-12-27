@@ -2,6 +2,7 @@
 
 ## 1.1.1
 
+- The Android app can be downloaded from the README and Settings
 - Official 2027 holiday lists for Bangladesh, Indonesia and Malaysia
 - Kuwait: the announced January 2027 dates. Egypt: usual 2027 dates, shown as tentative
 - Fixed: Saudi Arabia's Eid al-Fitr holiday was shown one or two days early

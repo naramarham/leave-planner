@@ -28,11 +28,9 @@ If you run your own copy, change the package name, `HOST` and `PATH` in `MainAct
 
 ## Share it on GitHub
 
-1. On the repository page, open **Releases → Create a new release**.
-2. Create a tag that matches the version, for example `v1.1.0`, and use the same text as the title.
-3. Drag `leave-planner.apk` into the attachments box, then press **Publish release**.
+Replace [`download/leave-planner.apk`](../download/leave-planner.apk) with the new file, keeping the same name. The README and **Settings → Download the Android app (APK)** download that file, so the links never change.
 
-The README and **Settings → Download the Android app (APK)** open the latest release. Before you publish, check the file on [virustotal.com](https://www.virustotal.com/).
+Before you publish, check the file on [virustotal.com](https://www.virustotal.com/). You can also attach it to a GitHub **Release** if you want a page with release notes.
 
 ## Test before you publish
 

@@ -10,3 +10,4 @@ android/build/
 *.keystore
 *.apk
 *.aab
+!download/leave-planner.apk

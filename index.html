@@ -2045,12 +2045,13 @@
     updateReportLink();
   }
   var REPO = 'naramarham/leave-planner'; // set this to your GitHub "owner/repo" to show the report link
+  function apkUrl() { return 'https://github.com/' + REPO + '/raw/main/download/leave-planner.apk'; }
   function updateReportLink() {
     var ok = REPO.indexOf('YOUR-USERNAME') < 0;
     $('reportP').hidden = !ok;
     $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || IN_APK; // the installed app does not need the download
     if (!ok) return;
-    $('ghLink').href = 'https://github.com/' + REPO; $('apkLink').href = $('ghLink').href + '/releases/latest';
+    $('ghLink').href = 'https://github.com/' + REPO; $('apkLink').href = apkUrl();
     var body = 'Country: ' + cur().name + '\nYear viewed: ' + S.year + '\nDate(s) affected: \nWhat is wrong (wrong date, missing, should not be a holiday): \nOfficial source link (please): \n';
     $('reportLink').href = 'https://github.com/' + REPO + '/issues/new?labels=holiday-data&title=' + encodeURIComponent('Holiday data: ' + cur().name + ' ' + S.year) + '&body=' + encodeURIComponent(body);
   }
@@ -2755,7 +2756,7 @@
   $('bUpd').addEventListener('click', function () { checkUpdate(true); });
   $('updLater').addEventListener('click', function () { $('updBar').hidden = true; });
   $('updGo').addEventListener('click', function () {
-    if (!LIVE) { window.open('https://github.com/' + REPO + '/releases/latest', '_blank', 'noopener'); return; }
+    if (!LIVE) { window.open(apkUrl(), '_blank', 'noopener'); return; }
     var b = this; b.disabled = true;
     latest().then(function () { location.reload(); }).catch(function () { b.disabled = false; toast(T('Could not check for updates. Check your connection and try again.')); });
   });
