@@ -395,7 +395,18 @@
   "Open in the app": "In der App öffnen",
   "Do you use the Android app?": "Nutzen Sie die Android-App?",
   "Features and holidays: version {v} (updates by itself)": "Funktionen und Feiertage: Version {v} (aktualisiert sich selbst)",
-  "Android app (APK): version {v}": "Android-App (APK): Version {v}"
+  "Android app (APK): version {v}": "Android-App (APK): Version {v}",
+  "Added to your team: {x}": "Zum Team hinzugefügt: {x}",
+  "{l} marked so far": "Bisher markiert: {l}",
+  "I plan no leave": "Ich plane keinen Urlaub",
+  "You asked about {a} to {b}. Replies so far: {n}": "Du hast nach {a} bis {b} gefragt. Antworten bisher: {n}",
+  "Most people away on one day: {n} ({d})": "Meiste Abwesende an einem Tag: {n} ({d})",
+  "No leave planned": "Kein Urlaub geplant",
+  "Open and reply": "Öffnen und antworten",
+  "Mark my days": "Meine Tage markieren",
+  "Are you a manager? Open Team": "Führst du ein Team? Team öffnen",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Sende den Link an deine Gruppe. Alle markieren ihre Tage und schicken einen Link zurück. Tippe jeden Link an, dann erscheinen die Daten hier.",
+  "Tapping a link does not work?": "Antippen funktioniert nicht?"
  },
  "units": {
   "day": {

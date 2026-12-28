@@ -395,7 +395,18 @@
   "Open in the app": "باز کردن در برنامه",
   "Do you use the Android app?": "از برنامهٔ اندروید استفاده می‌کنید؟",
   "Features and holidays: version {v} (updates by itself)": "امکانات و تعطیلات: نسخهٔ {v} (خودکار به‌روز می‌شود)",
-  "Android app (APK): version {v}": "برنامهٔ اندروید (APK): نسخهٔ {v}"
+  "Android app (APK): version {v}": "برنامهٔ اندروید (APK): نسخهٔ {v}",
+  "Added to your team: {x}": "به تیم شما اضافه شد: {x}",
+  "{l} marked so far": "علامت‌خورده تا الان: {l}",
+  "I plan no leave": "برنامه‌ای برای مرخصی ندارم",
+  "You asked about {a} to {b}. Replies so far: {n}": "دربارهٔ {a} تا {b} پرسیدید. پاسخ‌ها تا الان: {n}",
+  "Most people away on one day: {n} ({d})": "بیشترین غایب در یک روز: {n} ({d})",
+  "No leave planned": "مرخصی برنامه‌ریزی نشده",
+  "Open and reply": "باز کردن و پاسخ",
+  "Mark my days": "علامت زدن روزهایم",
+  "Are you a manager? Open Team": "مدیر هستید؟ تیم را باز کنید",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "پیوند را برای گروهتان بفرستید. هر نفر روزهایش را علامت می‌زند و پیوندی برمی‌گرداند. روی هر پیوند بزنید تا تاریخ‌ها اینجا نشان داده شود.",
+  "Tapping a link does not work?": "زدن روی پیوند کار نمی‌کند؟"
  },
  "units": {
   "day": "{n} روز",

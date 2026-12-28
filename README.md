@@ -57,7 +57,7 @@ No account setup required.
 | **Carry over** | Set how many unused days your employer lets you take into next year, and when they expire |
 | **Tracker** | Keep a list of leave you are thinking about, and follow each break from applied to approved |
 | **Manager replies** | Your manager opens your link, approves or comments, and sends a reply link. Tap it and the answer is in your Tracker |
-| **Team view** | Managers can ask a group for their dates and see who is away on each day |
+| **Team** | Managers ask a group for their dates with one link and see everyone's leave on one page. [How it works](#for-managers) |
 | **Reminders** | Before a break you have not applied for, and before unused days are lost |
 | **Honest dates** | Holidays that depend on moon sighting are marked as tentative |
 | **Year view** | All 12 months, holidays and breaks on one page |
@@ -66,6 +66,16 @@ No account setup required.
 | **Light and dark mode** | Exports match the mode you use |
 | **Works offline** | Opens without a connection after the first visit |
 | **Easy updates** | Tells you when a new version is ready, and keeps your leaves when you update |
+
+## For managers
+
+<img src="docs/screenshots/team.png" alt="Three phone screens: a manager asks for dates, a team member marks days, and the manager sees who is away" width="100%">
+
+1. Open **Team** in the menu, enter your name and the period, and tap **Share request**. Send the link to your team's group.
+2. Each person opens the link, marks their days and taps **Share my dates**. They can also answer that they plan no leave.
+3. Tap each link you get back. That person is added to your **Team** page, with their dates, leave type and status.
+
+Use the same phone and the same browser or app each time, because the team list is kept on that device. If someone changes their dates, they share again and the new answer replaces the old one. Nobody needs an account.
 
 ## Screenshots
 

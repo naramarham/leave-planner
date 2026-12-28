@@ -395,7 +395,18 @@
   "Open in the app": "অ্যাপে খুলুন",
   "Do you use the Android app?": "আপনি কি অ্যান্ড্রয়েড অ্যাপ ব্যবহার করেন?",
   "Features and holidays: version {v} (updates by itself)": "ফিচার ও ছুটির দিন: সংস্করণ {v} (নিজে থেকে আপডেট হয়)",
-  "Android app (APK): version {v}": "অ্যান্ড্রয়েড অ্যাপ (APK): সংস্করণ {v}"
+  "Android app (APK): version {v}": "অ্যান্ড্রয়েড অ্যাপ (APK): সংস্করণ {v}",
+  "Added to your team: {x}": "আপনার দলে যোগ হয়েছে: {x}",
+  "{l} marked so far": "এ পর্যন্ত চিহ্নিত: {l}",
+  "I plan no leave": "আমার ছুটির পরিকল্পনা নেই",
+  "You asked about {a} to {b}. Replies so far: {n}": "আপনি {a} থেকে {b} সম্পর্কে জানতে চেয়েছেন। এ পর্যন্ত উত্তর: {n}",
+  "Most people away on one day: {n} ({d})": "একদিনে সবচেয়ে বেশি জন ছুটিতে: {n} ({d})",
+  "No leave planned": "কোনো ছুটির পরিকল্পনা নেই",
+  "Open and reply": "খুলে উত্তর দিন",
+  "Mark my days": "আমার দিন চিহ্নিত করুন",
+  "Are you a manager? Open Team": "আপনি কি ম্যানেজার? দল খুলুন",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "লিংকটি আপনার গ্রুপে পাঠান। প্রত্যেকে নিজের দিন চিহ্নিত করে একটি লিংক ফেরত পাঠায়। প্রতিটি লিংকে ট্যাপ করলে তাদের তারিখ এখানে দেখা যাবে।",
+  "Tapping a link does not work?": "লিংকে ট্যাপ করলে কাজ হচ্ছে না?"
  },
  "units": {
   "day": "{n} দিন",

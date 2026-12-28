@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- **Team** is in the main menu, and a manager can use it without setting up their own leave first
+- Tapping a team member's link adds them to the team at once. Nothing to copy or paste
+- The Team page lists everyone's breaks with dates, leave type and status, and shows the day with the most people away
+- A person who gets a request sees it from the first screen, goes straight to the right month, and can answer that they plan no leave
+
 ## 1.2.2
 
 - Inside the Android app, Settings shows two labelled versions: the features (which update by themselves) and the APK

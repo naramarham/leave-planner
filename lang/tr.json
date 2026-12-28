@@ -395,7 +395,18 @@
   "Open in the app": "Uygulamada aç",
   "Do you use the Android app?": "Android uygulamasını kullanıyor musunuz?",
   "Features and holidays: version {v} (updates by itself)": "Özellikler ve tatiller: sürüm {v} (kendiliğinden güncellenir)",
-  "Android app (APK): version {v}": "Android uygulaması (APK): sürüm {v}"
+  "Android app (APK): version {v}": "Android uygulaması (APK): sürüm {v}",
+  "Added to your team: {x}": "Ekibinize eklendi: {x}",
+  "{l} marked so far": "Şu ana kadar işaretlenen: {l}",
+  "I plan no leave": "İzin planım yok",
+  "You asked about {a} to {b}. Replies so far: {n}": "{a} – {b} dönemini sordunuz. Gelen yanıt: {n}",
+  "Most people away on one day: {n} ({d})": "Bir günde en çok izinli kişi: {n} ({d})",
+  "No leave planned": "Planlanan izin yok",
+  "Open and reply": "Aç ve yanıtla",
+  "Mark my days": "Günlerimi işaretle",
+  "Are you a manager? Open Team": "Yönetici misiniz? Ekip’i açın",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Bağlantıyı grubunuza gönderin. Herkes günlerini işaretleyip size bir bağlantı gönderir. Her bağlantıya dokunun, tarihler burada görünür.",
+  "Tapping a link does not work?": "Bağlantıya dokunmak işe yaramıyor mu?"
  },
  "units": {
   "day": "{n} gün",

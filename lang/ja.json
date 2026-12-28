@@ -395,7 +395,18 @@
   "Open in the app": "アプリで開く",
   "Do you use the Android app?": "Androidアプリをお使いですか？",
   "Features and holidays: version {v} (updates by itself)": "機能と祝日：バージョン {v}（自動更新）",
-  "Android app (APK): version {v}": "Androidアプリ（APK）：バージョン {v}"
+  "Android app (APK): version {v}": "Androidアプリ（APK）：バージョン {v}",
+  "Added to your team: {x}": "チームに追加しました：{x}",
+  "{l} marked so far": "現在の選択：{l}",
+  "I plan no leave": "休暇の予定はありません",
+  "You asked about {a} to {b}. Replies so far: {n}": "{a}～{b}について依頼しました。現在の返信数：{n}",
+  "Most people away on one day: {n} ({d})": "1日の最多休暇人数：{n}（{d}）",
+  "No leave planned": "休暇の予定なし",
+  "Open and reply": "開いて返信",
+  "Mark my days": "自分の日を選ぶ",
+  "Are you a manager? Open Team": "管理者の方はチームを開く",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "リンクをグループに送ります。各自が日付を選び、リンクを返送します。届いたリンクをタップすると、ここに日付が表示されます。",
+  "Tapping a link does not work?": "リンクをタップしても開きませんか？"
  },
  "units": {
   "day": "{n}日",

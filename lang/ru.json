@@ -395,7 +395,18 @@
   "Open in the app": "Открыть в приложении",
   "Do you use the Android app?": "Пользуетесь приложением для Android?",
   "Features and holidays: version {v} (updates by itself)": "Функции и праздники: версия {v} (обновляется само)",
-  "Android app (APK): version {v}": "Приложение для Android (APK): версия {v}"
+  "Android app (APK): version {v}": "Приложение для Android (APK): версия {v}",
+  "Added to your team: {x}": "Добавлено в команду: {x}",
+  "{l} marked so far": "Уже отмечено: {l}",
+  "I plan no leave": "Отпуск не планирую",
+  "You asked about {a} to {b}. Replies so far: {n}": "Вы спросили о периоде с {a} по {b}. Ответов: {n}",
+  "Most people away on one day: {n} ({d})": "Больше всего отсутствующих в один день: {n} ({d})",
+  "No leave planned": "Отпуск не запланирован",
+  "Open and reply": "Открыть и ответить",
+  "Mark my days": "Отметить мои дни",
+  "Are you a manager? Open Team": "Вы руководитель? Откройте раздел «Команда»",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Отправьте ссылку своей группе. Каждый отметит свои дни и пришлёт ссылку в ответ. Нажмите на каждую ссылку, и даты появятся здесь.",
+  "Tapping a link does not work?": "Ссылка не открывается по нажатию?"
  },
  "units": {
   "day": {

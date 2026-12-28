@@ -395,7 +395,18 @@
   "Open in the app": "Buka di aplikasi",
   "Do you use the Android app?": "Anda memakai aplikasi Android?",
   "Features and holidays: version {v} (updates by itself)": "Fitur dan hari libur: versi {v} (diperbarui otomatis)",
-  "Android app (APK): version {v}": "Aplikasi Android (APK): versi {v}"
+  "Android app (APK): version {v}": "Aplikasi Android (APK): versi {v}",
+  "Added to your team: {x}": "Ditambahkan ke tim Anda: {x}",
+  "{l} marked so far": "Ditandai sejauh ini: {l}",
+  "I plan no leave": "Saya tidak berencana cuti",
+  "You asked about {a} to {b}. Replies so far: {n}": "Anda menanyakan {a} sampai {b}. Balasan sejauh ini: {n}",
+  "Most people away on one day: {n} ({d})": "Paling banyak yang cuti dalam satu hari: {n} ({d})",
+  "No leave planned": "Tidak ada rencana cuti",
+  "Open and reply": "Buka dan balas",
+  "Mark my days": "Tandai hari saya",
+  "Are you a manager? Open Team": "Anda manajer? Buka Tim",
+  "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Kirim tautan ke grup Anda. Setiap orang menandai harinya dan mengirim balik tautan. Ketuk setiap tautan, dan tanggalnya muncul di sini.",
+  "Tapping a link does not work?": "Mengetuk tautan tidak berhasil?"
  },
  "units": {
   "day": "{n} hari",

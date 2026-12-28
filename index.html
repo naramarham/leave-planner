@@ -72,8 +72,9 @@
   .home-link { text-align:start; min-width:0; color:inherit; text-decoration:none; }
 
   /* Navigation: bottom tabs on phones, a row under the header on wider screens */
-  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:5; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:var(--card); border-top:1px solid var(--border); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:5; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); background:var(--card); border-top:1px solid var(--border); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); }
   .tabs a { display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; border-radius:12px; color:var(--muted); text-decoration:none; font-size:11px; font-weight:700; white-space:nowrap; }
+  @media (max-width:359px) { .tabs { padding-left:2px; padding-right:2px; } .tabs a { font-size:10px; letter-spacing:-.1px; } }
   .tabs a[aria-current="page"] { color:var(--blue); background:var(--soft); }
   a:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
   @media (max-width:759px) { .app { padding-bottom:calc(96px + env(safe-area-inset-bottom)); } }
@@ -291,6 +292,7 @@
   #wList:not(:empty) { margin-bottom:14px; } #tkList .none, #wList .none { margin:0; }
   .rem { display:block; padding:9px 0; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
   .tgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:12px; } .tgrid div { min-height:42px; border-radius:9px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; }
+  .tk .tl { display:flex; align-items:center; gap:7px; margin:4px 0; } .tk .tl i { width:9px; height:9px; border-radius:50%; flex:none; }
   .tgrid .o { opacity:.5; } .tgrid .n1 { background:var(--blue); color:#fff; opacity:1; } .tgrid .n2 { background:var(--danger); color:#fff; opacity:1; } .tgrid small { font-size:10px; font-weight:700; }
   .links a { display:block; padding:10px 0; color:var(--blue); font-weight:700; font-size:13px; }
   .links a[hidden] { display:none; }
@@ -337,12 +339,21 @@
     <a href="#/ideas" data-nav="ideas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.500 1 2.500h6c0-1 .3-1.800 1-2.500A6 6 0 0 0 12 3z"/></svg>Ideas</a>
     <a href="#/year" data-nav="year"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Year</a>
     <a href="#/plan" data-nav="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>My plan</a>
+    <a href="#/team" data-nav="team"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.700a3.500 3.500 0 0 1 0 6.600M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg>Team</a>
   </nav>
 
   <main>
   <div class="card upd" id="updBar" role="status" hidden>
     <div><b id="updMsg"></b><p class="note" style="margin-top:2px">Updating keeps your leaves and settings.</p></div>
     <div class="actions"><button class="btn primary" id="updGo">Update now</button><button class="btn" id="updLater">Later</button></div>
+  </div>
+  <div class="card upd" id="askCard" hidden>
+    <h2>Leave request</h2>
+    <p id="askTxt" class="note" style="margin-top:0"></p><p id="askMsg" class="quote" hidden></p>
+    <div id="askDo">
+      <div class="field" id="askNm"><label class="f" for="askName">Your name</label><input class="fi" id="askName" maxlength="60"></div>
+      <div class="actions"><button class="btn primary" id="askMark">Mark my days</button><button class="btn" id="askGo">Share my dates</button><button class="btn" id="askNo">Dismiss</button></div>
+    </div>
   </div>
   <!-- HOME -->
   <section class="view" id="v-home" tabindex="-1">
@@ -353,6 +364,7 @@
       <div class="field"><label class="f" for="suCountry">Your country</label><select id="suCountry"></select></div>
       <div class="field"><label class="f" for="suBal">Annual leave days you get each year</label><div class="step big"><button type="button" data-step="-1" aria-label="One day fewer">−</button><input id="suBal" type="number" inputmode="numeric" min="0" max="365"><button type="button" data-step="1" aria-label="One day more">+</button></div></div>
       <div class="cta" style="grid-template-columns:1fr"><button class="btn primary" id="suGo">Start planning</button></div>
+      <p class="note"><a href="#/team" style="color:var(--blue);font-weight:700">Are you a manager? Open Team</a></p>
     </div>
     <div class="card hero" id="hero">
       <div class="big" id="hTitle"></div>
@@ -362,19 +374,12 @@
         <button class="btn" id="hB"></button>
       </div>
     </div>
-    <div class="card" id="askCard" hidden>
-      <h2>Leave request</h2>
-      <p id="askTxt" class="note" style="margin-top:0"></p><p id="askMsg" class="quote" hidden></p>
-      <div class="field"><label class="f" for="askName">Your name</label><input class="fi" id="askName" maxlength="60"></div>
-      <div class="actions"><button class="btn primary" id="askGo">Share my dates</button><button class="btn" id="askNo">Dismiss</button></div>
-    </div>
     <div class="card" id="remCard" hidden><h2>Reminders</h2><div id="remList"></div></div>
     <div class="card nexth" id="nextHol"></div>
     <div class="card rows" id="homeRows">
       <a href="#/year"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span><b>Year at a glance</b><small id="hrYear"></small></span></a>
       <a href="#/settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b>Leave balances and country</b><small id="hrSet"></small></span></a>
       <a href="#/tracker" id="hrTk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span><b>Tracker</b><small>Follow each leave from idea to approval.</small></span></a>
-      <a href="#/team" id="hrTm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.700a3.500 3.500 0 0 1 0 6.600M18 14.500a6.500 6.500 0 0 1 3.500 5.500"/></svg><span><b>Team</b><small>For managers: collect your team's dates and see who is away.</small></span></a>
       <a href="#/settings" id="hrBk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span><b>Back up your plan</b><small id="hrBkS"></small></span></a>
     </div>
   </section>
@@ -518,26 +523,27 @@
   <!-- TEAM -->
   <section class="view" id="v-team" tabindex="-1" hidden>
     <div><div class="vh">Team</div><p class="vs">For managers: collect your team's dates and see who is away.</p></div>
-    <div class="card">
-      <h2>Who is away</h2>
-      <div class="calhead"><button class="nav" id="tPrev" aria-label="Previous month">‹</button><b class="title" id="tTitle" style="font-size:18px"></b><button class="nav" id="tNext" aria-label="Next month">›</button></div>
-      <div class="wds" id="tWds"></div><div class="tgrid" id="tGrid"></div>
-      <div id="tList"></div>
-    </div>
-    <div class="card">
+    <div class="card" id="tmAsk">
       <h2>Ask your team</h2>
+      <p class="note" id="tAsked" style="margin:0 0 12px" hidden></p>
       <label class="f" for="qName">Your name</label><input class="fi" id="qName" maxlength="60">
       <div class="two2 field"><div><label class="f" for="qA">From</label><input class="fi" type="date" id="qA"></div><div><label class="f" for="qB">To</label><input class="fi" type="date" id="qB"></div></div>
       <div class="field"><label class="f" for="qM">Message (optional)</label><input class="fi" id="qM" maxlength="500"></div>
       <div class="actions"><button class="btn primary" id="qGo">Share request</button></div>
-      <p class="hint">Send this link by email or in your group. Each person marks their days and sends a link back to you.</p>
-    </div>
-    <div class="card">
-      <h2>Add team dates</h2>
-      <label class="f" for="tText">Paste one or more links your team sent back</label>
-      <textarea class="fi" id="tText" rows="3"></textarea>
-      <div class="actions"><button class="btn" id="tAdd">Add to team</button></div>
+      <p class="hint">Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.</p>
+      <details>
+        <summary>Tapping a link does not work?</summary>
+        <div class="field"><label class="f" for="tText">Paste one or more links your team sent back</label><textarea class="fi" id="tText" rows="3"></textarea></div>
+        <div class="actions"><button class="btn" id="tAdd">Add to team</button></div>
+      </details>
       <p class="hint">Team dates stay on this device. Nothing is sent to a server.</p>
+    </div>
+    <div class="card" id="tmWho" hidden>
+      <h2>Who is away</h2>
+      <p class="note" id="tBusy" style="margin:0 0 10px" hidden></p>
+      <div class="calhead"><button class="nav" id="tPrev" aria-label="Previous month">‹</button><b class="title" id="tTitle" style="font-size:18px"></b><button class="nav" id="tNext" aria-label="Next month">›</button></div>
+      <div class="wds" id="tWds"></div><div class="tgrid" id="tGrid"></div>
+      <div id="tList"></div>
     </div>
   </section>
 
@@ -656,11 +662,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.2.2'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.3.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 6, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 7, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -981,6 +987,17 @@
     "Do you use the Android app?": ["کیا آپ اینڈرائیڈ ایپ استعمال کرتے ہیں؟","هل تستخدم تطبيق أندرويد؟","您使用安卓应用吗？","क्या आप एंड्रॉइड ऐप इस्तेमाल करते हैं?","¿Usas la app para Android?"],
     "Features and holidays: version {v} (updates by itself)": ["فیچرز اور تعطیلات: ورژن {v} (خود اپ ڈیٹ ہوتا ہے)","الميزات والعطلات: الإصدار {v} (يتحدّث تلقائيًا)","功能与假日：版本 {v}（自动更新）","फ़ीचर और अवकाश: वर्शन {v} (अपने आप अपडेट होता है)","Funciones y festivos: versión {v} (se actualiza sola)"],
     "Android app (APK): version {v}": ["اینڈرائیڈ ایپ (APK): ورژن {v}","تطبيق أندرويد (APK): الإصدار {v}","安卓应用 (APK)：版本 {v}","एंड्रॉइड ऐप (APK): वर्शन {v}","App para Android (APK): versión {v}"],
+    "Added to your team: {x}": ["آپ کی ٹیم میں شامل: {x}","أُضيف إلى فريقك: {x}","已加入您的团队：{x}","आपकी टीम में जोड़ा गया: {x}","Añadido a tu equipo: {x}"],
+    "{l} marked so far": ["اب تک نشان زد: {l}","المحدد حتى الآن: {l}","目前已标记：{l}","अब तक चुने गए: {l}","Marcado hasta ahora: {l}"],
+    "I plan no leave": ["میرا چھٹی کا ارادہ نہیں","لا أخطط لأي إجازة","我没有休假计划","मेरी कोई छुट्टी तय नहीं","No planeo ausencias"],
+    "You asked about {a} to {b}. Replies so far: {n}": ["آپ نے {a} سے {b} تک کا پوچھا۔ اب تک جوابات: {n}","سألت عن الفترة من {a} إلى {b}. الردود حتى الآن: {n}","您询问了 {a} 至 {b} 的安排。目前回复：{n}","आपने {a} से {b} तक का पूछा। अब तक जवाब: {n}","Preguntaste por el periodo del {a} al {b}. Respuestas hasta ahora: {n}"],
+    "Most people away on one day: {n} ({d})": ["ایک دن میں سب سے زیادہ غیر حاضر افراد: {n} ({d})","أكبر عدد غائبين في يوم واحد: {n} ({d})","单日休假人数最多：{n}（{d}）","एक दिन में सबसे ज़्यादा लोग छुट्टी पर: {n} ({d})","Más personas ausentes en un día: {n} ({d})"],
+    "No leave planned": ["کوئی چھٹی طے نہیں","لا إجازة مخططة","没有休假计划","कोई छुट्टी तय नहीं","Sin ausencias previstas"],
+    "Open and reply": ["کھولیں اور جواب دیں","فتح والرد","打开并回复","खोलें और जवाब दें","Abrir y responder"],
+    "Mark my days": ["میرے دن نشان زد کریں","تحديد أيامي","标记我的日期","मेरे दिन चुनें","Marcar mis días"],
+    "Are you a manager? Open Team": ["کیا آپ مینیجر ہیں؟ ٹیم کھولیں","هل أنت مدير؟ افتح الفريق","您是主管吗？打开团队","क्या आप मैनेजर हैं? टीम खोलें","¿Diriges un equipo? Abre Equipo"],
+    "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": ["یہ لنک اپنے گروپ میں بھیجیں۔ ہر فرد اپنے دن نشان زد کر کے واپس لنک بھیجتا ہے۔ ہر لنک پر ٹیپ کریں، تاریخیں یہاں آ جائیں گی۔","أرسل الرابط إلى مجموعتك. يحدد كل شخص أيامه ويرسل إليك رابطًا. اضغط على كل رابط لتظهر تواريخه هنا.","把链接发到您的群组。每个人标记自己的日期后会发回一个链接。点开每个链接，日期就会显示在这里。","यह लिंक अपने ग्रुप में भेजें। हर व्यक्ति अपने दिन चुनकर वापस एक लिंक भेजता है। हर लिंक पर टैप करें, उनकी तारीखें यहाँ दिखेंगी।","Envía el enlace a tu grupo. Cada persona marca sus días y te devuelve un enlace. Toca cada enlace y sus fechas aparecerán aquí."],
+    "Tapping a link does not work?": ["لنک پر ٹیپ کرنے سے کام نہیں ہو رہا؟","الضغط على الرابط لا يعمل؟","点击链接没有反应？","लिंक पर टैप करने से काम नहीं हो रहा?","¿No funciona al tocar un enlace?"],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1189,12 +1206,12 @@
     bals: {}, carry: {}, count: null, active: 'annual', maxDays: 7, setup: false,
     weekend: 'sat-sun', offset: 1, mode: 'tap', country: null,
     leaves: {}, hol: {}, theme: null, lang: null,
-    notes: {}, wish: [], carryEnd: 0, rem: 14, name: '', ask: null, team: []
+    notes: {}, wish: [], carryEnd: 0, rem: 14, name: '', ask: null, team: [], asked: null, uid: ''
   };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (saved) {
-      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','name','ask','team'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
+      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','name','ask','team','asked','uid'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
       // older saves had a single annual count
       if (saved.setup === undefined) S.setup = true; // used the app before the setup step existed
       if (!saved.bals) S.bals = oneYear(saved.bal || { annual: typeof saved.budget === 'number' ? saved.budget : 4 }); // one balance for all years
@@ -1210,9 +1227,9 @@
   function txt(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n) : ''; }
   var STATUS = ['', 'applied', 'ok', 'talk', 'no'];
   /* notes: { firstDay: { t: why, s: status, r: manager's comment, b: manager's name, k: the leave days the status is for, x: dates changed } }
-     wish:  [{ a, b, t: type, n: note }]      team: [{ n: name, l: { day: type } }]      ask: { u: who asks, a, b, m: message } */
+     wish:  [{ a, b, t: type, n: note }]      team: [{ n: name, i: id, l: { day: type }, g: { firstDay: status }, p: the link }]      ask: { u: who asks, a, b, m: message } */
   function cleanExtra(o, r) { // copies the newer fields from o to r, keeping only well-formed values
-    var nt = {}, tm = [], q = o.ask;
+    var nt = {}, tm = [], q = o.ask, w = o.asked;
     Object.keys(o.notes && typeof o.notes === 'object' ? o.notes : {}).forEach(function (k) {
       var m = o.notes[k]; if (!good(k) || !m || typeof m !== 'object') return;
       nt[k] = { t: txt(m.t, 300), s: STATUS.indexOf(m.s) > -1 ? m.s : '', r: txt(m.r, 500), b: txt(m.b, 60), k: txt(m.k, 5000), x: !!m.x };
@@ -1220,7 +1237,8 @@
     (Array.isArray(o.team) ? o.team : []).slice(0, 200).forEach(function (m) {
       if (!m || !txt(m.n, 60)) return;
       var l = {}; Object.keys(m.l || {}).forEach(function (k) { if (good(k) && TYPE[m.l[k]]) l[k] = m.l[k]; });
-      tm.push({ n: txt(m.n, 60), l: l });
+      var g = {}; Object.keys(m.g || {}).forEach(function (k) { if (good(k) && STATUS.indexOf(m.g[k]) > 0) g[k] = m.g[k]; });
+      tm.push({ n: txt(m.n, 60), l: l, g: g, i: /^[a-z0-9]{1,16}$/.test(m.i) ? m.i : '', p: /^[A-Za-z0-9_-]{1,8000}$/.test(m.p) ? m.p : '' });
     });
     r.wish = (Array.isArray(o.wish) ? o.wish : []).filter(function (w) { return w && good(w.a) && good(w.b) && w.a <= w.b; }).slice(0, 100)
       .map(function (w) { return { a: w.a, b: w.b, t: TYPE[w.t] ? w.t : 'annual', n: txt(w.n, 300) }; });
@@ -1228,6 +1246,8 @@
     r.carryEnd = o.carryEnd >= 1 && o.carryEnd <= 12 ? Math.floor(o.carryEnd) : 0;
     r.rem = [0, 7, 14, 30].indexOf(o.rem) > -1 ? o.rem : 14;
     r.name = txt(o.name, 60);
+    r.asked = w && good(w.a) && good(w.b) && w.a <= w.b ? { a: w.a, b: w.b } : null; // the period this person last asked a team about
+    r.uid = /^[a-z0-9]{1,16}$/.test(o.uid) ? o.uid : ''; // random, tells two people with the same name apart
     r.ask = q && good(q.a) && good(q.b) && q.a <= q.b ? { u: txt(q.u, 60), a: q.a, b: q.b, m: txt(q.m, 500) } : null;
   }
   function days(v) { var n = parseInt(v, 10); return (isNaN(n) || n < 0) ? 0 : Math.min(n, 365); }
@@ -1272,14 +1292,14 @@
   }
   var anchor = null, selKey = null, scope = 'break', view = 'home';
 
-  var sharedView = false, sharedName = '';
+  var sharedView = false, sharedName = '', joined = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
   var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
   function save() {
     if (sharedView) return; pruneNotes(); // never overwrite the viewer's own saved plan while looking at a shared one
     try {
       localStorage.setItem(STORE, JSON.stringify({
         bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, setup: S.setup, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
-        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team
+        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid
       }));
     } catch (e) {}
   }
@@ -2006,11 +2026,17 @@
 
   /* ---------- Pages ---------- */
   var VIEWS = ['home', 'calendar', 'ideas', 'year', 'plan', 'settings', 'tracker', 'team'], sharedToken = '';
-  function hashFor(v) { return '#/' + v + (sharedView ? '&p=' + sharedToken : ''); }
+  function hashFor(v) { return '#/' + v + (sharedView ? '&p=' + sharedToken + (fromTeam ? '&reply' : '') : ''); }
   function open(v) { if (location.hash !== hashFor(v)) location.hash = hashFor(v); showView(v); }
   function showView(v) {
     var changed = v !== view;
     view = v;
+    if (changed && v === 'team') { // start at the first month in which someone is away
+      var tk = key(new Date()), pm = S.year + '-' + pad(S.month + 1), ks = [];
+      S.team.forEach(function (m) { ks = ks.concat(Object.keys(m.l)); });
+      ks = ks.filter(function (k) { return k >= tk; }).sort();
+      if (ks.length && !ks.some(function (k) { return k.indexOf(pm) === 0; })) { S.year = +ks[0].slice(0, 4); S.month = +ks[0].slice(5, 7) - 1; }
+    }
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
       if (a.getAttribute('data-nav') === (v === 'tracker' ? 'plan' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -2126,6 +2152,7 @@
     S.setup = true;
     if ($('suCountry').value !== S.country) setCountry($('suCountry').value);
     save(); renderAll();
+    if (S.ask) toAsked();
   });
   $('iPrev').addEventListener('click', function () { go(-1); });
   $('iNext').addEventListener('click', function () { go(1); });
@@ -2705,7 +2732,7 @@
   }
   function backupJson() {
     return JSON.stringify({ app: 'leave-planner', v: 1, saved: key(new Date()), bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
-      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team });
+      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid });
   }
   function readBackup(text) { // returns clean data, or null if it is not one of our backups
     try {
@@ -2760,12 +2787,17 @@
   var TCODE = { annual: 'a', casual: 'c', sick: 's', maternity: 'm', paternity: 'p' };
   function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
-  function packPlan(a, b) { // a, b: only the leave between these days // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
+  function packPlan(a, b) { var b_ = b; // a, b: only the leave between these days // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
     var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''), l: {}, h: [[], []] };
     Object.keys(leaveSet).sort().forEach(function (k) { if (a && (k < a || k > b)) return; var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.hol).sort().forEach(function (k) { o.h[S.hol[k] ? 0 : 1].push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.notes).forEach(function (k) { if (S.notes[k].t && !(a && (k < a || k > b))) (o.n = o.n || {})[k.replace(/-/g, '').slice(2)] = S.notes[k].t; });
     if (S.name) o.u = S.name;
+    if (a) { // an answer to a manager's request: says so, and carries the status of each break
+      if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12) || 'a'; save(); }
+      o.t = 1; o.i = S.uid;
+      allBreaks().forEach(function (b) { var st = STATUS.indexOf(metaOf(b).s), f = daysIn(b).filter(function (k) { return k >= a && k <= b_; })[0]; if (st > 0 && f) (o.g = o.g || {})[day6(f)] = st; });
+    }
     return b64e(JSON.stringify(o));
   }
   function base() { return /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : SITE; }
@@ -2780,9 +2812,16 @@
   function loadShared() {
     var m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash || '');
     if (!m) return false;
+    fromTeam = /&reply\b/.test(location.hash);
     try {
       var o = JSON.parse(b64d(m[1]));
       if (!o || o.v !== 1 || !COUNTRIES[o.c]) return false;
+      if (o.t && (S.asked || S.team.length) && !fromTeam && addTeam(S.team, location.hash)) { // this person asked for it
+        save(); joined = txt(o.u, 60);
+        var k0 = Object.keys(readLeaves(o.l)).sort()[0]; if (k0) { S.year = +k0.slice(0, 4); S.month = +k0.slice(5, 7) - 1; }
+        try { history.replaceState(null, '', '#/team'); } catch (e) { location.hash = '#/team'; }
+        return false;
+      }
       S.notes = {}; sharedName = txt(o.u, 60);
       Object.keys(o.n && typeof o.n === 'object' ? o.n : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) S.notes[unKey(t)] = { t: txt(o.n[t], 300), s: '' }; });
       S.country = o.c; S.weekend = (o.w === 'sun' || o.w === 'fri-sat') ? o.w : 'sat-sun';
@@ -2935,6 +2974,7 @@
   else if (PACK && PACK.v !== PACK_V) getPack(S.lang, function (good) { if (good) { applyLang(); renderAll(); } });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
   readIncoming();
+  if (joined) toast(T('Added to your team: {x}', { x: joined }));
   try { // just restored a backup: confirm it and offer a way back
     var undoRaw = sessionStorage.getItem('lpUndo');
     if (undoRaw !== null) {
@@ -2996,11 +3036,16 @@
     var list = sharedView ? [] : reminders(), off = !S.setup || sharedView;
     $('remCard').hidden = off || !list.length;
     $('remList').innerHTML = list.map(function (x) { return '<a class="rem" href="#/tracker">' + esc(x) + '</a>'; }).join('');
-    $('hrTk').hidden = $('hrTm').hidden = sharedView;
-    $('askCard').hidden = off || !S.ask;
-    if (S.ask) {
-      $('askTxt').textContent = T('{x} asks which leave you plan between {a} and {b}. Mark your days, then share them.', { x: S.ask.u || T('Your manager'), a: short(parse(S.ask.a)), b: short(parse(S.ask.b)) });
-      $('askMsg').textContent = S.ask.m; $('askMsg').hidden = !S.ask.m;
+    $('hrTk').hidden = sharedView;
+    var q = S.ask, cal = view === 'calendar';
+    $('askCard').hidden = sharedView || !q || !(view === 'home' || (cal && S.setup));
+    if (q) {
+      var n = asked().length, period = short(parse(q.a)) + ' – ' + short(parse(q.b)) + ' ' + q.b.slice(0, 4);
+      $('askTxt').textContent = cal ? period + ' · ' + T('{l} marked so far', { l: N(n, 'leave day') })
+        : T('{x} asks which leave you plan between {a} and {b}. Mark your days, then share them.', { x: q.u || T('Your manager'), a: short(parse(q.a)), b: short(parse(q.b)) });
+      $('askMsg').textContent = q.m; $('askMsg').hidden = !q.m || cal;
+      $('askDo').hidden = !S.setup; $('askNm').hidden = cal && !!S.name; $('askMark').hidden = cal; $('askNo').hidden = cal;
+      $('askMark').className = n ? 'btn' : 'btn primary'; $('askGo').className = n || cal ? 'btn primary' : 'btn';
       if (document.activeElement !== $('askName')) $('askName').value = S.name;
     }
     var m = curPlan ? metaOf(curPlan) : null;
@@ -3008,7 +3053,7 @@
     if (m && document.activeElement !== $('noteIn')) $('noteIn').value = m.t;
     $('noteOut').hidden = !(sharedView && m && m.t);
     if (sharedView && m) $('noteOut').textContent = T('Reason') + ': ' + m.t;
-    $('replyCard').hidden = !sharedView || !curPlan; $('rpTeam').hidden = !sharedName;
+    $('replyCard').hidden = !sharedView || !curPlan; $('rpTeam').hidden = !sharedName || fromTeam;
     if (sharedView) {
       if (!$('rpBreaks').children.length) $('rpBreaks').innerHTML = allBreaks().map(function (b, i) {
         return '<div class="tk"><b>' + span(b.start, b.end) + '</b><small>' + offText(b.len) + ' · ' + N(b.used, 'leave') + (metaOf(b).t ? ' · ' + esc(metaOf(b).t) : '') + '</small><select data-i="' + i + '" aria-label="' + T('Reply to this plan') + '">' + statusOpts(['ok', 'talk', 'no']) + '</select></div>';
@@ -3093,9 +3138,10 @@
   function addTeam(list, text) { // adds or replaces people from plan links, returns how many
     var n = 0;
     tokens(text, 'p').forEach(function (t) {
-      var o = unpack(t), nm = o ? txt(o.u, 60) : ''; if (!nm) return;
-      for (var i = list.length - 1; i >= 0; i--) if (list[i].n === nm) list.splice(i, 1);
-      list.push({ n: nm, l: readLeaves(o.l) }); n++;
+      var o = unpack(t), nm = o ? txt(o.u, 60) : '', id = o && /^[a-z0-9]{1,16}$/.test(o.i) ? o.i : '', g = {}; if (!nm) return;
+      for (var i = list.length - 1; i >= 0; i--) if (id && list[i].i ? list[i].i === id : list[i].n === nm) list.splice(i, 1);
+      Object.keys(o.g && typeof o.g === 'object' ? o.g : {}).forEach(function (k) { if (/^\d{6}$/.test(k) && good(unKey(k)) && o.g[k] > 0 && STATUS[o.g[k]]) g[unKey(k)] = STATUS[o.g[k]]; });
+      list.push({ n: nm, i: id, l: readLeaves(o.l), g: g, p: t.length <= 8000 ? t : '' }); n++;
     });
     list.sort(function (a, b) { return a.n < b.n ? -1 : 1; });
     return n;
@@ -3117,39 +3163,73 @@
   $('qGo').addEventListener('click', function () {
     var r = range('qA', 'qB'), nm = txt($('qName').value.trim(), 60); if (!r) return;
     if (!nm) { toast(T('Enter your name first')); $('qName').focus(); return; }
-    S.name = nm; save();
+    S.name = nm; S.asked = { a: r[0], b: r[1] }; save(); renderAll();
     shareLink(base() + '#q=' + b64e(JSON.stringify({ v: 1, u: nm, a: r[0], b: r[1], m: txt($('qM').value.trim(), 500) })));
   });
+  function asked() { return S.ask ? effectiveLeaves().filter(function (k) { return k >= S.ask.a && k <= S.ask.b; }) : []; }
+  function toAsked() { S.year = +S.ask.a.slice(0, 4); S.month = +S.ask.a.slice(5, 7) - 1; open('calendar'); }
+  $('askName').addEventListener('change', function () { S.name = txt(this.value.trim(), 60); save(); });
+  $('askMark').addEventListener('click', toAsked);
   $('askGo').addEventListener('click', function () {
     var nm = txt($('askName').value.trim(), 60), q = S.ask;
     if (!nm) { toast(T('Enter your name first')); $('askName').focus(); return; }
     S.name = nm; save();
-    if (!effectiveLeaves().some(function (k) { return k >= q.a && k <= q.b; })) { toast(T('Mark your days in that period first')); return; }
-    shareLink(planUrl(q.a, q.b));
+    function send() { shareLink(planUrl(q.a, q.b)); }
+    if (!asked().length) { toast(T('Mark your days in that period first'), T('I plan no leave'), send); return; }
+    send();
   });
   $('askNo').addEventListener('click', function () { S.ask = null; save(); renderAll(); });
   $('tPrev').addEventListener('click', function () { go(-1); });
   $('tNext').addEventListener('click', function () { go(1); });
   $('tList').addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-del]') : null; if (!b) return;
+    var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+    if (b.hasAttribute('data-open')) { location.hash = '#p=' + S.team[+b.getAttribute('data-open')].p + '&reply'; return; }
     S.team.splice(+b.getAttribute('data-del'), 1); save(); renderAll(); toast(T('Removed'));
   });
+  function stretches(m) { // a person's leave days joined into breaks: [{ a, b, n: leave days, t: type, s: status }]
+    var out = [], c = null;
+    Object.keys(m.l).sort().forEach(function (k) {
+      var d = parse(k), join = !!c && c.t === m.l[k];
+      if (join) { var x = addDays(parse(c.b), 1), i = 0; while (key(x) < k && i++ < 15 && isOff(x)) x = addDays(x, 1); join = key(x) === k; }
+      if (join) { c.b = k; c.n++; } else { c = { a: k, b: k, n: 1, t: m.l[k], s: '' }; out.push(c); }
+      if (m.g && m.g[k]) c.s = m.g[k];
+    });
+    return out;
+  }
   function renderTeam() {
     if (view !== 'team') return;
+    var today = new Date(), v = $('v-team'), has = S.team.length > 0, i;
     if (document.activeElement !== $('qName') && !$('qName').value) $('qName').value = S.name;
+    if (!$('qA').value && !$('qB').value) { // suggest the period asked for last time, or the next three months
+      var A = S.asked && S.asked.b >= key(today) ? S.asked : { a: key(today), b: key(new Date(today.getFullYear(), today.getMonth() + 4, 0, 12)) };
+      $('qA').value = A.a; $('qB').value = A.b;
+    }
+    if (has) v.insertBefore($('tmWho'), $('tmAsk')); else v.insertBefore($('tmAsk'), $('tmWho'));
+    $('tmWho').hidden = !has;
+    $('tAsked').hidden = !S.asked;
+    if (S.asked) $('tAsked').textContent = T('You asked about {a} to {b}. Replies so far: {n}', { a: short(parse(S.asked.a)), b: short(parse(S.asked.b)), n: S.team.length });
+    if (!has) return;
     $('tTitle').textContent = monthYear(S.year, S.month);
     $('tWds').innerHTML = $('wds').innerHTML;
-    var pre = S.year + '-' + pad(S.month + 1) + '-', n = new Date(S.year, S.month + 1, 0).getDate(), h = '', i;
+    var pre = S.year + '-' + pad(S.month + 1) + '-', n = new Date(S.year, S.month + 1, 0).getDate(), h = '', all = {}, top = '';
+    S.team.forEach(function (m) { Object.keys(m.l).forEach(function (k) { if (k >= key(today)) all[k] = (all[k] || 0) + 1; }); });
+    Object.keys(all).sort().forEach(function (k) { if (all[k] > 1 && (!top || all[k] > all[top])) top = k; });
+    $('tBusy').hidden = !top;
+    if (top) $('tBusy').textContent = T('Most people away on one day: {n} ({d})', { n: all[top], d: short(parse(top)) });
     for (i = dow(new Date(S.year, S.month, 1, 12)); i > 0; i--) h += '<span></span>';
     for (i = 1; i <= n; i++) {
       var k = pre + pad(i), who = S.team.filter(function (m) { return m.l[k]; }).map(function (m) { return m.n; });
       h += '<div class="' + (who.length ? 'n' + Math.min(2, who.length) : (isWeekend(parse(k)) || holidayInfo(parse(k)) ? 'o' : '')) + '" title="' + esc(who.join(', ')) + '">' + i + (who.length ? '<small>' + who.length + '</small>' : '') + '</div>';
     }
     $('tGrid').innerHTML = h;
-    $('tList').innerHTML = S.team.length ? S.team.map(function (m, j) {
-      var ds = Object.keys(m.l).filter(function (k) { return k.indexOf(pre) === 0; }).sort();
-      return '<div class="tk"><b>' + esc(m.n) + '</b><small>' + (ds.length ? ds.map(function (k) { return short(parse(k)); }).join(', ') : T('Not away this month')) + '</small><button class="btn" data-del="' + j + '" aria-label="' + T('Remove') + ': ' + esc(m.n) + '">' + T('Remove') + '</button></div>';
-    }).join('') : '<p class="none">' + T('No team dates yet.') + '</p>';
+    $('tList').innerHTML = S.team.map(function (m, j) {
+      var st = stretches(m);
+      return '<div class="tk"><b>' + esc(m.n) + '</b>' + (st.length ? st.map(function (x) {
+        return '<small class="tl"><i style="background:var(--c-' + x.t + ')"></i>' + (x.a === x.b ? short(parse(x.a)) : span(parse(x.a), parse(x.b))) + ' · ' + N(x.n, 'leave') + ' · ' + T(TYPE[x.t].name) + (x.s ? ' · ' + T(SNAME[x.s]) : '') + '</small>';
+      }).join('') : '<small>' + T('No leave planned') + '</small>') +
+        '<div class="actions" style="margin-top:8px">' + (m.p && st.length ? '<button class="btn" data-open="' + j + '">' + T('Open and reply') + '</button>' : '') +
+        '<button class="btn" data-del="' + j + '" aria-label="' + T('Remove') + ': ' + esc(m.n) + '">' + T('Remove') + '</button></div></div>';
+    }).join('');
   }
   function readIncoming() { // a request (#q=) or a manager's reply (#r=) was opened
     var h = location.hash || '', q = tokens(h, 'q'), r = tokens(h, 'r');
