@@ -410,7 +410,6 @@
   "Time to apply for leave": "Il est temps de demander votre congé",
   "Next reminder: {d}": "Prochain rappel : {d}",
   "You are thinking about leave on {r}. It starts {w}.": "Vous pensez à un congé : {r}. Début : {w}.",
-  "Your phone shows a notification at 9 in the morning, unless you have already applied.": "Votre téléphone affiche une notification à 9 h du matin, sauf si vous avez déjà fait la demande.",
   "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": "Les rappels s’affichent dans Accueil à l’ouverture. Pour des notifications, installez la dernière application Android depuis Réglages.",
   "Notifications are off, so your phone cannot remind you.": "Les notifications sont désactivées : votre téléphone ne peut pas vous prévenir.",
   "Allow notifications": "Autoriser les notifications",
@@ -438,7 +437,9 @@
   "Install app": "Installer l’application",
   "Opens from your Home screen like any app, and works offline.": "S’ouvre depuis l’écran d’accueil comme toute application et fonctionne hors ligne.",
   "Open your browser menu, then choose Install app or Add to Home screen.": "Ouvrez le menu du navigateur, puis choisissez Installer l’application ou Ajouter à l’écran d’accueil.",
-  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Si votre téléphone n’autorise pas les fichiers APK, installez le site de cette façon. Il a les mêmes fonctions, sauf les notifications."
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Si votre téléphone n’autorise pas les fichiers APK, installez le site de cette façon. Il a les mêmes fonctions, sauf les notifications.",
+  "Your phone shows a notification at {t}, unless you have already applied.": "Votre téléphone affiche une notification à {t}, sauf si vous avez déjà fait la demande.",
+  "At this time": "À cette heure"
  },
  "units": {
   "day": {

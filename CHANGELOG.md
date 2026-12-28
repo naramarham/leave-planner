@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.0
+
+- Choose the time of day for reminders. It was always 9 in the morning. This also applies to reminders added to the phone calendar
+
 ## 1.6.0
 
 - **Leave colors:** annual leave is now turquoise and paternity leave is brown, so no theme color, not even the standard blue, looks like a type of leave or a holiday. Casual, sick and maternity leave are easier to see in dark mode

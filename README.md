@@ -58,7 +58,7 @@ No account setup required.
 | **Tracker** | Keep a list of leave you are thinking about, and follow each break from applied to approved |
 | **Manager replies** | Your manager opens your link, approves or comments, and sends a reply link. Tap it and the answer is in your Tracker |
 | **Team** | Managers ask a group for their dates with one link and see everyone's leave on one page. [How it works](#for-managers) |
-| **Reminders** | Choose how many days before a leave you want to be reminded to apply. The Android app sends a notification, also when it is closed |
+| **Reminders** | Choose how many days before a leave, and at what time, you want to be reminded to apply. The Android app sends a notification, also when it is closed |
 | **Honest dates** | Holidays that depend on moon sighting are marked as tentative |
 | **Year view** | All 12 months, holidays and breaks on one page |
 | **Easy sharing** | Link, PNG, HTML, plain text, or a calendar file for Google Calendar, Outlook and Apple Calendar |

@@ -410,7 +410,6 @@
   "Time to apply for leave": "İzin başvurusu zamanı",
   "Next reminder: {d}": "Sonraki hatırlatma: {d}",
   "You are thinking about leave on {r}. It starts {w}.": "{r} için izin düşünüyorsunuz. Başlangıç: {w}.",
-  "Your phone shows a notification at 9 in the morning, unless you have already applied.": "Henüz başvurmadıysanız telefonunuz sabah 9’da bildirim gösterir.",
   "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": "Hatırlatmalar uygulamayı açınca Ana sayfada görünür. Bildirim için Ayarlar’dan en yeni Android uygulamasını alın.",
   "Notifications are off, so your phone cannot remind you.": "Bildirimler kapalı, bu yüzden telefonunuz size hatırlatamaz.",
   "Allow notifications": "Bildirimlere izin ver",
@@ -438,7 +437,9 @@
   "Install app": "Uygulamayı yükle",
   "Opens from your Home screen like any app, and works offline.": "Her uygulama gibi ana ekrandan açılır ve çevrimdışı çalışır.",
   "Open your browser menu, then choose Install app or Add to Home screen.": "Tarayıcı menüsünü açın, ardından Uygulamayı yükle veya Ana ekrana ekle’yi seçin.",
-  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Telefonunuz APK dosyalarına izin vermiyorsa siteyi bu şekilde yükleyin. Bildirimler dışında özellikler aynıdır."
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Telefonunuz APK dosyalarına izin vermiyorsa siteyi bu şekilde yükleyin. Bildirimler dışında özellikler aynıdır.",
+  "Your phone shows a notification at {t}, unless you have already applied.": "Henüz başvurmadıysanız telefonunuz saat {t} olunca bildirim gösterir.",
+  "At this time": "Bu saatte"
  },
  "units": {
   "day": "{n} gün",
