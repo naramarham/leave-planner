@@ -64,6 +64,7 @@ No account setup required.
 | **Easy sharing** | Link, PNG, HTML, plain text, or a calendar file for Google Calendar, Outlook and Apple Calendar |
 | **Backup and restore** | Save a file or copy a short code |
 | **Light and dark mode** | Exports match the mode you use |
+| **Your own color** | Eight colors or any color on a slider, bright in light mode and soft in dark mode. Each mode can have its own |
 | **Works offline** | Opens without a connection after the first visit |
 | **Easy updates** | Tells you when a new version is ready, and keeps your leaves when you update |
 
@@ -90,6 +91,19 @@ Use the same phone and the same browser or app each time, because the team list 
 ### Tablet
 
 <img src="docs/screenshots/tablet.png" alt="Five tablet pages: home, calendar, ideas, year and my plan" width="100%">
+
+<img src="docs/screenshots/colors.png" alt="The app in yellow, pink, turquoise, brown and purple, in light and dark mode" width="100%">
+
+## Which phones and computers?
+
+| Device | How to use it |
+|---|---|
+| **Android 6 or newer**: Samsung, Xiaomi, Redmi, Oppo, Vivo, Huawei, ZTE, Realme, OnePlus, Infinix, Tecno, Pixel and others | [Install the APK](docs/APK-GUIDE.md), or use the website. Keep **Android System WebView** up to date |
+| **iPhone and iPad** | Open the website in Safari, tap **Share**, then **Add to Home Screen**. Apple does not allow APK files |
+| **Huawei phones with HarmonyOS NEXT** | Use the website. These phones do not run Android apps |
+| **Computers** | Any current browser |
+
+The app uses no Google services, so it does not need Google Play. Some brands stop apps in the background to save battery. If reminders come late, open **Tracker**, tap **Open phone settings**, allow autostart and set battery use to unrestricted.
 
 ## Languages
 

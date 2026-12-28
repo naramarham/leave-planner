@@ -196,7 +196,7 @@ public class MainActivity extends Activity {
             } });
         }
         /** Version of this shell, so the website can tell when a new APK is needed. */
-        @JavascriptInterface public int shell() { return 3; }
+        @JavascriptInterface public int shell() { return 4; }
         /** The page's list of reminders, see Reminders. */
         @JavascriptInterface public void remind(String json) { Reminders.set(getApplicationContext(), json); }
         @JavascriptInterface public boolean canNotify() { return Reminders.allowed(getApplicationContext()); }
@@ -208,9 +208,17 @@ public class MainActivity extends Activity {
                 ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Leave Planner", text));
             } });
         }
-        @JavascriptInterface public void theme(final boolean dark) { // match the bars to the theme chosen in the app
+        /** Battery and autostart settings of this app. Many brands stop apps in the background unless the person allows it there. */
+        @JavascriptInterface public void phoneSettings() {
             runOnUiThread(new Runnable() { public void run() {
-                int c = Color.parseColor(dark ? "#0B1120" : "#F7F8FA");
+                open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
+            } });
+        }
+        @JavascriptInterface public void theme(boolean dark) { bars(dark ? "#0B1120" : "#F7F8FA", dark); }
+        @JavascriptInterface public void bars(final String color, final boolean dark) { // match the bars to the colors chosen in the app
+            if (!color.matches("#[0-9A-Fa-f]{6}")) return;
+            runOnUiThread(new Runnable() { public void run() {
+                int c = Color.parseColor(color);
                 getWindow().setStatusBarColor(c);
                 getWindow().getDecorView().setBackgroundColor(c);
                 getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);

@@ -417,7 +417,24 @@
   "Remind me this many days before the leave starts": "Lembrar quantos dias antes do início da folga",
   "Set 0 to turn reminders off.": "Use 0 para desativar os lembretes.",
   "Which dates do you want to know about?": "Sobre quais datas você quer saber?",
-  "Your team will be asked which leave they plan between these two dates.": "Sua equipe será perguntada sobre as folgas que planeja entre essas duas datas."
+  "Your team will be asked which leave they plan between these two dates.": "Sua equipe será perguntada sobre as folgas que planeja entre essas duas datas.",
+  "Color theme": "Tema de cores",
+  "Light mode: bright colors": "Modo claro: cores vivas",
+  "Dark mode: soft colors": "Modo escuro: cores suaves",
+  "Any color": "Qualquer cor",
+  "Tap a color, or slide to any color you like. Leave types and holidays keep their own colors, so the calendar stays easy to read.": "Toque em uma cor ou deslize até a que quiser. Os tipos de folga e os feriados mantêm suas cores para o calendário continuar fácil de ler.",
+  "Reset colors": "Redefinir cores",
+  "On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.": "No iPhone ou iPad, toque em Compartilhar e em Adicionar à Tela de Início, e abra o app por lá antes de adicionar suas folgas. O Safari pode apagar os dados de sites que você não abre há uma semana.",
+  "Reminders late or missing? On Xiaomi, Redmi, Oppo, Vivo, Huawei and some other phones, allow autostart and set battery use to unrestricted.": "Lembretes atrasados ou ausentes? Em Xiaomi, Redmi, Oppo, Vivo, Huawei e outros celulares, permita o início automático e deixe o uso da bateria sem restrições.",
+  "Open phone settings": "Abrir configurações do celular",
+  "Blue": "Azul",
+  "Teal": "Turquesa",
+  "Green": "Verde",
+  "Yellow": "Amarelo",
+  "Orange": "Laranja",
+  "Red": "Vermelho",
+  "Pink": "Rosa",
+  "Purple": "Roxo"
  },
  "units": {
   "day": {

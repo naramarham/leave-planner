@@ -417,7 +417,24 @@
   "Remind me this many days before the leave starts": "За сколько дней до начала отпуска напомнить",
   "Set 0 to turn reminders off.": "Поставьте 0, чтобы отключить напоминания.",
   "Which dates do you want to know about?": "Какой период вас интересует?",
-  "Your team will be asked which leave they plan between these two dates.": "Команду спросят, какой отпуск она планирует между этими датами."
+  "Your team will be asked which leave they plan between these two dates.": "Команду спросят, какой отпуск она планирует между этими датами.",
+  "Color theme": "Цвет приложения",
+  "Light mode: bright colors": "Светлый режим: яркие цвета",
+  "Dark mode: soft colors": "Тёмный режим: мягкие цвета",
+  "Any color": "Любой цвет",
+  "Tap a color, or slide to any color you like. Leave types and holidays keep their own colors, so the calendar stays easy to read.": "Нажмите на цвет или выберите любой ползунком. Виды отпуска и праздники сохраняют свои цвета, чтобы календарь легко читался.",
+  "Reset colors": "Сбросить цвета",
+  "On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.": "На iPhone или iPad нажмите «Поделиться», затем «На экран „Домой“» и откройте приложение оттуда, прежде чем добавлять отпуск. Safari может удалить данные сайтов, которые вы не открывали неделю.",
+  "Reminders late or missing? On Xiaomi, Redmi, Oppo, Vivo, Huawei and some other phones, allow autostart and set battery use to unrestricted.": "Напоминания опаздывают или не приходят? На Xiaomi, Redmi, Oppo, Vivo, Huawei и некоторых других телефонах разрешите автозапуск и снимите ограничения на расход батареи.",
+  "Open phone settings": "Открыть настройки телефона",
+  "Blue": "Синий",
+  "Teal": "Бирюзовый",
+  "Green": "Зелёный",
+  "Yellow": "Жёлтый",
+  "Orange": "Оранжевый",
+  "Red": "Красный",
+  "Pink": "Розовый",
+  "Purple": "Фиолетовый"
  },
  "units": {
   "day": {

@@ -417,7 +417,24 @@
   "Remind me this many days before the leave starts": "So viele Tage vor Urlaubsbeginn erinnern",
   "Set 0 to turn reminders off.": "Mit 0 schalten Sie Erinnerungen aus.",
   "Which dates do you want to know about?": "Welchen Zeitraum möchten Sie wissen?",
-  "Your team will be asked which leave they plan between these two dates.": "Ihr Team wird gefragt, welchen Urlaub es zwischen diesen beiden Tagen plant."
+  "Your team will be asked which leave they plan between these two dates.": "Ihr Team wird gefragt, welchen Urlaub es zwischen diesen beiden Tagen plant.",
+  "Color theme": "Farbdesign",
+  "Light mode: bright colors": "Heller Modus: kräftige Farben",
+  "Dark mode: soft colors": "Dunkler Modus: gedämpfte Farben",
+  "Any color": "Beliebige Farbe",
+  "Tap a color, or slide to any color you like. Leave types and holidays keep their own colors, so the calendar stays easy to read.": "Tippen Sie auf eine Farbe oder schieben Sie den Regler. Urlaubsarten und Feiertage behalten ihre eigenen Farben, damit der Kalender gut lesbar bleibt.",
+  "Reset colors": "Farben zurücksetzen",
+  "On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.": "Tippen Sie auf dem iPhone oder iPad auf Teilen, dann auf Zum Home-Bildschirm, und öffnen Sie die App von dort, bevor Sie Urlaub eintragen. Safari kann die Daten von Websites löschen, die Sie eine Woche nicht geöffnet haben.",
+  "Reminders late or missing? On Xiaomi, Redmi, Oppo, Vivo, Huawei and some other phones, allow autostart and set battery use to unrestricted.": "Erinnerungen kommen spät oder gar nicht? Erlauben Sie auf Xiaomi, Redmi, Oppo, Vivo, Huawei und einigen anderen Handys den Autostart und stellen Sie die Akkunutzung auf uneingeschränkt.",
+  "Open phone settings": "Handy-Einstellungen öffnen",
+  "Blue": "Blau",
+  "Teal": "Türkis",
+  "Green": "Grün",
+  "Yellow": "Gelb",
+  "Orange": "Orange",
+  "Red": "Rot",
+  "Pink": "Rosa",
+  "Purple": "Lila"
  },
  "units": {
   "day": {

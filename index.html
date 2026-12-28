@@ -19,15 +19,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-  :root {
+  :root, [data-theme="light"] {
     --bg:#F7F8FA; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --border:#E2E8F0;
-    --blue:#2563EB; --amber:#F59E0B; --gray:#CBD5E1; --gray-ink:#334155; --amber-ink:#1F2937;
+    --blue:#2563EB; --fill:#2563EB; --on:#FFFFFF; --amber:#F59E0B; --gray:#CBD5E1; --gray-ink:#334155; --amber-ink:#1F2937;
     --soft:#F1F5F9; --danger:#DC2626; --amber-soft:#FDE3B0; --warn-ink:#B45309;
     --c-annual:#2563EB; --c-casual:#4D7C0F; --c-sick:#E11D48; --c-maternity:#9333EA; --c-paternity:#0D9488; --shadow:0 1px 2px rgba(15,23,42,.04), 0 6px 24px rgba(15,23,42,.05);
   }
   [data-theme="dark"] {
     --bg:#0B1120; --card:#121A2C; --ink:#E5E7EB; --muted:#94A3B8; --border:#243049;
-    --blue:#3B82F6; --amber:#F59E0B; --gray:#334155; --gray-ink:#CBD5E1; --amber-ink:#1F2937;
+    --blue:#7B98C6; --fill:#486799; --on:#FFFFFF; --amber:#F59E0B; --gray:#334155; --gray-ink:#CBD5E1; --amber-ink:#1F2937;
     --soft:#1A2440; --danger:#F87171; --amber-soft:#C98A12; --warn-ink:#FBBF24;
     --c-annual:#3B82F6; --c-casual:#4D7C0F; --c-sick:#E11D48; --c-maternity:#A855F7; --c-paternity:#0D9488; --shadow:none;
   }
@@ -53,7 +53,7 @@
   .theme { flex-shrink:0; white-space:nowrap; display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); font-weight:600; }
   .switch { position:relative; width:46px; height:26px; border-radius:99px; background:var(--gray); transition:background .2s; flex:none; }
   .switch .knob { position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:transform .2s; box-shadow:0 1px 3px rgba(0,0,0,.25); }
-  .switch[aria-checked="true"] { background:var(--blue); }
+  .switch[aria-checked="true"] { background:var(--fill); }
   .switch[aria-checked="true"] .knob { transform:translateX(20px); }
 
   /* Layout */
@@ -86,7 +86,8 @@
   /* Home */
   .hero .big { font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.2; }
   .hero p { color:var(--muted); font-size:14px; margin-top:6px; }
-  .cta { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .cta .btn { flex:1 1 40%; min-width:-webkit-max-content; min-width:max-content; }
   .cta .btn { height:46px; font-size:14px; padding:0 8px; }
   .nexth { display:flex; align-items:center; gap:12px; }
   .nexth .sq { width:50px; height:50px; border-radius:14px; background:var(--amber); color:var(--amber-ink); display:grid; place-content:center; text-align:center; flex:none; font-weight:800; font-size:19px; line-height:1; }
@@ -156,7 +157,20 @@
   .hint { font-size:12px; color:var(--muted); margin-top:8px; min-height:17px; }
   .actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
   .btn { height:38px; padding:0 14px; border-radius:11px; font-size:13px; font-weight:700; border:1.5px solid var(--border); background:var(--card); }
-  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .btn.primary { background:var(--fill); border-color:var(--fill); color:var(--on); }
+  /* Color theme: each half always looks like its own mode, so the two are easy to tell apart */
+  .pal { background:var(--bg); color:var(--ink); border:1.5px solid var(--border); border-radius:14px; padding:14px; }
+  .pal + .pal { margin-top:12px; }
+  .pal > b { display:block; font-size:14px; margin-bottom:10px; }
+  .sws { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
+  .sws button { aspect-ratio:1; min-height:26px; max-height:44px; width:100%; max-width:44px; border-radius:50%; background:var(--sw); border:2px solid var(--bg); box-shadow:0 0 0 1px var(--border); }
+  .sws button[aria-checked="true"] { box-shadow:0 0 0 2.5px var(--ink); }
+  .hue { -webkit-appearance:none; appearance:none; display:block; width:100%; height:26px; border-radius:99px; border:1px solid var(--border); margin:12px 0; padding:0; cursor:pointer; touch-action:pan-y; }
+  .hue::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--fill); border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.45); }
+  .hue::-moz-range-thumb { width:20px; height:20px; border-radius:50%; background:var(--fill); border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.45); }
+  .hue:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+  .psam { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:13px; font-weight:700; color:var(--blue); }
+  .psam i { font-style:normal; background:var(--fill); color:var(--on); border-radius:9px; padding:7px 12px; }
   .btn:active { transform:scale(.97); }
   details { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
   summary { font-size:13px; font-weight:700; color:var(--muted); cursor:pointer; list-style:none; }
@@ -225,7 +239,7 @@
   .sg span { font-size:12.5px; color:var(--muted); }
   .sg .tn { display:block; margin-top:2px; color:var(--warn-ink); font-weight:600; }
   .warn { margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--soft); border-inline-start:3px solid var(--amber); font-size:12.5px; line-height:1.45; }
-  .exports { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .exports { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .exports .btn { padding:0 6px; }
   .exports .btn[aria-expanded="true"] { border-color:var(--blue); box-shadow:0 0 0 2px var(--blue) inset; }
   .exsub { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; }
@@ -237,7 +251,7 @@
   .sharebar .btn { height:32px; font-size:12.5px; }
   .sbtns { display:flex; gap:8px; }
   .exlbl { font-size:12.5px; color:var(--muted); font-weight:600; }
-  .exports .btn { width:100%; }
+  .exports .btn { flex:1 1 28%; min-width:-webkit-max-content; min-width:max-content; }
   .chip.s-leave { background:var(--lc); border-color:var(--lc); color:#fff; }
   .chip.s-hol { background:var(--amber); border-color:var(--amber); color:var(--amber-ink); }
   .chip.s-wknd { background:var(--gray); border-color:var(--gray); color:var(--gray-ink); }
@@ -293,7 +307,7 @@
   .rem { display:block; padding:9px 0; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
   .tgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:12px; } .tgrid div { min-height:42px; border-radius:9px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; }
   .tk .tl { display:flex; align-items:center; gap:7px; margin:4px 0; } .tk .tl i { width:9px; height:9px; border-radius:50%; flex:none; }
-  .tgrid .o { opacity:.5; } .tgrid .n1 { background:var(--blue); color:#fff; opacity:1; } .tgrid .n2 { background:var(--danger); color:#fff; opacity:1; } .tgrid small { font-size:10px; font-weight:700; }
+  .tgrid .o { opacity:.5; } .tgrid .n1 { background:var(--fill); color:var(--on); opacity:1; } .tgrid .n2 { background:var(--danger); color:#fff; opacity:1; } .tgrid small { font-size:10px; font-weight:700; }
   .links a { display:block; padding:10px 0; color:var(--blue); font-weight:700; font-size:13px; }
   .links a[hidden] { display:none; }
   .packs { display:flex; flex-wrap:wrap; gap:8px; }
@@ -364,6 +378,7 @@
       <div class="field"><label class="f" for="suCountry">Your country</label><select id="suCountry"></select></div>
       <div class="field"><label class="f" for="suBal">Annual leave days you get each year</label><div class="step big"><button type="button" data-step="-1" aria-label="One day fewer">−</button><input id="suBal" type="number" inputmode="numeric" min="0" max="365"><button type="button" data-step="1" aria-label="One day more">+</button></div></div>
       <div class="cta" style="grid-template-columns:1fr"><button class="btn primary" id="suGo">Start planning</button></div>
+      <p class="warn" data-ios hidden>On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.</p>
       <p class="note"><a href="#/team" style="color:var(--blue);font-weight:700">Are you a manager? Open Team</a></p>
     </div>
     <div class="card hero" id="hero">
@@ -519,6 +534,7 @@
       <p class="hint">Set 0 to turn reminders off.</p>
       <p class="note" id="remNext" style="margin:10px 0 0" hidden></p>
       <p class="hint" id="remHow"></p>
+      <div id="remBat" hidden><p class="hint">Reminders late or missing? On Xiaomi, Redmi, Oppo, Vivo, Huawei and some other phones, allow autostart and set battery use to unrestricted.</p><div class="actions"><button class="btn" id="remBatGo">Open phone settings</button></div></div>
       <div class="actions" id="remAllow" hidden><button class="btn primary" data-allow>Allow notifications</button></div>
       <div class="actions"><button class="btn" id="remCal">Add to phone calendar</button></div>
     </div>
@@ -564,6 +580,13 @@
         <div class="packs" id="packs"></div>
         <p class="hint">Downloaded languages stay on this device and work offline.</p>
       </div>
+    </div>
+    <div class="card">
+      <h2>Color theme</h2>
+      <div class="pal" id="palL" data-theme="light"><b>Light mode: bright colors</b><div class="sws" role="radiogroup"></div><input class="hue" type="range" min="0" max="359" dir="ltr" aria-label="Any color"><div class="psam"><span>Plan your next break</span><i>Start planning</i></div></div>
+      <div class="pal" id="palD" data-theme="dark"><b>Dark mode: soft colors</b><div class="sws" role="radiogroup"></div><input class="hue" type="range" min="0" max="359" dir="ltr" aria-label="Any color"><div class="psam"><span>Plan your next break</span><i>Start planning</i></div></div>
+      <p class="hint">Tap a color, or slide to any color you like. Leave types and holidays keep their own colors, so the calendar stays easy to read.</p>
+      <div class="actions"><button class="btn" id="palReset">Reset colors</button></div>
     </div>
     <div class="card">
       <h2>Leave balances</h2>
@@ -634,6 +657,7 @@
       <p class="note" id="verApk" style="margin-top:4px" hidden></p>
       <button class="btn" id="bUpd" style="margin-top:12px">Check for updates</button>
       <p class="hint" id="updSt" role="status"></p>
+      <p class="warn" data-ios hidden>On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.</p>
       <div class="links">
         <a id="ghLink" target="_blank" rel="noopener">View this project on GitHub</a>
         <a id="apkLink" target="_blank" rel="noopener">Download the Android app (APK)</a>
@@ -668,11 +692,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.4.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.5.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 8, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 9, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1015,6 +1039,23 @@
     "Set 0 to turn reminders off.": ["یاد دہانی بند کرنے کے لیے 0 لکھیں۔","اكتب 0 لإيقاف التذكيرات.","设为 0 可关闭提醒。","रिमाइंडर बंद करने के लिए 0 लिखें।","Pon 0 para desactivar los recordatorios."],
     "Which dates do you want to know about?": ["آپ کن تاریخوں کے بارے میں جاننا چاہتے ہیں؟","ما الفترة التي تريد معرفتها؟","您想了解哪段日期？","आप किन तारीखों के बारे में जानना चाहते हैं?","¿Qué fechas quieres conocer?"],
     "Your team will be asked which leave they plan between these two dates.": ["آپ کی ٹیم سے پوچھا جائے گا کہ ان دو تاریخوں کے درمیان وہ کون سی چھٹی لینا چاہتے ہیں۔","سيُسأل فريقك عن الإجازات التي يخططون لها بين هذين التاريخين.","系统会询问您的团队在这两个日期之间计划的休假。","आपकी टीम से पूछा जाएगा कि वे इन दो तारीखों के बीच कौन सी छुट्टी लेना चाहते हैं।","Se preguntará a tu equipo qué ausencias planea entre estas dos fechas."],
+    "Color theme": ["رنگوں کی تھیم","لون التطبيق","主题颜色","रंग थीम","Color de la app"],
+    "Light mode: bright colors": ["لائٹ موڈ: شوخ رنگ","الوضع الفاتح: ألوان زاهية","浅色模式：明亮的颜色","लाइट मोड: चमकीले रंग","Modo claro: colores vivos"],
+    "Dark mode: soft colors": ["ڈارک موڈ: مدھم رنگ","الوضع الداكن: ألوان هادئة","深色模式：柔和的颜色","डार्क मोड: हल्के-मद्धम रंग","Modo oscuro: colores suaves"],
+    "Any color": ["کوئی بھی رنگ","أي لون","任意颜色","कोई भी रंग","Cualquier color"],
+    "Tap a color, or slide to any color you like. Leave types and holidays keep their own colors, so the calendar stays easy to read.": ["کسی رنگ پر ٹیپ کریں، یا سلائیڈر سے اپنی پسند کا رنگ چنیں۔ چھٹی کی اقسام اور تعطیلات کے رنگ نہیں بدلتے، تاکہ کیلنڈر پڑھنا آسان رہے۔","اضغط على لون، أو حرّك الشريط لاختيار أي لون. تحتفظ أنواع الإجازات والعطلات بألوانها ليبقى التقويم سهل القراءة.","点按一种颜色，或滑动选择任意颜色。休假类型和假日保留自己的颜色，让日历清晰易读。","किसी रंग पर टैप करें, या स्लाइडर से मनचाहा रंग चुनें। छुट्टी के प्रकार और अवकाश के रंग वही रहते हैं, ताकि कैलेंडर पढ़ना आसान रहे।","Toca un color o desliza hasta el que quieras. Los tipos de ausencia y los festivos conservan sus colores para que el calendario se lea bien."],
+    "Reset colors": ["رنگ ری سیٹ کریں","إعادة ضبط الألوان","重置颜色","रंग रीसेट करें","Restablecer colores"],
+    "On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.": ["iPhone یا iPad پر شیئر، پھر Add to Home Screen پر ٹیپ کریں، اور چھٹیاں شامل کرنے سے پہلے لیو پلانر وہیں سے کھولیں۔ جو ویب سائٹ ایک ہفتے تک نہ کھولی جائے، Safari اس کا ڈیٹا مٹا سکتا ہے۔","على iPhone أو iPad، اضغط على مشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح مخطط الإجازات من هناك قبل إضافة إجازاتك. قد يحذف Safari بيانات المواقع التي لم تفتحها منذ أسبوع.","在 iPhone 或 iPad 上，请点按“共享”，再点按“添加到主屏幕”，并从那里打开休假计划，然后再添加休假。Safari 可能会删除一周未打开的网站的数据。","iPhone या iPad पर शेयर, फिर Add to Home Screen पर टैप करें, और छुट्टियाँ जोड़ने से पहले लीव प्लानर वहीं से खोलें। एक हफ़्ते तक न खोली गई वेबसाइट का डेटा Safari मिटा सकता है।","En iPhone o iPad, toca Compartir y luego Añadir a pantalla de inicio, y abre la app desde ahí antes de añadir tus días. Safari puede borrar los datos de las webs que no abres durante una semana."],
+    "Reminders late or missing? On Xiaomi, Redmi, Oppo, Vivo, Huawei and some other phones, allow autostart and set battery use to unrestricted.": ["یاد دہانی دیر سے آتی ہے یا نہیں آتی؟ Xiaomi، Redmi، Oppo، Vivo، Huawei اور کچھ دوسرے فونز پر آٹو اسٹارٹ کی اجازت دیں اور بیٹری کا استعمال غیر محدود رکھیں۔","التذكيرات متأخرة أو لا تصل؟ في هواتف Xiaomi وRedmi وOppo وVivo وHuawei وبعض الهواتف الأخرى، اسمح بالتشغيل التلقائي واجعل استخدام البطارية غير مقيّد.","提醒延迟或没有出现？在小米、Redmi、OPPO、vivo、华为等手机上，请允许自启动，并将电池使用设为无限制。","रिमाइंडर देर से आते हैं या नहीं आते? Xiaomi, Redmi, Oppo, Vivo, Huawei और कुछ दूसरे फ़ोन पर ऑटोस्टार्ट की अनुमति दें और बैटरी उपयोग को अप्रतिबंधित रखें।","¿Los recordatorios llegan tarde o no llegan? En Xiaomi, Redmi, Oppo, Vivo, Huawei y otros teléfonos, permite el inicio automático y pon el uso de batería sin restricciones."],
+    "Open phone settings": ["فون کی سیٹنگز کھولیں","فتح إعدادات الهاتف","打开手机设置","फ़ोन सेटिंग्स खोलें","Abrir ajustes del teléfono"],
+    "Blue": ["نیلا","أزرق","蓝色","नीला","Azul"],
+    "Teal": ["فیروزی","فيروزي","青色","फ़िरोज़ी","Turquesa"],
+    "Green": ["سبز","أخضر","绿色","हरा","Verde"],
+    "Yellow": ["پیلا","أصفر","黄色","पीला","Amarillo"],
+    "Orange": ["نارنجی","برتقالي","橙色","नारंगी","Naranja"],
+    "Red": ["سرخ","أحمر","红色","लाल","Rojo"],
+    "Pink": ["گلابی","وردي","粉色","गुलाबी","Rosa"],
+    "Purple": ["جامنی","بنفسجي","紫色","बैंगनी","Morado"],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1223,12 +1264,12 @@
     bals: {}, carry: {}, count: null, active: 'annual', maxDays: 7, setup: false,
     weekend: 'sat-sun', offset: 1, mode: 'tap', country: null,
     leaves: {}, hol: {}, theme: null, lang: null,
-    notes: {}, wish: [], carryEnd: 0, rem: 14, name: '', ask: null, team: [], asked: null, uid: ''
+    notes: {}, wish: [], carryEnd: 0, rem: 14, name: '', ask: null, team: [], asked: null, uid: '', tint: null
   };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (saved) {
-      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','name','ask','team','asked','uid'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
+      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','name','ask','team','asked','uid','tint'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
       // older saves had a single annual count
       if (saved.setup === undefined) S.setup = true; // used the app before the setup step existed
       if (!saved.bals) S.bals = oneYear(saved.bal || { annual: typeof saved.budget === 'number' ? saved.budget : 4 }); // one balance for all years
@@ -1263,6 +1304,8 @@
     r.carryEnd = o.carryEnd >= 1 && o.carryEnd <= 12 ? Math.floor(o.carryEnd) : 0;
     r.rem = typeof o.rem === 'number' && o.rem >= 0 && o.rem <= 365 ? Math.round(o.rem) : 14; // days before a leave, 0 is off
     r.name = txt(o.name, 60);
+    var c = o.tint; function hue(x) { return typeof x === 'number' && x >= 0 && x < 360 ? Math.round(x) % 360 : -1; }
+    r.tint = c && typeof c === 'object' ? { l: hue(c.l), d: hue(c.d), t: c.t >= 0 && c.t <= 3 ? Math.floor(c.t) : 3 } : { l: -1, d: -1, t: 0 }; // color of each mode, -1 is the standard blue; t: which were chosen by hand (1 light, 2 dark)
     r.asked = w && good(w.a) && good(w.b) && w.a <= w.b ? { a: w.a, b: w.b } : null; // the period this person last asked a team about
     r.uid = /^[a-z0-9]{1,16}$/.test(o.uid) ? o.uid : ''; // random, tells two people with the same name apart
     r.ask = q && good(q.a) && good(q.b) && q.a <= q.b ? { u: txt(q.u, 60), a: q.a, b: q.b, m: txt(q.m, 500) } : null;
@@ -1316,7 +1359,7 @@
     try {
       localStorage.setItem(STORE, JSON.stringify({
         bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, setup: S.setup, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
-        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid
+        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint
       }));
     } catch (e) {}
   }
@@ -1737,12 +1780,78 @@
 
   var APP = window.LPApp || null; // our own Android app (see android/) saves, shares and copies through this
   var sentAlerts = '', RINGS = !!(APP && APP.remind); // RINGS: this Android app can show notifications (APK 1.2 and newer)
-  function applyTheme() {
-    if (APP) APP.theme(S.theme === 'dark');
-    document.documentElement.setAttribute('data-theme', S.theme);
-    $('themeBtn').setAttribute('aria-checked', S.theme === 'dark' ? 'true' : 'false');
-    $('metaTheme').setAttribute('content', S.theme === 'dark' ? '#0B1120' : '#F7F8FA');
+  /* ---------- Color theme ---------- */
+  function hsl(h, sat, l) { // -> [r, g, b], 0 to 255
+    sat /= 100; l /= 100;
+    function f(n) { var k = (n + h / 30) % 12; return Math.round(255 * (l - sat * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }
+    return [f(0), f(8), f(4)];
   }
+  function hex(c) { return '#' + c.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').toUpperCase(); }
+  function lum(c) { var v = c.map(function (x) { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; }
+  function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  // All colors of a mode from one hue: bright on white in light mode, muted on near-black in dark mode. Text always keeps a contrast of 4.5 or more.
+  function palette(h, dark) {
+    var white = [255, 255, 255], ink = [15, 23, 42];
+    var bg = dark ? hsl(h, 26, 8) : hsl(h, 70, 96), card = dark ? hsl(h, 22, 13) : white, soft = dark ? hsl(h, 22, 19) : hsl(h, 70, 93);
+    function text(sat, l) { // moves away from the background until it can be read on all three
+      var c; do { c = hsl(h, sat, l); l += dark ? 1 : -1; } while (l > 0 && l < 100 && Math.min(contrast(c, bg), contrast(c, card), contrast(c, soft)) < 4.5); return c;
+    }
+    var l = dark ? 44 : 54, fill, on;
+    var cap = .4 + .22 * Math.max(0, 1 - Math.abs(h - 50) / 35); // green and turquoise look neon when too light, yellow looks brown when too dark
+    if (!dark) while (lum(hsl(h, 88, l)) > cap) l--;
+    do { fill = hsl(h, dark ? 36 : 88, l); on = !dark && contrast(fill, white) < 3.6 ? ink : white; l += on === ink ? 1 : -1; } while (contrast(fill, on) < 4.5);
+    return { '--bg': hex(bg), '--card': hex(card), '--soft': hex(soft), '--border': hex(dark ? hsl(h, 20, 26) : hsl(h, 40, 86)), '--muted': hex(text(dark ? 14 : 16, dark ? 62 : 46)),
+             '--blue': hex(text(dark ? 40 : 88, dark ? 62 : 50)), '--fill': hex(fill), '--on': hex(on) };
+  }
+  var TINTS = [['Blue', -1], ['Teal', 178], ['Green', 135], ['Yellow', 48], ['Orange', 24], ['Red', 0], ['Pink', 325], ['Purple', 272]];
+  function paint(el, h, dark) { // -1: the standard colors from the style sheet
+    var p = palette(h < 0 ? 217 : h, dark);
+    Object.keys(p).forEach(function (k) { if (h < 0) el.style.removeProperty(k); else el.style.setProperty(k, p[k]); });
+    return p;
+  }
+  function swatch(h, dark) { return h < 0 && !dark ? '#2563EB' : palette(h < 0 ? 217 : h, dark)['--fill']; }
+  function renderTint() {
+    [['palL', 'l', false], ['palD', 'd', true]].forEach(function (x) {
+      var box = $(x[0]), h = S.tint[x[1]], sl = box.querySelector('.hue'), g = [];
+      paint(box, h, x[2]);
+      box.querySelector('.sws').setAttribute('aria-label', T(x[2] ? 'Dark mode: soft colors' : 'Light mode: bright colors'));
+      box.querySelector('.sws').innerHTML = TINTS.map(function (t) {
+        return '<button type="button" role="radio" aria-checked="' + (t[1] === h) + '" data-h="' + t[1] + '" aria-label="' + T(t[0]) + '" title="' + T(t[0]) + '" style="--sw:' + swatch(t[1], x[2]) + '"></button>';
+      }).join('');
+      for (var i = 0; i <= 360; i += 15) g.push(swatch(i % 360, x[2]));
+      sl.style.background = 'linear-gradient(to right,' + g.join(',') + ')';
+      if (document.activeElement !== sl) sl.value = h < 0 ? 217 : h;
+    });
+    $('palReset').disabled = S.tint.l < 0 && S.tint.d < 0;
+  }
+  function setTint(dark, h) { // the other mode follows with its own version of the color, until it gets a color of its own
+    var c = S.tint; c.t |= dark ? 2 : 1;
+    if (dark || !(c.t & 2)) c.d = h;
+    if (!dark || !(c.t & 1)) c.l = h;
+    applyTheme(); renderTint();
+  }
+  function applyTheme() {
+    var dark = S.theme === 'dark', h = dark ? S.tint.d : S.tint.l, bg = h < 0 ? (dark ? '#0B1120' : '#F7F8FA') : palette(h, dark)['--bg'];
+    if (APP) { if (APP.bars) APP.bars(bg, dark); else APP.theme(dark); }
+    document.documentElement.setAttribute('data-theme', S.theme);
+    paint(document.documentElement, h, dark);
+    $('themeBtn').setAttribute('aria-checked', dark ? 'true' : 'false');
+    $('metaTheme').setAttribute('content', bg);
+  }
+  [['palL', false], ['palD', true]].forEach(function (x) {
+    $(x[0]).addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-h]') : null; if (!b) return;
+      var h = b.getAttribute('data-h'); setTint(x[1], +h); save();
+      $(x[0]).querySelector('[data-h="' + h + '"]').focus();
+    });
+    var sl = $(x[0]).querySelector('.hue');
+    sl.addEventListener('input', function () { setTint(x[1], +this.value); });
+    sl.addEventListener('change', save);
+  });
+  $('palReset').addEventListener('click', function () { S.tint = { l: -1, d: -1, t: 0 }; applyTheme(); renderTint(); save(); });
+  // iPhone and iPad, opened in a browser and not from the Home Screen
+  if ((/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !navigator.standalone)
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ios]'), function (e) { e.hidden = false; });
 
   var HINTS = {
     tap: 'Tap a workday to add or remove a leave.',
@@ -2032,6 +2141,17 @@
     });
   }
 
+  function fitTabs() { // large text in the phone's settings: make the menu labels just small enough to stay on one line
+    var a = $('tabs').children, i, r, f, turn;
+    function size(v) { for (i = 0; i < a.length; i++) a[i].style.fontSize = v; }
+    size('');
+    for (turn = 0; turn < 6; turn++) { // text that is too wide sticks out on both sides, and only one side is measured
+      for (r = 1, i = 0; i < a.length; i++) if (a[i].clientWidth) r = Math.max(r, a[i].scrollWidth / a[i].clientWidth);
+      if (r <= 1) return;
+      f = parseFloat(a[0].style.fontSize || getComputedStyle(a[0]).fontSize) / r * .96; size(f + 'px');
+    }
+  }
+  window.addEventListener('resize', fitTabs);
   function renderAll() {
     renderControls();
     renderCalendar();
@@ -2039,7 +2159,8 @@
     renderSuggestions();
     renderHome();
     if (view === 'year') renderYear();
-    renderTracker(); renderTeam();
+    if (view === 'settings') renderTint();
+    renderTracker(); renderTeam(); fitTabs();
   }
 
   /* ---------- Pages ---------- */
@@ -2738,7 +2859,7 @@
   }
 
   /* ---------- Backup and restore ---------- */
-  var BK = 'leavePlannerBackup', SHELL = 3, IN_APK = /; wv\)/.test(navigator.userAgent); // SHELL: newest version of our Android app, see shell() in android/. // Android app shells often cannot save files
+  var BK = 'leavePlannerBackup', SHELL = 4, IN_APK = /; wv\)/.test(navigator.userAgent); // SHELL: newest version of our Android app, see shell() in android/. // Android app shells often cannot save files
   function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset, S.notes, S.wish, S.carryEnd, S.team]); }
   function lastBackup() { try { return JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { return null; } }
   function markBackup() { try { localStorage.setItem(BK, JSON.stringify({ at: key(new Date()), h: planHash() })); } catch (e) {} renderBackup(); }
@@ -2750,7 +2871,7 @@
   }
   function backupJson() {
     return JSON.stringify({ app: 'leave-planner', v: 1, saved: key(new Date()), bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
-      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid });
+      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint });
   }
   function readBackup(text) { // returns clean data, or null if it is not one of our backups
     try {
@@ -3051,12 +3172,14 @@
     var list = alerts(), next = list.filter(function (x) { return x.at > Date.now(); })[0], json = JSON.stringify(list);
     if (RINGS && json !== sentAlerts) { sentAlerts = json; APP.remind(json); }
     var blocked = RINGS && list.length > 0 && !APP.canNotify();
+    $('remBat').hidden = !(RINGS && APP.phoneSettings && APP.canNotify());
     $('remAllow').hidden = !(RINGS && !APP.canNotify()); $('remOff').hidden = !blocked;
     $('remNext').hidden = !next;
     if (next) $('remNext').textContent = T('Next reminder: {d}', { d: short(new Date(next.at)) }) + ' (' + next.t + ')';
     $('remHow').textContent = T(RINGS ? 'Your phone shows a notification at 9 in the morning, unless you have already applied.' : (APP ? 'Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.' : 'Reminders show on Home when you open the app. For an alert on your phone, add them to its calendar.'));
     return blocked;
   }
+  $('remBatGo').addEventListener('click', function () { APP.phoneSettings(); });
   window.lpNotify = function () { renderAll(); }; // the Android app: the permission may have changed
   Array.prototype.forEach.call(document.querySelectorAll('[data-allow]'), function (b) { b.addEventListener('click', function () { APP.askNotify(); }); });
   function reminders() {

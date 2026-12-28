@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- **Color theme** in Settings: eight colors, or any color on a slider. Light mode uses bright versions and dark mode uses soft ones, and each mode can have its own color
+- **Android app 1.3:** the bar at the top of the phone matches your color, and a button opens the battery settings that some brands need for reminders
+- iPhone and iPad: a note explains how to add the app to the Home Screen
+
 ## 1.4.0
 
 - **Android app 1.2:** reminders arrive as phone notifications at 9 in the morning, also when the app is closed. Install it over the old app, your leaves stay

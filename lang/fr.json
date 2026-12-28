@@ -417,7 +417,24 @@
   "Remind me this many days before the leave starts": "Me le rappeler ce nombre de jours avant le début du congé",
   "Set 0 to turn reminders off.": "Mettez 0 pour désactiver les rappels.",
   "Which dates do you want to know about?": "Quelles dates voulez-vous connaître ?",
-  "Your team will be asked which leave they plan between these two dates.": "On demandera à votre équipe quels congés elle prévoit entre ces deux dates."
+  "Your team will be asked which leave they plan between these two dates.": "On demandera à votre équipe quels congés elle prévoit entre ces deux dates.",
+  "Color theme": "Thème de couleur",
+  "Light mode: bright colors": "Mode clair : couleurs vives",
+  "Dark mode: soft colors": "Mode sombre : couleurs douces",
+  "Any color": "N’importe quelle couleur",
+  "Tap a color, or slide to any color you like. Leave types and holidays keep their own colors, so the calendar stays easy to read.": "Touchez une couleur ou faites glisser le curseur. Les types de congé et les jours fériés gardent leurs couleurs pour que le calendrier reste lisible.",
+  "Reset colors": "Réinitialiser les couleurs",
+  "On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.": "Sur iPhone ou iPad, touchez Partager, puis Sur l’écran d’accueil, et ouvrez l’application depuis là avant d’ajouter vos congés. Safari peut effacer les données des sites non ouverts depuis une semaine.",
+  "Reminders late or missing? On Xiaomi, Redmi, Oppo, Vivo, Huawei and some other phones, allow autostart and set battery use to unrestricted.": "Rappels en retard ou absents ? Sur Xiaomi, Redmi, Oppo, Vivo, Huawei et d’autres téléphones, autorisez le démarrage automatique et l’utilisation de la batterie sans restriction.",
+  "Open phone settings": "Ouvrir les réglages du téléphone",
+  "Blue": "Bleu",
+  "Teal": "Turquoise",
+  "Green": "Vert",
+  "Yellow": "Jaune",
+  "Orange": "Orange",
+  "Red": "Rouge",
+  "Pink": "Rose",
+  "Purple": "Violet"
  },
  "units": {
   "day": {
