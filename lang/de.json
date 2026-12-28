@@ -434,7 +434,11 @@
   "Orange": "Orange",
   "Red": "Rot",
   "Pink": "Rosa",
-  "Purple": "Lila"
+  "Purple": "Lila",
+  "Install app": "App installieren",
+  "Opens from your Home screen like any app, and works offline.": "Öffnet sich wie jede App vom Startbildschirm und funktioniert offline.",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "Öffnen Sie das Browsermenü und wählen Sie App installieren oder Zum Startbildschirm hinzufügen.",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Wenn Ihr Handy keine APK-Dateien erlaubt, installieren Sie stattdessen so die Website. Sie bietet dieselben Funktionen, außer Benachrichtigungen."
  },
  "units": {
   "day": {

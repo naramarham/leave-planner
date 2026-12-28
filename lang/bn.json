@@ -434,7 +434,11 @@
   "Orange": "কমলা",
   "Red": "লাল",
   "Pink": "গোলাপি",
-  "Purple": "বেগুনি"
+  "Purple": "বেগুনি",
+  "Install app": "অ্যাপ ইনস্টল করুন",
+  "Opens from your Home screen like any app, and works offline.": "অন্য অ্যাপের মতো হোম স্ক্রিন থেকে খোলে এবং অফলাইনেও চলে।",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "ব্রাউজারের মেনু খুলুন, তারপর Install app বা Add to Home screen বেছে নিন।",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "আপনার ফোন APK ফাইলের অনুমতি না দিলে এভাবে ওয়েবসাইটটি ইনস্টল করুন। নোটিফিকেশন ছাড়া সব ফিচার একই।"
  },
  "units": {
   "day": "{n} দিন",

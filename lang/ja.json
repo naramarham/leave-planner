@@ -434,7 +434,11 @@
   "Orange": "オレンジ",
   "Red": "赤",
   "Pink": "ピンク",
-  "Purple": "紫"
+  "Purple": "紫",
+  "Install app": "アプリをインストール",
+  "Opens from your Home screen like any app, and works offline.": "ほかのアプリと同じようにホーム画面から開け、オフラインでも使えます。",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "ブラウザのメニューを開き、「アプリをインストール」または「ホーム画面に追加」を選んでください。",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "APKファイルを許可しないスマホでは、この方法でウェブサイトをインストールしてください。通知以外は同じ機能を使えます。"
  },
  "units": {
   "day": "{n}日",

@@ -434,7 +434,11 @@
   "Orange": "Оранжевый",
   "Red": "Красный",
   "Pink": "Розовый",
-  "Purple": "Фиолетовый"
+  "Purple": "Фиолетовый",
+  "Install app": "Установить приложение",
+  "Opens from your Home screen like any app, and works offline.": "Открывается с главного экрана, как любое приложение, и работает без интернета.",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Если телефон не разрешает файлы APK, установите сайт этим способом. Функции те же, кроме уведомлений."
  },
  "units": {
   "day": {

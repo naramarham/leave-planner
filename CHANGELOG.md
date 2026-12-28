@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+
+- **Leave colors:** annual leave is now turquoise and paternity leave is brown, so no theme color, not even the standard blue, looks like a type of leave or a holiday. Casual, sick and maternity leave are easier to see in dark mode
+- **Themes:** the page, cards, text boxes, buttons and borders each have their own shade of your color
+- **Install app** button on the website, for phones that do not allow APK files, for iPhones and for computers
+- The Ideas page no longer scrolls sideways on small folded screens with large text
+
 ## 1.5.0
 
 - **Color theme** in Settings: eight colors, or any color on a slider. Light mode uses bright versions and dark mode uses soft ones, and each mode can have its own color

@@ -434,7 +434,11 @@
   "Orange": "Oren",
   "Red": "Merah",
   "Pink": "Merah jambu",
-  "Purple": "Ungu"
+  "Purple": "Ungu",
+  "Install app": "Pasang aplikasi",
+  "Opens from your Home screen like any app, and works offline.": "Dibuka dari skrin utama seperti aplikasi lain, dan berfungsi di luar talian.",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "Buka menu pelayar, kemudian pilih Pasang aplikasi atau Tambah ke skrin utama.",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Jika telefon anda tidak membenarkan fail APK, pasang laman web dengan cara ini. Cirinya sama, kecuali pemberitahuan."
  },
  "units": {
   "day": "{n} hari",

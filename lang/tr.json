@@ -434,7 +434,11 @@
   "Orange": "Turuncu",
   "Red": "Kırmızı",
   "Pink": "Pembe",
-  "Purple": "Mor"
+  "Purple": "Mor",
+  "Install app": "Uygulamayı yükle",
+  "Opens from your Home screen like any app, and works offline.": "Her uygulama gibi ana ekrandan açılır ve çevrimdışı çalışır.",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "Tarayıcı menüsünü açın, ardından Uygulamayı yükle veya Ana ekrana ekle’yi seçin.",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Telefonunuz APK dosyalarına izin vermiyorsa siteyi bu şekilde yükleyin. Bildirimler dışında özellikler aynıdır."
  },
  "units": {
   "day": "{n} gün",

@@ -434,7 +434,11 @@
   "Orange": "نارنجی",
   "Red": "قرمز",
   "Pink": "صورتی",
-  "Purple": "بنفش"
+  "Purple": "بنفش",
+  "Install app": "نصب برنامه",
+  "Opens from your Home screen like any app, and works offline.": "مثل هر برنامه‌ای از صفحهٔ اصلی باز می‌شود و آفلاین هم کار می‌کند.",
+  "Open your browser menu, then choose Install app or Add to Home screen.": "منوی مرورگر را باز کنید و Install app یا Add to Home screen را انتخاب کنید.",
+  "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "اگر گوشی شما اجازهٔ نصب فایل APK نمی‌دهد، وب‌سایت را به این روش نصب کنید. همهٔ امکانات را دارد، به‌جز اعلان‌ها."
  },
  "units": {
   "day": "{n} روز",
