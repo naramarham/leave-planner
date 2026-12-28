@@ -406,7 +406,18 @@
   "Mark my days": "自分の日を選ぶ",
   "Are you a manager? Open Team": "管理者の方はチームを開く",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "リンクをグループに送ります。各自が日付を選び、リンクを返送します。届いたリンクをタップすると、ここに日付が表示されます。",
-  "Tapping a link does not work?": "リンクをタップしても開きませんか？"
+  "Tapping a link does not work?": "リンクをタップしても開きませんか？",
+  "Time to apply for leave": "休暇を申請する時期です",
+  "Next reminder: {d}": "次のリマインダー：{d}",
+  "You are thinking about leave on {r}. It starts {w}.": "{r}の休暇を検討中です。開始：{w}。",
+  "Your phone shows a notification at 9 in the morning, unless you have already applied.": "まだ申請していない場合、午前9時にスマホに通知が表示されます。",
+  "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": "リマインダーはアプリを開くとホームに表示されます。通知を受け取るには、設定から最新のAndroidアプリを入手してください。",
+  "Notifications are off, so your phone cannot remind you.": "通知がオフのため、スマホでお知らせできません。",
+  "Allow notifications": "通知を許可",
+  "Remind me this many days before the leave starts": "休暇開始の何日前に知らせるか",
+  "Set 0 to turn reminders off.": "0にするとリマインダーがオフになります。",
+  "Which dates do you want to know about?": "どの期間について知りたいですか？",
+  "Your team will be asked which leave they plan between these two dates.": "この2つの日付の間に予定している休暇をチームに尋ねます。"
  },
  "units": {
   "day": "{n}日",

@@ -406,7 +406,18 @@
   "Mark my days": "আমার দিন চিহ্নিত করুন",
   "Are you a manager? Open Team": "আপনি কি ম্যানেজার? দল খুলুন",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "লিংকটি আপনার গ্রুপে পাঠান। প্রত্যেকে নিজের দিন চিহ্নিত করে একটি লিংক ফেরত পাঠায়। প্রতিটি লিংকে ট্যাপ করলে তাদের তারিখ এখানে দেখা যাবে।",
-  "Tapping a link does not work?": "লিংকে ট্যাপ করলে কাজ হচ্ছে না?"
+  "Tapping a link does not work?": "লিংকে ট্যাপ করলে কাজ হচ্ছে না?",
+  "Time to apply for leave": "ছুটির আবেদন করার সময়",
+  "Next reminder: {d}": "পরের রিমাইন্ডার: {d}",
+  "You are thinking about leave on {r}. It starts {w}.": "আপনি {r} ছুটির কথা ভাবছেন। এটি {w} শুরু হবে।",
+  "Your phone shows a notification at 9 in the morning, unless you have already applied.": "আগে আবেদন না করে থাকলে আপনার ফোন সকাল ৯টায় নোটিফিকেশন দেখায়।",
+  "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": "অ্যাপ খুললে রিমাইন্ডার হোমে দেখা যায়। নোটিফিকেশনের জন্য সেটিংস থেকে নতুন অ্যান্ড্রয়েড অ্যাপ নিন।",
+  "Notifications are off, so your phone cannot remind you.": "নোটিফিকেশন বন্ধ, তাই ফোন আপনাকে মনে করাতে পারবে না।",
+  "Allow notifications": "নোটিফিকেশনের অনুমতি দিন",
+  "Remind me this many days before the leave starts": "ছুটি শুরুর এত দিন আগে মনে করান",
+  "Set 0 to turn reminders off.": "রিমাইন্ডার বন্ধ করতে 0 দিন।",
+  "Which dates do you want to know about?": "আপনি কোন তারিখগুলো সম্পর্কে জানতে চান?",
+  "Your team will be asked which leave they plan between these two dates.": "আপনার দলকে জিজ্ঞাসা করা হবে এই দুই তারিখের মধ্যে তারা কোন ছুটির পরিকল্পনা করছে।"
  },
  "units": {
   "day": "{n} দিন",

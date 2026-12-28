@@ -406,7 +406,18 @@
   "Mark my days": "علامت زدن روزهایم",
   "Are you a manager? Open Team": "مدیر هستید؟ تیم را باز کنید",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "پیوند را برای گروهتان بفرستید. هر نفر روزهایش را علامت می‌زند و پیوندی برمی‌گرداند. روی هر پیوند بزنید تا تاریخ‌ها اینجا نشان داده شود.",
-  "Tapping a link does not work?": "زدن روی پیوند کار نمی‌کند؟"
+  "Tapping a link does not work?": "زدن روی پیوند کار نمی‌کند؟",
+  "Time to apply for leave": "وقت درخواست مرخصی است",
+  "Next reminder: {d}": "یادآوری بعدی: {d}",
+  "You are thinking about leave on {r}. It starts {w}.": "به مرخصی {r} فکر می‌کنید. شروع: {w}.",
+  "Your phone shows a notification at 9 in the morning, unless you have already applied.": "گوشی شما ساعت ۹ صبح اعلان نشان می‌دهد، مگر اینکه قبلاً درخواست داده باشید.",
+  "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": "یادآوری‌ها هنگام باز کردن برنامه در خانه دیده می‌شوند. برای اعلان، تازه‌ترین برنامهٔ اندروید را از تنظیمات بگیرید.",
+  "Notifications are off, so your phone cannot remind you.": "اعلان‌ها خاموش است و گوشی نمی‌تواند به شما یادآوری کند.",
+  "Allow notifications": "اجازه به اعلان‌ها",
+  "Remind me this many days before the leave starts": "چند روز پیش از شروع مرخصی یادآوری شود",
+  "Set 0 to turn reminders off.": "برای خاموش کردن یادآوری 0 بگذارید.",
+  "Which dates do you want to know about?": "دربارهٔ کدام تاریخ‌ها می‌خواهید بدانید؟",
+  "Your team will be asked which leave they plan between these two dates.": "از تیم شما پرسیده می‌شود بین این دو تاریخ چه مرخصی‌ای در نظر دارند."
  },
  "units": {
   "day": "{n} روز",

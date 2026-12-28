@@ -1,6 +1,6 @@
 # The Android app
 
-The Android app is a small shell around the website. The source is in [`android/`](../android/): two short Java files, with no ads, no analytics and no third-party code. It asks for internet access only.
+The Android app is a small shell around the website. The source is in [`android/`](../android/): three short Java files, with no ads, no analytics and no third-party code. It asks for internet access, and for notifications if you want reminders. Reminders are kept on the phone.
 
 ## How updates reach people
 

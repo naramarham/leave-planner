@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.naramarham.leaveplanner" android:versionCode="2" android:versionName="1.1">
+    package="com.naramarham.leaveplanner" android:versionCode="3" android:versionName="1.2">
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
   <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Reminders: show them, and set them again after the phone restarts. -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <application android:label="Leave Planner" android:icon="@mipmap/icon" android:theme="@style/App"
       android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="false">
     <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
@@ -27,6 +30,12 @@
         <data android:scheme="leaveplanner" android:host="open" />
       </intent-filter>
     </activity>
+    <receiver android:name=".Reminders" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
     <provider android:name=".ShareProvider" android:authorities="com.naramarham.leaveplanner.files"
         android:exported="false" android:grantUriPermissions="true" />
   </application>

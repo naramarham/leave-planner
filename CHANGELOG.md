@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0
+
+- **Android app 1.2:** reminders arrive as phone notifications at 9 in the morning, also when the app is closed. Install it over the old app, your leaves stay
+- Choose any number of days for the reminder, from 1 to 365, or 0 for none
+- Leave on your "Thinking about it" list gets reminders too
+- Reminders added to the phone calendar ring at 9 in the morning, not at midnight
+- The Team page explains what the two dates are for
+
 ## 1.3.0
 
 - **Team** is in the main menu, and a manager can use it without setting up their own leave first

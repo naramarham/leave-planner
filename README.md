@@ -58,7 +58,7 @@ No account setup required.
 | **Tracker** | Keep a list of leave you are thinking about, and follow each break from applied to approved |
 | **Manager replies** | Your manager opens your link, approves or comments, and sends a reply link. Tap it and the answer is in your Tracker |
 | **Team** | Managers ask a group for their dates with one link and see everyone's leave on one page. [How it works](#for-managers) |
-| **Reminders** | Before a break you have not applied for, and before unused days are lost |
+| **Reminders** | Choose how many days before a leave you want to be reminded to apply. The Android app sends a notification, also when it is closed |
 | **Honest dates** | Holidays that depend on moon sighting are marked as tentative |
 | **Year view** | All 12 months, holidays and breaks on one page |
 | **Easy sharing** | Link, PNG, HTML, plain text, or a calendar file for Google Calendar, Outlook and Apple Calendar |
@@ -161,7 +161,7 @@ See the [APK guide](docs/APK-GUIDE.md).
 
 - Your plan is saved **only on your device**. There is no account and no server that stores it.
 - **No ads and no analytics**, on the website or in the Android app.
-- The Android app asks for one permission, internet access. Its source code is in [`android/`](android/).
+- The Android app uses internet access, starts its reminders again after the phone restarts, and asks before it sends notifications. Reminders never leave the phone. Its source code is in [`android/`](android/).
 - To check for updates and download languages, the app contacts **GitHub Pages**. It never sends your plan.
 - **Manager replies and team dates** travel only inside the links people send each other. A manager's list stays on the manager's device.
 - A **shared link** contains your leave dates and leave types, any reasons you wrote, and your name if you entered one. It does not contain your balances. Anyone who has the link can read it.

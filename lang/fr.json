@@ -406,7 +406,18 @@
   "Mark my days": "Marquer mes jours",
   "Are you a manager? Open Team": "Vous êtes responsable ? Ouvrir Équipe",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Envoyez le lien à votre groupe. Chacun marque ses jours et vous renvoie un lien. Touchez chaque lien : les dates s’affichent ici.",
-  "Tapping a link does not work?": "Toucher un lien ne marche pas ?"
+  "Tapping a link does not work?": "Toucher un lien ne marche pas ?",
+  "Time to apply for leave": "Il est temps de demander votre congé",
+  "Next reminder: {d}": "Prochain rappel : {d}",
+  "You are thinking about leave on {r}. It starts {w}.": "Vous pensez à un congé : {r}. Début : {w}.",
+  "Your phone shows a notification at 9 in the morning, unless you have already applied.": "Votre téléphone affiche une notification à 9 h du matin, sauf si vous avez déjà fait la demande.",
+  "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": "Les rappels s’affichent dans Accueil à l’ouverture. Pour des notifications, installez la dernière application Android depuis Réglages.",
+  "Notifications are off, so your phone cannot remind you.": "Les notifications sont désactivées : votre téléphone ne peut pas vous prévenir.",
+  "Allow notifications": "Autoriser les notifications",
+  "Remind me this many days before the leave starts": "Me le rappeler ce nombre de jours avant le début du congé",
+  "Set 0 to turn reminders off.": "Mettez 0 pour désactiver les rappels.",
+  "Which dates do you want to know about?": "Quelles dates voulez-vous connaître ?",
+  "Your team will be asked which leave they plan between these two dates.": "On demandera à votre équipe quels congés elle prévoit entre ces deux dates."
  },
  "units": {
   "day": {

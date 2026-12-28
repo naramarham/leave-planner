@@ -6,9 +6,13 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.JavascriptInterface;
@@ -27,7 +31,7 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
     private static final String HOST = "naramarham.github.io", PATH = "/leave-planner/";
     private static final String HOME = "https://" + HOST + PATH;
-    private static final int SAVE = 1, PICK = 2;
+    private static final int SAVE = 1, PICK = 2, NOTIFY = 3;
     private WebView web;
     private byte[] toSave;
     private ValueCallback<Uri[]> picker;
@@ -85,6 +89,7 @@ public class MainActivity extends Activity {
 
     /** Only the plan, request or reply inside a link is used, never the address itself. */
     private static String linkIn(Intent i) {
+        if (i != null && "tracker".equals(i.getStringExtra("go"))) return HOME + "#/tracker"; // a reminder was tapped
         Uri u = i == null ? null : i.getData();
         if (u == null || !(ours(u) || "leaveplanner".equals(u.getScheme()))) return null;
         String f = u.getEncodedFragment();
@@ -129,7 +134,29 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
     @Override protected void onPause() { web.onPause(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); web.onResume(); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); notifyPage(); }
+
+    private void notifyPage() { // the permission may have changed, here or in the phone's settings
+        web.evaluateJavascript("window.lpNotify&&lpNotify()", null);
+    }
+    /** Android 13 and newer ask once or twice. After that, and on older phones, only the phone's settings can turn it on. */
+    private void allowNotifications() {
+        String p = "android.permission.POST_NOTIFICATIONS";
+        SharedPreferences s = getSharedPreferences("app", MODE_PRIVATE);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED
+                && (!s.getBoolean("asked", false) || shouldShowRequestPermissionRationale(p))) {
+            s.edit().putBoolean("asked", true).apply();
+            requestPermissions(new String[] { p }, NOTIFY);
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 26) open(new Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE", getPackageName()));
+        else open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
+    }
+    @Override public void onRequestPermissionsResult(int req, String[] p, int[] r) {
+        if (req != NOTIFY) return;
+        Reminders.run(getApplicationContext());
+        notifyPage();
+    }
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 
     /** Called by the page as LPApp.save(...) and so on. These run on a background thread. */
@@ -169,7 +196,13 @@ public class MainActivity extends Activity {
             } });
         }
         /** Version of this shell, so the website can tell when a new APK is needed. */
-        @JavascriptInterface public int shell() { return 2; }
+        @JavascriptInterface public int shell() { return 3; }
+        /** The page's list of reminders, see Reminders. */
+        @JavascriptInterface public void remind(String json) { Reminders.set(getApplicationContext(), json); }
+        @JavascriptInterface public boolean canNotify() { return Reminders.allowed(getApplicationContext()); }
+        @JavascriptInterface public void askNotify() {
+            runOnUiThread(new Runnable() { public void run() { allowNotifications(); } });
+        }
         @JavascriptInterface public void copy(final String text) {
             runOnUiThread(new Runnable() { public void run() {
                 ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Leave Planner", text));

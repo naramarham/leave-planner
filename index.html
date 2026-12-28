@@ -374,7 +374,7 @@
         <button class="btn" id="hB"></button>
       </div>
     </div>
-    <div class="card" id="remCard" hidden><h2>Reminders</h2><div id="remList"></div></div>
+    <div class="card" id="remCard" hidden><h2>Reminders</h2><div id="remList"></div><div id="remOff" hidden><p class="note" style="margin:6px 0 10px">Notifications are off, so your phone cannot remind you.</p><div class="actions"><button class="btn primary" data-allow>Allow notifications</button></div></div></div>
     <div class="card nexth" id="nextHol"></div>
     <div class="card rows" id="homeRows">
       <a href="#/year"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span><b>Year at a glance</b><small id="hrYear"></small></span></a>
@@ -514,8 +514,12 @@
     </div>
     <div class="card">
       <h2>Reminders</h2>
-      <label class="f" for="selRem">Remind me to apply</label><select id="selRem"></select>
-      <p class="hint">Reminders show on Home when you open the app. For an alert on your phone, add them to its calendar.</p>
+      <label class="f" for="remN">Remind me this many days before the leave starts</label>
+      <div class="step big"><button type="button" data-step="-1" aria-label="One day fewer">−</button><input id="remN" type="number" inputmode="numeric" min="0" max="365"><button type="button" data-step="1" aria-label="One day more">+</button></div>
+      <p class="hint">Set 0 to turn reminders off.</p>
+      <p class="note" id="remNext" style="margin:10px 0 0" hidden></p>
+      <p class="hint" id="remHow"></p>
+      <div class="actions" id="remAllow" hidden><button class="btn primary" data-allow>Allow notifications</button></div>
       <div class="actions"><button class="btn" id="remCal">Add to phone calendar</button></div>
     </div>
   </section>
@@ -527,7 +531,9 @@
       <h2>Ask your team</h2>
       <p class="note" id="tAsked" style="margin:0 0 12px" hidden></p>
       <label class="f" for="qName">Your name</label><input class="fi" id="qName" maxlength="60">
-      <div class="two2 field"><div><label class="f" for="qA">From</label><input class="fi" type="date" id="qA"></div><div><label class="f" for="qB">To</label><input class="fi" type="date" id="qB"></div></div>
+      <p style="margin:16px 0 2px;font-size:14px;font-weight:700">Which dates do you want to know about?</p>
+      <p class="note" style="margin:0 0 10px">Your team will be asked which leave they plan between these two dates.</p>
+      <div class="two2"><div><label class="f" for="qA">From</label><input class="fi" type="date" id="qA"></div><div><label class="f" for="qB">To</label><input class="fi" type="date" id="qB"></div></div>
       <div class="field"><label class="f" for="qM">Message (optional)</label><input class="fi" id="qM" maxlength="500"></div>
       <div class="actions"><button class="btn primary" id="qGo">Share request</button></div>
       <p class="hint">Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.</p>
@@ -662,11 +668,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.3.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.4.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 7, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 8, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -998,6 +1004,17 @@
     "Are you a manager? Open Team": ["کیا آپ مینیجر ہیں؟ ٹیم کھولیں","هل أنت مدير؟ افتح الفريق","您是主管吗？打开团队","क्या आप मैनेजर हैं? टीम खोलें","¿Diriges un equipo? Abre Equipo"],
     "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": ["یہ لنک اپنے گروپ میں بھیجیں۔ ہر فرد اپنے دن نشان زد کر کے واپس لنک بھیجتا ہے۔ ہر لنک پر ٹیپ کریں، تاریخیں یہاں آ جائیں گی۔","أرسل الرابط إلى مجموعتك. يحدد كل شخص أيامه ويرسل إليك رابطًا. اضغط على كل رابط لتظهر تواريخه هنا.","把链接发到您的群组。每个人标记自己的日期后会发回一个链接。点开每个链接，日期就会显示在这里。","यह लिंक अपने ग्रुप में भेजें। हर व्यक्ति अपने दिन चुनकर वापस एक लिंक भेजता है। हर लिंक पर टैप करें, उनकी तारीखें यहाँ दिखेंगी।","Envía el enlace a tu grupo. Cada persona marca sus días y te devuelve un enlace. Toca cada enlace y sus fechas aparecerán aquí."],
     "Tapping a link does not work?": ["لنک پر ٹیپ کرنے سے کام نہیں ہو رہا؟","الضغط على الرابط لا يعمل؟","点击链接没有反应？","लिंक पर टैप करने से काम नहीं हो रहा?","¿No funciona al tocar un enlace?"],
+    "Time to apply for leave": ["چھٹی کی درخواست دینے کا وقت","حان وقت تقديم طلب الإجازة","该申请休假了","छुट्टी के लिए आवेदन करने का समय","Es hora de solicitar tu ausencia"],
+    "Next reminder: {d}": ["اگلی یاد دہانی: {d}","التذكير التالي: {d}","下次提醒：{d}","अगला रिमाइंडर: {d}","Próximo recordatorio: {d}"],
+    "You are thinking about leave on {r}. It starts {w}.": ["آپ {r} کی چھٹی کا سوچ رہے ہیں۔ یہ {w} شروع ہوگی۔","تفكر في إجازة {r}. تبدأ {w}.","您正在考虑 {r} 休假，{w}开始。","आप {r} की छुट्टी के बारे में सोच रहे हैं। यह {w} शुरू होगी।","Estás pensando en ausentarte: {r}. Empieza {w}."],
+    "Your phone shows a notification at 9 in the morning, unless you have already applied.": ["آپ کا فون صبح 9 بجے نوٹیفکیشن دکھاتا ہے، اگر آپ نے پہلے سے درخواست نہ دی ہو۔","يعرض هاتفك إشعارًا الساعة 9 صباحًا، ما لم تكن قد قدمت الطلب.","如果您还没有申请，手机会在早上 9 点显示通知。","अगर आपने पहले से आवेदन नहीं किया है, तो फ़ोन सुबह 9 बजे सूचना दिखाता है।","Tu teléfono muestra una notificación a las 9 de la mañana, salvo que ya lo hayas solicitado."],
+    "Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.": ["یاد دہانیاں ایپ کھولنے پر ہوم پر نظر آتی ہیں۔ نوٹیفکیشن کے لیے سیٹنگز سے نئی اینڈرائیڈ ایپ لیں۔","تظهر التذكيرات في الرئيسية عند فتح التطبيق. للحصول على إشعارات، نزّل أحدث تطبيق أندرويد من الإعدادات.","打开应用时，提醒会显示在首页。如需通知，请在设置中获取最新的安卓应用。","ऐप खोलने पर रिमाइंडर होम पर दिखते हैं। सूचनाओं के लिए सेटिंग्स से नया एंड्रॉइड ऐप लें।","Los recordatorios aparecen en Inicio al abrir la app. Para recibir notificaciones, consigue la app de Android más reciente en Ajustes."],
+    "Notifications are off, so your phone cannot remind you.": ["نوٹیفکیشن بند ہیں، اس لیے فون آپ کو یاد نہیں دلا سکتا۔","الإشعارات متوقفة، لذلك لا يستطيع هاتفك تذكيرك.","通知已关闭，手机无法提醒您。","सूचनाएँ बंद हैं, इसलिए फ़ोन आपको याद नहीं दिला सकता।","Las notificaciones están desactivadas, así que tu teléfono no puede avisarte."],
+    "Allow notifications": ["نوٹیفکیشن کی اجازت دیں","السماح بالإشعارات","允许通知","सूचनाओं की अनुमति दें","Permitir notificaciones"],
+    "Remind me this many days before the leave starts": ["چھٹی شروع ہونے سے اتنے دن پہلے یاد دلائیں","ذكّرني قبل بدء الإجازة بهذا العدد من الأيام","在休假开始前多少天提醒我","छुट्टी शुरू होने से इतने दिन पहले याद दिलाएँ","Avisarme estos días antes de que empiece"],
+    "Set 0 to turn reminders off.": ["یاد دہانی بند کرنے کے لیے 0 لکھیں۔","اكتب 0 لإيقاف التذكيرات.","设为 0 可关闭提醒。","रिमाइंडर बंद करने के लिए 0 लिखें।","Pon 0 para desactivar los recordatorios."],
+    "Which dates do you want to know about?": ["آپ کن تاریخوں کے بارے میں جاننا چاہتے ہیں؟","ما الفترة التي تريد معرفتها؟","您想了解哪段日期？","आप किन तारीखों के बारे में जानना चाहते हैं?","¿Qué fechas quieres conocer?"],
+    "Your team will be asked which leave they plan between these two dates.": ["آپ کی ٹیم سے پوچھا جائے گا کہ ان دو تاریخوں کے درمیان وہ کون سی چھٹی لینا چاہتے ہیں۔","سيُسأل فريقك عن الإجازات التي يخططون لها بين هذين التاريخين.","系统会询问您的团队在这两个日期之间计划的休假。","आपकी टीम से पूछा जाएगा कि वे इन दो तारीखों के बीच कौन सी छुट्टी लेना चाहते हैं।","Se preguntará a tu equipo qué ausencias planea entre estas dos fechas."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1244,7 +1261,7 @@
       .map(function (w) { return { a: w.a, b: w.b, t: TYPE[w.t] ? w.t : 'annual', n: txt(w.n, 300) }; });
     r.notes = nt; r.team = tm;
     r.carryEnd = o.carryEnd >= 1 && o.carryEnd <= 12 ? Math.floor(o.carryEnd) : 0;
-    r.rem = [0, 7, 14, 30].indexOf(o.rem) > -1 ? o.rem : 14;
+    r.rem = typeof o.rem === 'number' && o.rem >= 0 && o.rem <= 365 ? Math.round(o.rem) : 14; // days before a leave, 0 is off
     r.name = txt(o.name, 60);
     r.asked = w && good(w.a) && good(w.b) && w.a <= w.b ? { a: w.a, b: w.b } : null; // the period this person last asked a team about
     r.uid = /^[a-z0-9]{1,16}$/.test(o.uid) ? o.uid : ''; // random, tells two people with the same name apart
@@ -1719,6 +1736,7 @@
   }
 
   var APP = window.LPApp || null; // our own Android app (see android/) saves, shares and copies through this
+  var sentAlerts = '', RINGS = !!(APP && APP.remind); // RINGS: this Android app can show notifications (APK 1.2 and newer)
   function applyTheme() {
     if (APP) APP.theme(S.theme === 'dark');
     document.documentElement.setAttribute('data-theme', S.theme);
@@ -2001,7 +2019,7 @@
     selCountry.value = S.country;
     selWeekend.value = S.weekend;
     selOffset.value = String(S.offset);
-    $('selExp').value = S.carryEnd; $('selRem').value = S.rem;
+    $('selExp').value = S.carryEnd; if (document.activeElement !== $('remN')) $('remN').value = S.rem;
     TYPES.forEach(function (t) { $('ct-' + t.id).value = S.count[t.id]; });
     renderBalances();
     renderTypeBar();
@@ -2523,7 +2541,7 @@
     }
     var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Leave Planner//EN', 'CALSCALE:GREGORIAN'];
-    function alarm(n, x) { if (n) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + tx(x), 'TRIGGER:-P' + n + 'D', 'END:VALARM'); } // rings n days before
+    function alarm(n, x) { if (n) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + tx(x), 'TRIGGER:-P' + (n > 1 ? (n - 1) + 'D' : '') + 'T15H', 'END:VALARM'); } // rings n days before, at 9 in the morning
     list.forEach(function (b) {
       var p = buildPlan(b);
       L.push('BEGIN:VEVENT', 'UID:' + dt(b.start) + '-' + dt(b.end) + '@leave-planner', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + dt(b.start), 'DTEND;VALUE=DATE:' + dt(addDays(b.end, 1)),
@@ -2531,8 +2549,8 @@
       alarm(S.rem, T('On leave')); L.push('END:VEVENT');
     });
     (extra || []).forEach(function (x) {
-      L.push('BEGIN:VEVENT', 'UID:' + dt(x.d) + '-due@leave-planner', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + dt(x.d), 'DTEND;VALUE=DATE:' + dt(addDays(x.d, 1)), 'SUMMARY:' + tx(x.t), 'TRANSP:TRANSPARENT');
-      alarm(14, x.t); L.push('END:VEVENT');
+      L.push('BEGIN:VEVENT', 'UID:' + dt(x.d) + (x.id || '-due') + '@leave-planner', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + dt(x.d), 'DTEND;VALUE=DATE:' + dt(addDays(x.d, 1)), 'SUMMARY:' + tx(x.t), 'TRANSP:TRANSPARENT');
+      alarm(S.rem, x.t); L.push('END:VEVENT');
     });
     L.push('END:VCALENDAR');
     return L.map(fold).join('\r\n') + '\r\n';
@@ -2720,7 +2738,7 @@
   }
 
   /* ---------- Backup and restore ---------- */
-  var BK = 'leavePlannerBackup', SHELL = 2, IN_APK = /; wv\)/.test(navigator.userAgent); // SHELL: newest version of our Android app, see shell() in android/. // Android app shells often cannot save files
+  var BK = 'leavePlannerBackup', SHELL = 3, IN_APK = /; wv\)/.test(navigator.userAgent); // SHELL: newest version of our Android app, see shell() in android/. // Android app shells often cannot save files
   function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset, S.notes, S.wish, S.carryEnd, S.team]); }
   function lastBackup() { try { return JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { return null; } }
   function markBackup() { try { localStorage.setItem(BK, JSON.stringify({ at: key(new Date()), h: planHash() })); } catch (e) {} renderBackup(); }
@@ -2931,7 +2949,6 @@
     if (sharedView) $('shareTxt').textContent = T('Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.', { c: CN(S.country), l: N(Object.keys(leaveSet).length, 'leave day') });
     $('wType').innerHTML = $('sugType').innerHTML;
     $('selExp').innerHTML = opts([[0, T('No expiry date')]].concat(MON3.map(function (m, i) { return [i + 1, short(new Date(2027, i + 1, 0, 12))]; })));
-    $('selRem').innerHTML = opts([[0, T('Off')]].concat([7, 14, 30].map(function (n) { return [n, T('{d} before', { d: N(n, 'day') })]; })));
     buildSelects(); applyCountryText(); buildBalances(); buildTypeBar();
   }
   function langLists() { // installed languages can be chosen, the others can be downloaded
@@ -3018,12 +3035,40 @@
     });
     return out;
   }
+  function alerts() { // what the Android app shows as notifications: [{ k: key, at: time, end: time, h: title, t: text }]
+    var out = [], now = Date.now();
+    if (!S.rem) return out;
+    function add(k, d, h, t) {
+      var end = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      if (end > now) out.push({ k: k + key(d) + '-' + S.rem, at: new Date(d.getFullYear(), d.getMonth(), d.getDate() - S.rem, 9).getTime(), end: end, h: h, t: t });
+    }
+    allBreaks().forEach(function (b) { if (!metaOf(b).s) add('b', b.start, T('Time to apply for leave'), span(b.start, b.end) + ' · ' + N(b.used, 'leave')); });
+    S.wish.forEach(function (w) { add('w' + w.t + w.b, parse(w.a), T('Time to apply for leave'), span(parse(w.a), parse(w.b)) + ' · ' + LV(w.t)); });
+    due().forEach(function (x, i) { add('d' + i, x.d, T('Reminders'), x.t); });
+    return out.sort(function (a, b) { return a.at - b.at; });
+  }
+  function renderReminders() {
+    var list = alerts(), next = list.filter(function (x) { return x.at > Date.now(); })[0], json = JSON.stringify(list);
+    if (RINGS && json !== sentAlerts) { sentAlerts = json; APP.remind(json); }
+    var blocked = RINGS && list.length > 0 && !APP.canNotify();
+    $('remAllow').hidden = !(RINGS && !APP.canNotify()); $('remOff').hidden = !blocked;
+    $('remNext').hidden = !next;
+    if (next) $('remNext').textContent = T('Next reminder: {d}', { d: short(new Date(next.at)) }) + ' (' + next.t + ')';
+    $('remHow').textContent = T(RINGS ? 'Your phone shows a notification at 9 in the morning, unless you have already applied.' : (APP ? 'Reminders show on Home when you open the app. For notifications, get the newest Android app in Settings.' : 'Reminders show on Home when you open the app. For an alert on your phone, add them to its calendar.'));
+    return blocked;
+  }
+  window.lpNotify = function () { renderAll(); }; // the Android app: the permission may have changed
+  Array.prototype.forEach.call(document.querySelectorAll('[data-allow]'), function (b) { b.addEventListener('click', function () { APP.askNotify(); }); });
   function reminders() {
     var out = [], y = new Date().getFullYear(), end = new Date(y, 11, 31, 12);
     if (!S.rem) return out;
     allBreaks().forEach(function (b) {
       var n = daysTo(b.start);
       if (n >= 0 && n <= S.rem && !metaOf(b).s) out.push(T('You have not applied for {r} yet. It starts {w}.', { r: span(b.start, b.end), w: inDays(n) }));
+    });
+    S.wish.forEach(function (w) {
+      var a = parse(w.a), n = daysTo(a);
+      if (n >= 0 && n <= S.rem) out.push(T('You are thinking about leave on {r}. It starts {w}.', { r: span(a, parse(w.b)), w: inDays(n) }));
     });
     due().forEach(function (x) { if (daysTo(x.d) <= 60) out.push(x.t); });
     if (daysTo(end) <= 60) ['annual', 'casual'].forEach(function (t) {
@@ -3034,7 +3079,8 @@
   }
   function renderTracker() {
     var list = sharedView ? [] : reminders(), off = !S.setup || sharedView;
-    $('remCard').hidden = off || !list.length;
+    var blocked = !sharedView && S.setup && renderReminders();
+    $('remCard').hidden = off || !(list.length || blocked);
     $('remList').innerHTML = list.map(function (x) { return '<a class="rem" href="#/tracker">' + esc(x) + '</a>'; }).join('');
     $('hrTk').hidden = sharedView;
     var q = S.ask, cal = view === 'calendar';
@@ -3077,7 +3123,7 @@
   function curBreak() { return pickBreak(allBreaks()); }
   $('noteIn').addEventListener('input', function () { var b = curBreak(); if (b) { setMeta(b, { t: txt(this.value, 300) }); curPlan.note = txt(this.value, 300); save(); renderBackup(); } });
   $('tkList').addEventListener('change', function (e) { var b = allBreaks()[+e.target.getAttribute('data-i')]; if (b) { setMeta(b, { s: e.target.value }); save(); renderAll(); } });
-  $('selRem').addEventListener('change', function () { S.rem = +this.value; save(); renderAll(); });
+  $('remN').addEventListener('change', function () { S.rem = Math.min(365, days(this.value)); this.value = S.rem; save(); renderAll(); });
   $('selExp').addEventListener('change', function () { S.carryEnd = +this.value; save(); renderAll(); });
   function range(a, b) { // two date boxes; a missing end means one day
     var x = $(a).value, y = $(b).value || x;
@@ -3106,6 +3152,7 @@
   });
   $('remCal').addEventListener('click', function () {
     var list = allBreaks().filter(function (b) { return daysTo(b.start) >= 0; }), ex = due();
+    S.wish.forEach(function (w, i) { var d = parse(w.a); if (daysTo(d) >= 0) ex.push({ d: d, id: '-idea' + i, t: T('Time to apply for leave') + ': ' + span(d, parse(w.b)) }); });
     if (!list.length && !ex.length) { toast(T('Nothing to remind you about yet')); return; }
     saveBlob(new Blob([icsDoc(list, ex)], { type: 'text/calendar' }), 'leave-reminders.ics');
     if (!APP) toast(T('Open the downloaded file to add the reminders'));
