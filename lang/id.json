@@ -461,7 +461,22 @@
   "People found: {n} ({x})": "Orang ditemukan: {n} ({x})",
   "Links that could not be read: {n}. Ask for them again.": "Tautan yang tidak terbaca: {n}. Minta dikirim lagi.",
   "Links without a name: {n}. Ask the sender to add their name.": "Tautan tanpa nama: {n}. Minta pengirim menambahkan namanya.",
-  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tempel semua tautan di sini. Koma, spasi, atau baris baru, semuanya bisa."
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tempel semua tautan di sini. Koma, spasi, atau baris baru, semuanya bisa.",
+  "Sent from the same phone as {x}'s earlier links.": "Dikirim dari ponsel yang sama dengan tautan {x} sebelumnya.",
+  "Not the phone {x} used before. Check with {x} before you answer.": "Bukan ponsel yang dipakai {x} sebelumnya. Pastikan dengan {x} sebelum menjawab.",
+  "This link was changed after it was created. Ask for a new one.": "Tautan ini diubah setelah dibuat. Minta yang baru.",
+  "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "Namanya sama dengan orang lain di tim Anda, tetapi dari ponsel atau browser lain. Periksa siapa pengirimnya.",
+  "Update for testers": "Pembaruan untuk penguji",
+  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "Halo semuanya, terima kasih sudah menguji Leave Planner. Sebagian besar hal baru di versi {v} berasal dari masukan Anda.",
+  "How to update:": "Cara memperbarui:",
+  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "Aplikasi: buka Pengaturan dan ketuk Periksa pembaruan. Jika versi APK di bawah 1.3, instal APK baru dari tautan di Pengaturan. Cuti Anda tetap ada.",
+  "Website: close all open Leave Planner tabs, then open it again.": "Situs web: tutup semua tab Leave Planner, lalu buka lagi.",
+  "Settings should then show version {v}.": "Pengaturan seharusnya menampilkan versi {v}.",
+  "What's new:": "Yang baru:",
+  "Managers see a clear leave request page when they open your link": "Manajer melihat halaman permintaan cuti yang jelas saat membuka tautan Anda",
+  "\"This break\" sends only that break, not your whole plan": "“Libur ini” hanya mengirim libur itu, bukan seluruh rencana Anda",
+  "The Team page keeps everyone you add, and tapping a day shows who is away": "Halaman Tim menyimpan semua orang yang Anda tambahkan, dan mengetuk tanggal menunjukkan siapa yang cuti",
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Kirimkan apa pun yang membuat Anda bingung, walau sebentar, dengan tangkapan layar dan model ponsel. Saya akan mengumpulkan semuanya dan memperbaikinya sekaligus."
  },
  "units": {
   "day": "{n} hari",

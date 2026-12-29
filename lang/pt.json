@@ -461,7 +461,22 @@
   "People found: {n} ({x})": "Pessoas encontradas: {n} ({x})",
   "Links that could not be read: {n}. Ask for them again.": "Links que não puderam ser lidos: {n}. Peça de novo.",
   "Links without a name: {n}. Ask the sender to add their name.": "Links sem nome: {n}. Peça a quem enviou para incluir o nome.",
-  "Paste all the links here. Commas, spaces or new lines are all fine.": "Cole todos os links aqui. Vírgulas, espaços ou novas linhas funcionam."
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Cole todos os links aqui. Vírgulas, espaços ou novas linhas funcionam.",
+  "Sent from the same phone as {x}'s earlier links.": "Enviado do mesmo celular dos links anteriores de {x}.",
+  "Not the phone {x} used before. Check with {x} before you answer.": "Não é o celular que {x} usou antes. Confirme com {x} antes de responder.",
+  "This link was changed after it was created. Ask for a new one.": "Este link foi alterado depois de criado. Peça um novo.",
+  "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "Mesmo nome de outra pessoa da equipe, mas de outro celular ou navegador. Verifique quem enviou.",
+  "Update for testers": "Atualização para quem está testando",
+  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "Olá a todos, obrigado por testar o Leave Planner. A maior parte das novidades da versão {v} veio dos comentários de vocês.",
+  "How to update:": "Como atualizar:",
+  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "App: abra Configurações e toque em Buscar atualizações. Se a versão do APK for menor que 1.3, instale o novo APK pelo link em Configurações. Suas folgas continuam lá.",
+  "Website: close all open Leave Planner tabs, then open it again.": "Site: feche todas as abas do Leave Planner e abra de novo.",
+  "Settings should then show version {v}.": "Configurações deve então mostrar a versão {v}.",
+  "What's new:": "Novidades:",
+  "Managers see a clear leave request page when they open your link": "Gestores veem uma página clara do pedido de folga ao abrir seu link",
+  "\"This break\" sends only that break, not your whole plan": "“Este descanso” envia só aquele descanso, não todo o seu plano",
+  "The Team page keeps everyone you add, and tapping a day shows who is away": "A página Equipe mantém todos que você adiciona, e tocar em um dia mostra quem está ausente",
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Enviem qualquer coisa que tenha confundido vocês, mesmo por um instante, com uma captura de tela e o modelo do celular. Vou reunir tudo e corrigir de uma vez."
  },
  "units": {
   "day": {

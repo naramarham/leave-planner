@@ -461,7 +461,22 @@
   "People found: {n} ({x})": "見つかった人：{n}（{x}）",
   "Links that could not be read: {n}. Ask for them again.": "読み取れなかったリンク：{n}。もう一度送ってもらってください。",
   "Links without a name: {n}. Ask the sender to add their name.": "名前のないリンク：{n}。送信者に名前の入力を依頼してください。",
-  "Paste all the links here. Commas, spaces or new lines are all fine.": "すべてのリンクをここに貼り付けてください。カンマ、スペース、改行のどれでも大丈夫です。"
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "すべてのリンクをここに貼り付けてください。カンマ、スペース、改行のどれでも大丈夫です。",
+  "Sent from the same phone as {x}'s earlier links.": "{x}さんの以前のリンクと同じスマホから送信されています。",
+  "Not the phone {x} used before. Check with {x} before you answer.": "{x}さんが以前使っていたスマホではありません。回答する前に{x}さんに確認してください。",
+  "This link was changed after it was created. Ask for a new one.": "このリンクは作成後に変更されています。新しいリンクを依頼してください。",
+  "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "チームの別の人と同じ名前ですが、別のスマホまたはブラウザから送信されています。送信者を確認してください。",
+  "Update for testers": "テスターの皆さんへのお知らせ",
+  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "皆さん、Leave Plannerのテストにご協力いただきありがとうございます。バージョン{v}の新機能のほとんどは、皆さんのご意見から生まれました。",
+  "How to update:": "更新方法：",
+  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "アプリ：設定を開き、「更新を確認」をタップします。APKのバージョンが1.3より古い場合は、設定内のリンクから新しいAPKをインストールしてください。休暇のデータは残ります。",
+  "Website: close all open Leave Planner tabs, then open it again.": "ウェブサイト：開いているLeave Plannerのタブをすべて閉じてから、もう一度開いてください。",
+  "Settings should then show version {v}.": "設定にバージョン{v}と表示されれば完了です。",
+  "What's new:": "新機能：",
+  "Managers see a clear leave request page when they open your link": "管理者がリンクを開くと、わかりやすい休暇申請ページが表示されます",
+  "\"This break\" sends only that break, not your whole plan": "「この連休」はその連休だけを送り、計画全体は送りません",
+  "The Team page keeps everyone you add, and tapping a day shows who is away": "チームページには追加した全員が残り、日付をタップすると休む人がわかります",
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "少しでも迷ったところがあれば、スクリーンショットとスマホの機種名を添えてお送りください。まとめて修正します。"
  },
  "units": {
   "day": "{n}日",

@@ -461,7 +461,22 @@
   "People found: {n} ({x})": "Bulunan kişiler: {n} ({x})",
   "Links that could not be read: {n}. Ask for them again.": "Okunamayan bağlantı: {n}. Yeniden isteyin.",
   "Links without a name: {n}. Ask the sender to add their name.": "Adsız bağlantı: {n}. Gönderenden adını eklemesini isteyin.",
-  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tüm bağlantıları buraya yapıştırın. Virgül, boşluk veya yeni satır olabilir."
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tüm bağlantıları buraya yapıştırın. Virgül, boşluk veya yeni satır olabilir.",
+  "Sent from the same phone as {x}'s earlier links.": "{x} adına gelen önceki bağlantılarla aynı telefondan gönderildi.",
+  "Not the phone {x} used before. Check with {x} before you answer.": "Bu, {x} adına daha önce kullanılan telefon değil. Yanıtlamadan önce {x} ile görüşün.",
+  "This link was changed after it was created. Ask for a new one.": "Bu bağlantı oluşturulduktan sonra değiştirilmiş. Yenisini isteyin.",
+  "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "Ekibinizdeki başka biriyle aynı ad, ama farklı bir telefondan veya tarayıcıdan. Kimin gönderdiğini kontrol edin.",
+  "Update for testers": "Test edenler için güncelleme",
+  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "Herkese merhaba, Leave Planner’ı denediğiniz için teşekkürler. {v} sürümündeki yeniliklerin çoğu geri bildirimlerinizden doğdu.",
+  "How to update:": "Nasıl güncellenir:",
+  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "Uygulama: Ayarlar’ı açın ve Güncellemeleri denetle’ye dokunun. APK sürümü 1.3’ten düşükse Ayarlar’daki bağlantıdan yeni APK’yı yükleyin. İzinleriniz kalır.",
+  "Website: close all open Leave Planner tabs, then open it again.": "Web sitesi: açık tüm Leave Planner sekmelerini kapatın, sonra yeniden açın.",
+  "Settings should then show version {v}.": "Ardından Ayarlar’da {v} sürümü görünmelidir.",
+  "What's new:": "Yenilikler:",
+  "Managers see a clear leave request page when they open your link": "Yöneticiler bağlantınızı açınca net bir izin talebi sayfası görür",
+  "\"This break\" sends only that break, not your whole plan": "“Bu dönem” yalnızca o dönemi gönderir, tüm planınızı değil",
+  "The Team page keeps everyone you add, and tapping a day shows who is away": "Ekip sayfası eklediğiniz herkesi tutar, bir güne dokununca kimin izinli olduğu görünür",
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Sizi bir an bile şaşırtan her şeyi ekran görüntüsü ve telefon modelinizle bana gönderin. Hepsini toplayıp birlikte düzelteceğim."
  },
  "units": {
   "day": "{n} gün",

@@ -461,7 +461,22 @@
   "People found: {n} ({x})": "Gefundene Personen: {n} ({x})",
   "Links that could not be read: {n}. Ask for them again.": "Nicht lesbare Links: {n}. Bitten Sie um einen neuen Link.",
   "Links without a name: {n}. Ask the sender to add their name.": "Links ohne Namen: {n}. Bitten Sie die Person, ihren Namen einzutragen.",
-  "Paste all the links here. Commas, spaces or new lines are all fine.": "Fügen Sie alle Links hier ein. Kommas, Leerzeichen oder neue Zeilen sind in Ordnung."
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Fügen Sie alle Links hier ein. Kommas, Leerzeichen oder neue Zeilen sind in Ordnung.",
+  "Sent from the same phone as {x}'s earlier links.": "Vom selben Handy gesendet wie die früheren Links von {x}.",
+  "Not the phone {x} used before. Check with {x} before you answer.": "Nicht das Handy, das {x} bisher verwendet hat. Fragen Sie bei {x} nach, bevor Sie antworten.",
+  "This link was changed after it was created. Ask for a new one.": "Dieser Link wurde nach dem Erstellen verändert. Bitten Sie um einen neuen.",
+  "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "Gleicher Name wie eine andere Person im Team, aber von einem anderen Handy oder Browser. Prüfen Sie, wer ihn gesendet hat.",
+  "Update for testers": "Update für Testende",
+  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "Hallo zusammen, danke fürs Testen von Leave Planner. Das meiste Neue in Version {v} geht auf Ihre Rückmeldungen zurück.",
+  "How to update:": "So aktualisieren Sie:",
+  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "App: Öffnen Sie die Einstellungen und tippen Sie auf „Nach Updates suchen“. Zeigt sie eine APK-Version unter 1.3, installieren Sie die neue APK über den Link in den Einstellungen. Ihr Urlaub bleibt erhalten.",
+  "Website: close all open Leave Planner tabs, then open it again.": "Website: Schließen Sie alle offenen Tabs von Leave Planner und öffnen Sie sie neu.",
+  "Settings should then show version {v}.": "In den Einstellungen sollte dann Version {v} stehen.",
+  "What's new:": "Neu:",
+  "Managers see a clear leave request page when they open your link": "Führungskräfte sehen eine übersichtliche Seite mit dem Urlaubsantrag, wenn sie Ihren Link öffnen",
+  "\"This break\" sends only that break, not your whole plan": "„Diese Auszeit“ sendet nur diese Auszeit, nicht Ihren ganzen Plan",
+  "The Team page keeps everyone you add, and tapping a day shows who is away": "Die Team-Seite behält alle, die Sie hinzufügen, und ein Tipp auf einen Tag zeigt, wer fehlt",
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Schicken Sie mir bitte alles, was Sie auch nur kurz verwirrt hat, mit Screenshot und Handymodell. Ich sammle alles und behebe es zusammen."
  },
  "units": {
   "day": {

@@ -253,6 +253,13 @@
   .exsub .btn { flex:1; padding:0 10px; }
   .exsub .exlbl { width:100%; }
   .exsub[hidden] { display:none; }
+  .news { position:fixed; top:0; right:0; bottom:0; left:0; z-index:20; background:rgba(2,6,23,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .nbox { background:var(--card); color:var(--ink); border:1px solid var(--border); border-radius:18px; width:100%; max-width:480px; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 20px 50px rgba(0,0,0,.35); }
+  .nhead { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 14px 10px 20px; border-bottom:1px solid var(--border); } .nhead h2 { margin:0; font-size:18px; color:var(--ink); text-transform:none; letter-spacing:0; }
+  [dir="rtl"] .nhead { padding:14px 20px 10px 14px; }
+  .nx { flex:none; width:44px; height:44px; border-radius:12px; background:var(--btn); color:var(--ink); font-size:26px; line-height:1; }
+  .nbody { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:4px 20px 18px; font-size:14px; line-height:1.55; } .nbody p { margin:12px 0 0; } .nbody ul { margin:6px 0 0; padding:0; -webkit-padding-start:20px; padding-inline-start:20px; } .nbody li { margin:5px 0; }
+  .nbody a { color:var(--blue); font-weight:700; word-break:break-all; }
   .sharebar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 0; padding:10px 12px; border-radius:12px; background:var(--soft); border-inline-start:3px solid var(--blue); font-size:13px; font-weight:600; }
   .sharebar[hidden] { display:none; }
   .sharebar .btn { height:32px; font-size:12.5px; }
@@ -514,6 +521,7 @@
   <!-- REQUEST: what a manager sees after opening someone's link -->
   <section class="view" id="v-request" tabindex="-1" hidden>
     <div><div class="vh" id="rqTitle"></div><p class="vs">Check the dates, then send your answer.</p></div>
+    <p class="warn" id="rqFrom" role="status" hidden></p>
     <div class="card" id="replyCard">
       <div id="rpBreaks"></div>
       <div class="actions" style="margin:18px 0 4px"><button class="btn" id="rqCal">See it on the calendar</button></div>
@@ -705,6 +713,10 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* Ed25519 signatures from TweetNaCl.js 1.0.3 (tweetnacl.js.org), public domain (Unlicense). Only the signing part, minified. */
+var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDescriptor;var Ef=Object.getOwnPropertyNames;var Gf=Object.prototype.hasOwnProperty;var Kf=function(x,a){for(var t in a)hf(x,t,{get:a[t],enumerable:!0})},Nf=function(x,a,t,f){if(a&&typeof a=="object"||typeof a=="function")for(var r=Ef(a),e=0,h=r.length,o;e<h;e++)o=r[e],!Gf.call(x,o)&&o!==t&&hf(x,o,{get:function(y){return a[y]}.bind(null,o),enumerable:!(f=Lf(a,o))||f.enumerable});return x};var Pf=function(x){return Nf(hf({},"__esModule",{value:!0}),x)};var pf={};Kf(pf,{pair:function(){return Wf},sign:function(){return $f},verify:function(){return qf}});var v=function(x){var a,t=new Float64Array(16);if(x)for(a=0;a<x.length;a++)t[a]=x[a];return t},Rf=function(){throw new Error("no PRNG")},kf=new Uint8Array(16),Sf=new Uint8Array(32);Sf[0]=9;var df=v(),nf=v([1]),f0=v([56129,1]),Xf=v([30883,4953,19914,30187,55467,16705,2637,112,59544,30585,16505,36039,65139,11119,27886,20995]),Yf=v([61785,9906,39828,60374,45398,33411,5274,224,53552,61171,33010,6542,64743,22239,55772,9222]),wf=v([54554,36645,11616,51542,42930,38181,51040,26924,56412,64982,57905,49316,21502,52590,14035,8553]),_f=v([26200,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214,26214]),Zf=v([41136,18958,6951,50414,58488,44335,6150,12099,55207,15867,153,11085,57099,20417,9344,11139]);function yf(x,a,t,f){x[a]=t>>24&255,x[a+1]=t>>16&255,x[a+2]=t>>8&255,x[a+3]=t&255,x[a+4]=f>>24&255,x[a+5]=f>>16&255,x[a+6]=f>>8&255,x[a+7]=f&255}function Bf(x,a,t,f,r){var e,h=0;for(e=0;e<r;e++)h|=x[a+e]^t[f+e];return(1&h-1>>>8)-1}function gf(x,a,t,f){return Bf(x,a,t,f,32)}var x0=new Uint8Array([101,120,112,97,110,100,32,51,50,45,98,121,116,101,32,107]);var uf=function(x){this.buffer=new Uint8Array(16),this.r=new Uint16Array(10),this.h=new Uint16Array(10),this.pad=new Uint16Array(8),this.leftover=0,this.fin=0;var a,t,f,r,e,h,o,y;a=x[0]&255|(x[1]&255)<<8,this.r[0]=a&8191,t=x[2]&255|(x[3]&255)<<8,this.r[1]=(a>>>13|t<<3)&8191,f=x[4]&255|(x[5]&255)<<8,this.r[2]=(t>>>10|f<<6)&7939,r=x[6]&255|(x[7]&255)<<8,this.r[3]=(f>>>7|r<<9)&8191,e=x[8]&255|(x[9]&255)<<8,this.r[4]=(r>>>4|e<<12)&255,this.r[5]=e>>>1&8190,h=x[10]&255|(x[11]&255)<<8,this.r[6]=(e>>>14|h<<2)&8191,o=x[12]&255|(x[13]&255)<<8,this.r[7]=(h>>>11|o<<5)&8065,y=x[14]&255|(x[15]&255)<<8,this.r[8]=(o>>>8|y<<8)&8191,this.r[9]=y>>>5&127,this.pad[0]=x[16]&255|(x[17]&255)<<8,this.pad[1]=x[18]&255|(x[19]&255)<<8,this.pad[2]=x[20]&255|(x[21]&255)<<8,this.pad[3]=x[22]&255|(x[23]&255)<<8,this.pad[4]=x[24]&255|(x[25]&255)<<8,this.pad[5]=x[26]&255|(x[27]&255)<<8,this.pad[6]=x[28]&255|(x[29]&255)<<8,this.pad[7]=x[30]&255|(x[31]&255)<<8};uf.prototype.blocks=function(x,a,t){for(var f=this.fin?0:2048,r,e,h,o,y,Y,B,H,u,z,L,E,D,U,g,j,M,G,l,_=this.h[0],A=this.h[1],w=this.h[2],i=this.h[3],n=this.h[4],d=this.h[5],c=this.h[6],b=this.h[7],s=this.h[8],X=this.h[9],J=this.r[0],V=this.r[1],q=this.r[2],F=this.r[3],P=this.r[4],R=this.r[5],S=this.r[6],I=this.r[7],K=this.r[8],N=this.r[9];t>=16;)r=x[a+0]&255|(x[a+1]&255)<<8,_+=r&8191,e=x[a+2]&255|(x[a+3]&255)<<8,A+=(r>>>13|e<<3)&8191,h=x[a+4]&255|(x[a+5]&255)<<8,w+=(e>>>10|h<<6)&8191,o=x[a+6]&255|(x[a+7]&255)<<8,i+=(h>>>7|o<<9)&8191,y=x[a+8]&255|(x[a+9]&255)<<8,n+=(o>>>4|y<<12)&8191,d+=y>>>1&8191,Y=x[a+10]&255|(x[a+11]&255)<<8,c+=(y>>>14|Y<<2)&8191,B=x[a+12]&255|(x[a+13]&255)<<8,b+=(Y>>>11|B<<5)&8191,H=x[a+14]&255|(x[a+15]&255)<<8,s+=(B>>>8|H<<8)&8191,X+=H>>>5|f,u=0,z=u,z+=_*J,z+=A*(5*N),z+=w*(5*K),z+=i*(5*I),z+=n*(5*S),u=z>>>13,z&=8191,z+=d*(5*R),z+=c*(5*P),z+=b*(5*F),z+=s*(5*q),z+=X*(5*V),u+=z>>>13,z&=8191,L=u,L+=_*V,L+=A*J,L+=w*(5*N),L+=i*(5*K),L+=n*(5*I),u=L>>>13,L&=8191,L+=d*(5*S),L+=c*(5*R),L+=b*(5*P),L+=s*(5*F),L+=X*(5*q),u+=L>>>13,L&=8191,E=u,E+=_*q,E+=A*V,E+=w*J,E+=i*(5*N),E+=n*(5*K),u=E>>>13,E&=8191,E+=d*(5*I),E+=c*(5*S),E+=b*(5*R),E+=s*(5*P),E+=X*(5*F),u+=E>>>13,E&=8191,D=u,D+=_*F,D+=A*q,D+=w*V,D+=i*J,D+=n*(5*N),u=D>>>13,D&=8191,D+=d*(5*K),D+=c*(5*I),D+=b*(5*S),D+=s*(5*R),D+=X*(5*P),u+=D>>>13,D&=8191,U=u,U+=_*P,U+=A*F,U+=w*q,U+=i*V,U+=n*J,u=U>>>13,U&=8191,U+=d*(5*N),U+=c*(5*K),U+=b*(5*I),U+=s*(5*S),U+=X*(5*R),u+=U>>>13,U&=8191,g=u,g+=_*R,g+=A*P,g+=w*F,g+=i*q,g+=n*V,u=g>>>13,g&=8191,g+=d*J,g+=c*(5*N),g+=b*(5*K),g+=s*(5*I),g+=X*(5*S),u+=g>>>13,g&=8191,j=u,j+=_*S,j+=A*R,j+=w*P,j+=i*F,j+=n*q,u=j>>>13,j&=8191,j+=d*V,j+=c*J,j+=b*(5*N),j+=s*(5*K),j+=X*(5*I),u+=j>>>13,j&=8191,M=u,M+=_*I,M+=A*S,M+=w*R,M+=i*P,M+=n*F,u=M>>>13,M&=8191,M+=d*q,M+=c*V,M+=b*J,M+=s*(5*N),M+=X*(5*K),u+=M>>>13,M&=8191,G=u,G+=_*K,G+=A*I,G+=w*S,G+=i*R,G+=n*P,u=G>>>13,G&=8191,G+=d*F,G+=c*q,G+=b*V,G+=s*J,G+=X*(5*N),u+=G>>>13,G&=8191,l=u,l+=_*N,l+=A*K,l+=w*I,l+=i*S,l+=n*R,u=l>>>13,l&=8191,l+=d*P,l+=c*F,l+=b*q,l+=s*V,l+=X*J,u+=l>>>13,l&=8191,u=(u<<2)+u|0,u=u+z|0,z=u&8191,u=u>>>13,L+=u,_=z,A=L,w=E,i=D,n=U,d=g,c=j,b=M,s=G,X=l,a+=16,t-=16;this.h[0]=_,this.h[1]=A,this.h[2]=w,this.h[3]=i,this.h[4]=n,this.h[5]=d,this.h[6]=c,this.h[7]=b,this.h[8]=s,this.h[9]=X};uf.prototype.finish=function(x,a){var t=new Uint16Array(10),f,r,e,h;if(this.leftover){for(h=this.leftover,this.buffer[h++]=1;h<16;h++)this.buffer[h]=0;this.fin=1,this.blocks(this.buffer,0,16)}for(f=this.h[1]>>>13,this.h[1]&=8191,h=2;h<10;h++)this.h[h]+=f,f=this.h[h]>>>13,this.h[h]&=8191;for(this.h[0]+=f*5,f=this.h[0]>>>13,this.h[0]&=8191,this.h[1]+=f,f=this.h[1]>>>13,this.h[1]&=8191,this.h[2]+=f,t[0]=this.h[0]+5,f=t[0]>>>13,t[0]&=8191,h=1;h<10;h++)t[h]=this.h[h]+f,f=t[h]>>>13,t[h]&=8191;for(t[9]-=8192,r=(f^1)-1,h=0;h<10;h++)t[h]&=r;for(r=~r,h=0;h<10;h++)this.h[h]=this.h[h]&r|t[h];for(this.h[0]=(this.h[0]|this.h[1]<<13)&65535,this.h[1]=(this.h[1]>>>3|this.h[2]<<10)&65535,this.h[2]=(this.h[2]>>>6|this.h[3]<<7)&65535,this.h[3]=(this.h[3]>>>9|this.h[4]<<4)&65535,this.h[4]=(this.h[4]>>>12|this.h[5]<<1|this.h[6]<<14)&65535,this.h[5]=(this.h[6]>>>2|this.h[7]<<11)&65535,this.h[6]=(this.h[7]>>>5|this.h[8]<<8)&65535,this.h[7]=(this.h[8]>>>8|this.h[9]<<5)&65535,e=this.h[0]+this.pad[0],this.h[0]=e&65535,h=1;h<8;h++)e=(this.h[h]+this.pad[h]|0)+(e>>>16)|0,this.h[h]=e&65535;x[a+0]=this.h[0]>>>0&255,x[a+1]=this.h[0]>>>8&255,x[a+2]=this.h[1]>>>0&255,x[a+3]=this.h[1]>>>8&255,x[a+4]=this.h[2]>>>0&255,x[a+5]=this.h[2]>>>8&255,x[a+6]=this.h[3]>>>0&255,x[a+7]=this.h[3]>>>8&255,x[a+8]=this.h[4]>>>0&255,x[a+9]=this.h[4]>>>8&255,x[a+10]=this.h[5]>>>0&255,x[a+11]=this.h[5]>>>8&255,x[a+12]=this.h[6]>>>0&255,x[a+13]=this.h[6]>>>8&255,x[a+14]=this.h[7]>>>0&255,x[a+15]=this.h[7]>>>8&255};uf.prototype.update=function(x,a,t){var f,r;if(this.leftover){for(r=16-this.leftover,r>t&&(r=t),f=0;f<r;f++)this.buffer[this.leftover+f]=x[a+f];if(t-=r,a+=r,this.leftover+=r,this.leftover<16)return;this.blocks(this.buffer,0,16),this.leftover=0}if(t>=16&&(r=t-t%16,this.blocks(x,a,r),a+=r,t-=r),t){for(f=0;f<t;f++)this.buffer[this.leftover+f]=x[a+f];this.leftover+=t}};function ff(x,a){var t;for(t=0;t<16;t++)x[t]=a[t]|0}function cf(x){var a,t,f=1;for(a=0;a<16;a++)t=x[a]+f+65535,f=Math.floor(t/65536),x[a]=t-f*65536;x[0]+=f-1+37*(f-1)}function Ff(x,a,t){for(var f,r=~(t-1),e=0;e<16;e++)f=r&(x[e]^a[e]),x[e]^=f,a[e]^=f}function ef(x,a){var t,f,r,e=v(),h=v();for(t=0;t<16;t++)h[t]=a[t];for(cf(h),cf(h),cf(h),f=0;f<2;f++){for(e[0]=h[0]-65517,t=1;t<15;t++)e[t]=h[t]-65535-(e[t-1]>>16&1),e[t-1]&=65535;e[15]=h[15]-32767-(e[14]>>16&1),r=e[15]>>16&1,e[14]&=65535,Ff(h,e,1-r)}for(t=0;t<16;t++)x[2*t]=h[t]&255,x[2*t+1]=h[t]>>8}function Af(x,a){var t=new Uint8Array(32),f=new Uint8Array(32);return ef(t,x),ef(f,a),gf(t,0,f,0)}function If(x){var a=new Uint8Array(32);return ef(a,x),a[0]&1}function Cf(x,a){var t;for(t=0;t<16;t++)x[t]=a[2*t]+(a[2*t+1]<<8);x[15]&=32767}function rf(x,a,t){for(var f=0;f<16;f++)x[f]=a[f]+t[f]}function tf(x,a,t){for(var f=0;f<16;f++)x[f]=a[f]-t[f]}function C(x,a,t){var f,r,e=0,h=0,o=0,y=0,Y=0,B=0,H=0,u=0,z=0,L=0,E=0,D=0,U=0,g=0,j=0,M=0,G=0,l=0,_=0,A=0,w=0,i=0,n=0,d=0,c=0,b=0,s=0,X=0,J=0,V=0,q=0,F=t[0],P=t[1],R=t[2],S=t[3],I=t[4],K=t[5],N=t[6],W=t[7],Z=t[8],O=t[9],Q=t[10],T=t[11],$=t[12],p=t[13],m=t[14],k=t[15];f=a[0],e+=f*F,h+=f*P,o+=f*R,y+=f*S,Y+=f*I,B+=f*K,H+=f*N,u+=f*W,z+=f*Z,L+=f*O,E+=f*Q,D+=f*T,U+=f*$,g+=f*p,j+=f*m,M+=f*k,f=a[1],h+=f*F,o+=f*P,y+=f*R,Y+=f*S,B+=f*I,H+=f*K,u+=f*N,z+=f*W,L+=f*Z,E+=f*O,D+=f*Q,U+=f*T,g+=f*$,j+=f*p,M+=f*m,G+=f*k,f=a[2],o+=f*F,y+=f*P,Y+=f*R,B+=f*S,H+=f*I,u+=f*K,z+=f*N,L+=f*W,E+=f*Z,D+=f*O,U+=f*Q,g+=f*T,j+=f*$,M+=f*p,G+=f*m,l+=f*k,f=a[3],y+=f*F,Y+=f*P,B+=f*R,H+=f*S,u+=f*I,z+=f*K,L+=f*N,E+=f*W,D+=f*Z,U+=f*O,g+=f*Q,j+=f*T,M+=f*$,G+=f*p,l+=f*m,_+=f*k,f=a[4],Y+=f*F,B+=f*P,H+=f*R,u+=f*S,z+=f*I,L+=f*K,E+=f*N,D+=f*W,U+=f*Z,g+=f*O,j+=f*Q,M+=f*T,G+=f*$,l+=f*p,_+=f*m,A+=f*k,f=a[5],B+=f*F,H+=f*P,u+=f*R,z+=f*S,L+=f*I,E+=f*K,D+=f*N,U+=f*W,g+=f*Z,j+=f*O,M+=f*Q,G+=f*T,l+=f*$,_+=f*p,A+=f*m,w+=f*k,f=a[6],H+=f*F,u+=f*P,z+=f*R,L+=f*S,E+=f*I,D+=f*K,U+=f*N,g+=f*W,j+=f*Z,M+=f*O,G+=f*Q,l+=f*T,_+=f*$,A+=f*p,w+=f*m,i+=f*k,f=a[7],u+=f*F,z+=f*P,L+=f*R,E+=f*S,D+=f*I,U+=f*K,g+=f*N,j+=f*W,M+=f*Z,G+=f*O,l+=f*Q,_+=f*T,A+=f*$,w+=f*p,i+=f*m,n+=f*k,f=a[8],z+=f*F,L+=f*P,E+=f*R,D+=f*S,U+=f*I,g+=f*K,j+=f*N,M+=f*W,G+=f*Z,l+=f*O,_+=f*Q,A+=f*T,w+=f*$,i+=f*p,n+=f*m,d+=f*k,f=a[9],L+=f*F,E+=f*P,D+=f*R,U+=f*S,g+=f*I,j+=f*K,M+=f*N,G+=f*W,l+=f*Z,_+=f*O,A+=f*Q,w+=f*T,i+=f*$,n+=f*p,d+=f*m,c+=f*k,f=a[10],E+=f*F,D+=f*P,U+=f*R,g+=f*S,j+=f*I,M+=f*K,G+=f*N,l+=f*W,_+=f*Z,A+=f*O,w+=f*Q,i+=f*T,n+=f*$,d+=f*p,c+=f*m,b+=f*k,f=a[11],D+=f*F,U+=f*P,g+=f*R,j+=f*S,M+=f*I,G+=f*K,l+=f*N,_+=f*W,A+=f*Z,w+=f*O,i+=f*Q,n+=f*T,d+=f*$,c+=f*p,b+=f*m,s+=f*k,f=a[12],U+=f*F,g+=f*P,j+=f*R,M+=f*S,G+=f*I,l+=f*K,_+=f*N,A+=f*W,w+=f*Z,i+=f*O,n+=f*Q,d+=f*T,c+=f*$,b+=f*p,s+=f*m,X+=f*k,f=a[13],g+=f*F,j+=f*P,M+=f*R,G+=f*S,l+=f*I,_+=f*K,A+=f*N,w+=f*W,i+=f*Z,n+=f*O,d+=f*Q,c+=f*T,b+=f*$,s+=f*p,X+=f*m,J+=f*k,f=a[14],j+=f*F,M+=f*P,G+=f*R,l+=f*S,_+=f*I,A+=f*K,w+=f*N,i+=f*W,n+=f*Z,d+=f*O,c+=f*Q,b+=f*T,s+=f*$,X+=f*p,J+=f*m,V+=f*k,f=a[15],M+=f*F,G+=f*P,l+=f*R,_+=f*S,A+=f*I,w+=f*K,i+=f*N,n+=f*W,d+=f*Z,c+=f*O,b+=f*Q,s+=f*T,X+=f*$,J+=f*p,V+=f*m,q+=f*k,e+=38*G,h+=38*l,o+=38*_,y+=38*A,Y+=38*w,B+=38*i,H+=38*n,u+=38*d,z+=38*c,L+=38*b,E+=38*s,D+=38*X,U+=38*J,g+=38*V,j+=38*q,r=1,f=e+r+65535,r=Math.floor(f/65536),e=f-r*65536,f=h+r+65535,r=Math.floor(f/65536),h=f-r*65536,f=o+r+65535,r=Math.floor(f/65536),o=f-r*65536,f=y+r+65535,r=Math.floor(f/65536),y=f-r*65536,f=Y+r+65535,r=Math.floor(f/65536),Y=f-r*65536,f=B+r+65535,r=Math.floor(f/65536),B=f-r*65536,f=H+r+65535,r=Math.floor(f/65536),H=f-r*65536,f=u+r+65535,r=Math.floor(f/65536),u=f-r*65536,f=z+r+65535,r=Math.floor(f/65536),z=f-r*65536,f=L+r+65535,r=Math.floor(f/65536),L=f-r*65536,f=E+r+65535,r=Math.floor(f/65536),E=f-r*65536,f=D+r+65535,r=Math.floor(f/65536),D=f-r*65536,f=U+r+65535,r=Math.floor(f/65536),U=f-r*65536,f=g+r+65535,r=Math.floor(f/65536),g=f-r*65536,f=j+r+65535,r=Math.floor(f/65536),j=f-r*65536,f=M+r+65535,r=Math.floor(f/65536),M=f-r*65536,e+=r-1+37*(r-1),r=1,f=e+r+65535,r=Math.floor(f/65536),e=f-r*65536,f=h+r+65535,r=Math.floor(f/65536),h=f-r*65536,f=o+r+65535,r=Math.floor(f/65536),o=f-r*65536,f=y+r+65535,r=Math.floor(f/65536),y=f-r*65536,f=Y+r+65535,r=Math.floor(f/65536),Y=f-r*65536,f=B+r+65535,r=Math.floor(f/65536),B=f-r*65536,f=H+r+65535,r=Math.floor(f/65536),H=f-r*65536,f=u+r+65535,r=Math.floor(f/65536),u=f-r*65536,f=z+r+65535,r=Math.floor(f/65536),z=f-r*65536,f=L+r+65535,r=Math.floor(f/65536),L=f-r*65536,f=E+r+65535,r=Math.floor(f/65536),E=f-r*65536,f=D+r+65535,r=Math.floor(f/65536),D=f-r*65536,f=U+r+65535,r=Math.floor(f/65536),U=f-r*65536,f=g+r+65535,r=Math.floor(f/65536),g=f-r*65536,f=j+r+65535,r=Math.floor(f/65536),j=f-r*65536,f=M+r+65535,r=Math.floor(f/65536),M=f-r*65536,e+=r-1+37*(r-1),x[0]=e,x[1]=h,x[2]=o,x[3]=y,x[4]=Y,x[5]=B,x[6]=H,x[7]=u,x[8]=z,x[9]=L,x[10]=E,x[11]=D,x[12]=U,x[13]=g,x[14]=j,x[15]=M}function xf(x,a){C(x,a,a)}function Hf(x,a){var t=v(),f;for(f=0;f<16;f++)t[f]=a[f];for(f=253;f>=0;f--)xf(t,t),f!==2&&f!==4&&C(t,t,a);for(f=0;f<16;f++)x[f]=t[f]}function Jf(x,a){var t=v(),f;for(f=0;f<16;f++)t[f]=a[f];for(f=250;f>=0;f--)xf(t,t),f!==1&&C(t,t,a);for(f=0;f<16;f++)x[f]=t[f]}var Uf=[1116352408,3609767458,1899447441,602891725,3049323471,3964484399,3921009573,2173295548,961987163,4081628472,1508970993,3053834265,2453635748,2937671579,2870763221,3664609560,3624381080,2734883394,310598401,1164996542,607225278,1323610764,1426881987,3590304994,1925078388,4068182383,2162078206,991336113,2614888103,633803317,3248222580,3479774868,3835390401,2666613458,4022224774,944711139,264347078,2341262773,604807628,2007800933,770255983,1495990901,1249150122,1856431235,1555081692,3175218132,1996064986,2198950837,2554220882,3999719339,2821834349,766784016,2952996808,2566594879,3210313671,3203337956,3336571891,1034457026,3584528711,2466948901,113926993,3758326383,338241895,168717936,666307205,1188179964,773529912,1546045734,1294757372,1522805485,1396182291,2643833823,1695183700,2343527390,1986661051,1014477480,2177026350,1206759142,2456956037,344077627,2730485921,1290863460,2820302411,3158454273,3259730800,3505952657,3345764771,106217008,3516065817,3606008344,3600352804,1432725776,4094571909,1467031594,275423344,851169720,430227734,3100823752,506948616,1363258195,659060556,3750685593,883997877,3785050280,958139571,3318307427,1322822218,3812723403,1537002063,2003034995,1747873779,3602036899,1955562222,1575990012,2024104815,1125592928,2227730452,2716904306,2361852424,442776044,2428436474,593698344,2756734187,3733110249,3204031479,2999351573,3329325298,3815920427,3391569614,3928383900,3515267271,566280711,3940187606,3454069534,4118630271,4000239992,116418474,1914138554,174292421,2731055270,289380356,3203993006,460393269,320620315,685471733,587496836,852142971,1086792851,1017036298,365543100,1126000580,2618297676,1288033470,3409855158,1501505948,4234509866,1607167915,987167468,1816402316,1246189591];function jf(x,a,t,f){for(var r=new Int32Array(16),e=new Int32Array(16),h,o,y,Y,B,H,u,z,L,E,D,U,g,j,M,G,l,_,A,w,i,n,d,c,b,s,X=x[0],J=x[1],V=x[2],q=x[3],F=x[4],P=x[5],R=x[6],S=x[7],I=a[0],K=a[1],N=a[2],W=a[3],Z=a[4],O=a[5],Q=a[6],T=a[7],$=0;f>=128;){for(A=0;A<16;A++)w=8*A+$,r[A]=t[w+0]<<24|t[w+1]<<16|t[w+2]<<8|t[w+3],e[A]=t[w+4]<<24|t[w+5]<<16|t[w+6]<<8|t[w+7];for(A=0;A<80;A++)if(h=X,o=J,y=V,Y=q,B=F,H=P,u=R,z=S,L=I,E=K,D=N,U=W,g=Z,j=O,M=Q,G=T,i=S,n=T,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=(F>>>14|Z<<18)^(F>>>18|Z<<14)^(Z>>>9|F<<23),n=(Z>>>14|F<<18)^(Z>>>18|F<<14)^(F>>>9|Z<<23),d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,i=F&P^~F&R,n=Z&O^~Z&Q,d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,i=Uf[A*2],n=Uf[A*2+1],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,i=r[A%16],n=e[A%16],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,l=b&65535|s<<16,_=d&65535|c<<16,i=l,n=_,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=(X>>>28|I<<4)^(I>>>2|X<<30)^(I>>>7|X<<25),n=(I>>>28|X<<4)^(X>>>2|I<<30)^(X>>>7|I<<25),d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,i=X&J^X&V^J&V,n=I&K^I&N^K&N,d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,z=b&65535|s<<16,G=d&65535|c<<16,i=Y,n=U,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=l,n=_,d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,Y=b&65535|s<<16,U=d&65535|c<<16,J=h,V=o,q=y,F=Y,P=B,R=H,S=u,X=z,K=L,N=E,W=D,Z=U,O=g,Q=j,T=M,I=G,A%16===15)for(w=0;w<16;w++)i=r[w],n=e[w],d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=r[(w+9)%16],n=e[(w+9)%16],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,l=r[(w+1)%16],_=e[(w+1)%16],i=(l>>>1|_<<31)^(l>>>8|_<<24)^l>>>7,n=(_>>>1|l<<31)^(_>>>8|l<<24)^(_>>>7|l<<25),d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,l=r[(w+14)%16],_=e[(w+14)%16],i=(l>>>19|_<<13)^(_>>>29|l<<3)^l>>>6,n=(_>>>19|l<<13)^(l>>>29|_<<3)^(_>>>6|l<<26),d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,r[w]=b&65535|s<<16,e[w]=d&65535|c<<16;i=X,n=I,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[0],n=a[0],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[0]=X=b&65535|s<<16,a[0]=I=d&65535|c<<16,i=J,n=K,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[1],n=a[1],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[1]=J=b&65535|s<<16,a[1]=K=d&65535|c<<16,i=V,n=N,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[2],n=a[2],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[2]=V=b&65535|s<<16,a[2]=N=d&65535|c<<16,i=q,n=W,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[3],n=a[3],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[3]=q=b&65535|s<<16,a[3]=W=d&65535|c<<16,i=F,n=Z,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[4],n=a[4],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[4]=F=b&65535|s<<16,a[4]=Z=d&65535|c<<16,i=P,n=O,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[5],n=a[5],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[5]=P=b&65535|s<<16,a[5]=O=d&65535|c<<16,i=R,n=Q,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[6],n=a[6],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[6]=R=b&65535|s<<16,a[6]=Q=d&65535|c<<16,i=S,n=T,d=n&65535,c=n>>>16,b=i&65535,s=i>>>16,i=x[7],n=a[7],d+=n&65535,c+=n>>>16,b+=i&65535,s+=i>>>16,c+=d>>>16,b+=c>>>16,s+=b>>>16,x[7]=S=b&65535|s<<16,a[7]=T=d&65535|c<<16,$+=128,f-=128}return f}function af(x,a,t){var f=new Int32Array(8),r=new Int32Array(8),e=new Uint8Array(256),h,o=t;for(f[0]=1779033703,f[1]=3144134277,f[2]=1013904242,f[3]=2773480762,f[4]=1359893119,f[5]=2600822924,f[6]=528734635,f[7]=1541459225,r[0]=4089235720,r[1]=2227873595,r[2]=4271175723,r[3]=1595750129,r[4]=2917565137,r[5]=725511199,r[6]=4215389547,r[7]=327033209,jf(f,r,a,t),t%=128,h=0;h<t;h++)e[h]=a[o-t+h];for(e[t]=128,t=256-128*(t<112?1:0),e[t-9]=0,yf(e,t-8,o/536870912|0,o<<3),jf(f,r,e,t),h=0;h<8;h++)yf(x,8*h,f[h],r[h]);return 0}function sf(x,a){var t=v(),f=v(),r=v(),e=v(),h=v(),o=v(),y=v(),Y=v(),B=v();tf(t,x[1],x[0]),tf(B,a[1],a[0]),C(t,t,B),rf(f,x[0],x[1]),rf(B,a[0],a[1]),C(f,f,B),C(r,x[3],a[3]),C(r,r,Yf),C(e,x[2],a[2]),rf(e,e,e),tf(h,f,t),tf(o,e,r),rf(y,e,r),rf(Y,f,t),C(x[0],h,o),C(x[1],Y,y),C(x[2],y,o),C(x[3],h,Y)}function Mf(x,a,t){var f;for(f=0;f<4;f++)Ff(x[f],a[f],t)}function vf(x,a){var t=v(),f=v(),r=v();Hf(r,a[2]),C(t,a[0],r),C(f,a[1],r),ef(x,f),x[31]^=If(t)<<7}function zf(x,a,t){var f,r;for(ff(x[0],df),ff(x[1],nf),ff(x[2],nf),ff(x[3],df),r=255;r>=0;--r)f=t[r/8|0]>>(r&7)&1,Mf(x,a,f),sf(a,x),sf(x,x),Mf(x,a,f)}function lf(x,a){var t=[v(),v(),v(),v()];ff(t[0],wf),ff(t[1],_f),ff(t[2],nf),C(t[3],wf,_f),zf(x,t,a)}function Of(x,a,t){var f=new Uint8Array(64),r=[v(),v(),v(),v()],e;for(t||Rf(a,32),af(f,a,32),f[0]&=248,f[31]&=127,f[31]|=64,lf(r,f),vf(x,r),e=0;e<32;e++)a[e+32]=x[e];return 0}var bf=new Float64Array([237,211,245,92,26,99,18,88,214,156,247,162,222,249,222,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16]);function Df(x,a){var t,f,r,e;for(f=63;f>=32;--f){for(t=0,r=f-32,e=f-12;r<e;++r)a[r]+=t-16*a[f]*bf[r-(f-32)],t=Math.floor((a[r]+128)/256),a[r]-=t*256;a[r]+=t,a[f]=0}for(t=0,r=0;r<32;r++)a[r]+=t-(a[31]>>4)*bf[r],t=a[r]>>8,a[r]&=255;for(r=0;r<32;r++)a[r]-=t*bf[r];for(f=0;f<32;f++)a[f+1]+=a[f]>>8,x[f]=a[f]&255}function of(x){var a=new Float64Array(64),t;for(t=0;t<64;t++)a[t]=x[t];for(t=0;t<64;t++)x[t]=0;Df(x,a)}function Qf(x,a,t,f){var r=new Uint8Array(64),e=new Uint8Array(64),h=new Uint8Array(64),o,y,Y=new Float64Array(64),B=[v(),v(),v(),v()];af(r,f,32),r[0]&=248,r[31]&=127,r[31]|=64;var H=t+64;for(o=0;o<t;o++)x[64+o]=a[o];for(o=0;o<32;o++)x[32+o]=r[32+o];for(af(h,x.subarray(32),t+32),of(h),lf(B,h),vf(x,B),o=32;o<64;o++)x[o]=f[o];for(af(e,x,t+64),of(e),o=0;o<64;o++)Y[o]=0;for(o=0;o<32;o++)Y[o]=h[o];for(o=0;o<32;o++)for(y=0;y<32;y++)Y[o+y]+=e[o]*r[y];return Df(x.subarray(32),Y),H}function Tf(x,a){var t=v(),f=v(),r=v(),e=v(),h=v(),o=v(),y=v();return ff(x[2],nf),Cf(x[1],a),xf(r,x[1]),C(e,r,Xf),tf(r,r,x[2]),rf(e,x[2],e),xf(h,e),xf(o,h),C(y,o,h),C(t,y,r),C(t,t,e),Jf(t,t),C(t,t,r),C(t,t,e),C(t,t,e),C(x[0],t,e),xf(f,x[0]),C(f,f,e),Af(f,r)&&C(x[0],x[0],Zf),xf(f,x[0]),C(f,f,e),Af(f,r)?-1:(If(x[0])===a[31]>>7&&tf(x[0],df,x[0]),C(x[3],x[0],x[1]),0)}function Vf(x,a,t,f){var r,e=new Uint8Array(32),h=new Uint8Array(64),o=[v(),v(),v(),v()],y=[v(),v(),v(),v()];if(t<64||Tf(y,f))return-1;for(r=0;r<t;r++)x[r]=a[r];for(r=0;r<32;r++)x[r+32]=f[r];if(af(h,x,t),of(h),zf(o,y,h),lf(y,a.subarray(32)),sf(o,y),vf(e,o),t-=64,gf(a,0,e,0)){for(r=0;r<t;r++)x[r]=0;return-1}for(r=0;r<t;r++)x[r]=a[r+64];return t}function Wf(x){for(var a=new Uint8Array(32),t=new Uint8Array(64),f=0;f<32;f++)t[f]=x[f];return Of(a,t,!0),{p:a,s:t}}function $f(x,a){var t=new Uint8Array(64+x.length),f=new Uint8Array(64);Qf(t,x,x.length,a);for(var r=0;r<64;r++)f[r]=t[r];return f}function qf(x,a,t){var f=new Uint8Array(64+x.length),r=new Uint8Array(64+x.length),e;for(e=0;e<64;e++)f[e]=a[e];for(e=0;e<x.length;e++)f[e+64]=x[e];return Vf(r,f,f.length,t)>=0}return Pf(pf);})();
+</script>
+<script>
 (function () {
   'use strict';
 
@@ -728,11 +740,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.10.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.11.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 14, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 15, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1119,6 +1131,21 @@
     "Links that could not be read: {n}. Ask for them again.": ["جو لنک پڑھے نہیں جا سکے: {n}۔ انہیں دوبارہ منگوائیں۔","روابط تعذرت قراءتها: {n}. اطلبها مرة أخرى.","无法读取的链接：{n}。请让对方重新发送。","जो लिंक पढ़े नहीं जा सके: {n}। उन्हें दोबारा मँगवाएँ।","Enlaces que no se pudieron leer: {n}. Pídelos de nuevo."],
     "Links without a name: {n}. Ask the sender to add their name.": ["بغیر نام کے لنک: {n}۔ بھیجنے والے سے نام شامل کرنے کو کہیں۔","روابط بلا اسم: {n}. اطلب من المرسل إضافة اسمه.","没有姓名的链接：{n}。请让发送者填写姓名。","बिना नाम के लिंक: {n}। भेजने वाले से नाम जोड़ने को कहें।","Enlaces sin nombre: {n}. Pide a quien lo envió que añada su nombre."],
     "Paste all the links here. Commas, spaces or new lines are all fine.": ["تمام لنک یہاں پیسٹ کریں۔ کاما، خالی جگہ یا نئی لائن، سب ٹھیک ہیں۔","الصق كل الروابط هنا. يمكن الفصل بفواصل أو مسافات أو أسطر جديدة.","把所有链接粘贴到这里，用逗号、空格或换行分隔都可以。","सभी लिंक यहाँ पेस्ट करें। कॉमा, स्पेस या नई लाइन, सब ठीक है।","Pega aquí todos los enlaces. Sirven comas, espacios o líneas nuevas."],
+    "Sent from the same phone as {x}'s earlier links.": ["یہ اسی فون سے بھیجا گیا ہے جس سے {x} کے پہلے لنک آئے تھے۔","أُرسل من الهاتف نفسه الذي جاءت منه روابط {x} السابقة.","发送自 {x} 之前链接所用的同一部手机。","यह उसी फ़ोन से भेजा गया है जिससे {x} के पिछले लिंक आए थे।","Enviado desde el mismo teléfono que los enlaces anteriores de {x}."],
+    "Not the phone {x} used before. Check with {x} before you answer.": ["یہ وہ فون نہیں جو {x} نے پہلے استعمال کیا تھا۔ جواب دینے سے پہلے {x} سے تصدیق کریں۔","هذا ليس الهاتف الذي استخدمه {x} من قبل. تأكد من {x} قبل الرد.","这不是 {x} 之前使用的手机。答复前请先向 {x} 确认。","यह वह फ़ोन नहीं है जो {x} ने पहले इस्तेमाल किया था। जवाब देने से पहले {x} से पुष्टि करें।","No es el teléfono que {x} usó antes. Confírmalo con {x} antes de responder."],
+    "This link was changed after it was created. Ask for a new one.": ["یہ لنک بننے کے بعد بدلا گیا ہے۔ نیا لنک منگوائیں۔","تم تغيير هذا الرابط بعد إنشائه. اطلب رابطًا جديدًا.","此链接在创建后被更改过。请索取新的链接。","यह लिंक बनने के बाद बदला गया है। नया लिंक मँगवाएँ।","Este enlace se modificó después de crearse. Pide uno nuevo."],
+    "Same name as another person in your team, but from a different phone or browser. Check who sent it.": ["ٹیم میں اسی نام کا ایک اور فرد ہے، لیکن یہ کسی دوسرے فون یا براؤزر سے ہے۔ دیکھ لیں کہ کس نے بھیجا۔","يوجد شخص آخر بالاسم نفسه في فريقك، لكن هذا من هاتف أو متصفح مختلف. تأكد من المرسل.","与团队中另一人同名，但来自不同的手机或浏览器。请确认发送者。","टीम में इसी नाम का एक और व्यक्ति है, लेकिन यह दूसरे फ़ोन या ब्राउज़र से है। देखें कि किसने भेजा।","Mismo nombre que otra persona de tu equipo, pero desde otro teléfono o navegador. Comprueba quién lo envió."],
+    "Update for testers": ["ٹیسٹرز کے لیے اپ ڈیٹ","تحديث للمختبرين","致测试者的更新","टेस्टर्स के लिए अपडेट","Novedades para quienes prueban la app"],
+    "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": ["سب کو سلام، لیو پلانر آزمانے کا شکریہ۔ ورژن {v} کی زیادہ تر نئی چیزیں آپ کی رائے سے بنی ہیں۔","مرحبًا بالجميع، شكرًا لتجربة مخطط الإجازات. معظم الجديد في الإصدار {v} جاء من ملاحظاتكم.","大家好，感谢测试休假计划。{v} 版的大部分新内容都来自您的反馈。","सभी को नमस्ते, लीव प्लानर आज़माने के लिए धन्यवाद। संस्करण {v} की ज़्यादातर नई चीज़ें आपके सुझावों से बनी हैं।","Hola a todos, gracias por probar Leave Planner. La mayoría de las novedades de la versión {v} salieron de vuestros comentarios."],
+    "How to update:": ["اپ ڈیٹ کرنے کا طریقہ:","طريقة التحديث:","如何更新：","अपडेट कैसे करें:","Cómo actualizar:"],
+    "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": ["ایپ: سیٹنگز کھولیں اور «اپ ڈیٹ چیک کریں» پر ٹیپ کریں۔ اگر APK ورژن 1.3 سے کم ہو تو سیٹنگز کے لنک سے نئی APK انسٹال کریں۔ آپ کی چھٹیاں محفوظ رہیں گی۔","التطبيق: افتح الإعدادات واضغط على «التحقق من التحديثات». إذا كان إصدار APK أقل من 1.3، فثبّت ملف APK الجديد من الرابط في الإعدادات. ستبقى إجازاتك.","应用：打开“设置”，点按“检查更新”。如果显示的 APK 版本低于 1.3，请通过“设置”中的链接安装新的 APK。您的休假会保留。","ऐप: सेटिंग्स खोलें और «अपडेट देखें» पर टैप करें। अगर APK संस्करण 1.3 से कम है, तो सेटिंग्स के लिंक से नया APK इंस्टॉल करें। आपकी छुट्टियाँ बनी रहेंगी।","App: abre Ajustes y toca Buscar actualizaciones. Si muestra una versión del APK inferior a la 1.3, instala el nuevo APK desde el enlace de Ajustes. Tus ausencias se conservan."],
+    "Website: close all open Leave Planner tabs, then open it again.": ["ویب سائٹ: لیو پلانر کے تمام کھلے ٹیب بند کریں، پھر اسے دوبارہ کھولیں۔","الموقع: أغلق كل علامات تبويب مخطط الإجازات، ثم افتحه من جديد.","网站：关闭所有已打开的休假计划标签页，然后重新打开。","वेबसाइट: लीव प्लानर के सभी खुले टैब बंद करें, फिर इसे दोबारा खोलें।","Web: cierra todas las pestañas de Leave Planner y vuelve a abrirla."],
+    "Settings should then show version {v}.": ["اس کے بعد سیٹنگز میں ورژن {v} نظر آنا چاہیے۔","يجب أن تعرض الإعدادات بعدها الإصدار {v}.","之后“设置”中应显示版本 {v}。","इसके बाद सेटिंग्स में संस्करण {v} दिखना चाहिए।","Ajustes debería mostrar entonces la versión {v}."],
+    "What's new:": ["نیا کیا ہے:","الجديد:","新内容：","नया क्या है:","Novedades:"],
+    "Managers see a clear leave request page when they open your link": ["لنک کھولنے پر مینیجر کو چھٹی کی درخواست کا واضح صفحہ نظر آتا ہے","يرى المديرون صفحة واضحة لطلب الإجازة عند فتح رابطك","主管打开您的链接时，会看到清晰的休假申请页面","आपका लिंक खोलने पर मैनेजर को छुट्टी के अनुरोध का साफ़ पेज दिखता है","Los responsables ven una página clara con la solicitud al abrir tu enlace"],
+    "\"This break\" sends only that break, not your whole plan": ["«یہ چھٹی» صرف وہی چھٹی بھیجتا ہے، پورا پلان نہیں","خيار «هذه الفترة» يرسل تلك الفترة فقط، وليس خطتك كاملة","“本次休假”只发送该次休假，而不是整个计划","«यह छुट्टी» केवल वही छुट्टी भेजता है, पूरा प्लान नहीं","«Este descanso» envía solo ese descanso, no todo tu plan"],
+    "The Team page keeps everyone you add, and tapping a day shows who is away": ["ٹیم کے صفحے پر شامل کیے گئے سب لوگ رہتے ہیں، اور دن پر ٹیپ کرنے سے پتا چلتا ہے کہ کون چھٹی پر ہے","تحتفظ صفحة الفريق بكل من تضيفه، والضغط على يوم يعرض الغائبين","团队页面会保留您添加的每个人，点按日期可查看谁在休假","टीम पेज पर जोड़े गए सभी लोग बने रहते हैं, और दिन पर टैप करने से पता चलता है कि कौन छुट्टी पर है","La página Equipo conserva a todas las personas que añades, y al tocar un día se ve quién está ausente"],
+    "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": ["جو بات بھی آپ کو ایک لمحے کے لیے الجھائے، مجھے اسکرین شاٹ اور فون کے ماڈل کے ساتھ بھیجیں۔ میں سب جمع کر کے ایک ساتھ ٹھیک کروں گا۔","أرسلوا لي أي شيء أربككم ولو للحظة، مع لقطة شاشة وطراز الهاتف. سأجمع كل شيء وأصلحه معًا.","如果有任何让您困惑的地方，哪怕只是一瞬间，请连同截图和手机型号发给我。我会汇总后一起修复。","जो भी बात आपको एक पल के लिए भी उलझाए, उसे स्क्रीनशॉट और फ़ोन के मॉडल के साथ मुझे भेजें। मैं सब इकट्ठा करके एक साथ ठीक करूँगा।","Enviadme cualquier cosa que os haya confundido, aunque fuera un momento, con una captura y el modelo del teléfono. Lo reuniré todo y lo arreglaré de una vez."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1348,7 +1375,7 @@
   function txt(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n) : ''; }
   var STATUS = ['', 'applied', 'ok', 'talk', 'no'];
   /* notes: { firstDay: { t: why, s: status, r: manager's comment, b: manager's name, k: the leave days the status is for, x: dates changed } }
-     wish:  [{ a, b, t: type, n: note }]      team: [{ n: name, i: id, l: { day: type }, g: { firstDay: status }, p: the link }]      ask: { u: who asks, a, b, m: message } */
+     wish:  [{ a, b, t: type, n: note }]      team: [{ n: name, i: id, l: { day: type }, g: { firstDay: status }, p: the link, k: key of the phone it came from }]      ask: { u: who asks, a, b, m: message } */
   function cleanExtra(o, r) { // copies the newer fields from o to r, keeping only well-formed values
     var nt = {}, tm = [], q = o.ask, w = o.asked;
     Object.keys(o.notes && typeof o.notes === 'object' ? o.notes : {}).forEach(function (k) {
@@ -1359,7 +1386,7 @@
       if (!m || !txt(m.n, 60)) return;
       var l = {}; Object.keys(m.l || {}).forEach(function (k) { if (good(k) && TYPE[m.l[k]]) l[k] = m.l[k]; });
       var g = {}; Object.keys(m.g || {}).forEach(function (k) { if (good(k) && STATUS.indexOf(m.g[k]) > 0) g[k] = m.g[k]; });
-      tm.push({ n: txt(m.n, 60), l: l, g: g, i: /^[a-z0-9]{1,16}$/.test(m.i) ? m.i : '', p: /^[A-Za-z0-9_-]{1,8000}$/.test(m.p) ? m.p : '' });
+      tm.push({ n: txt(m.n, 60), l: l, g: g, i: /^[a-z0-9]{1,16}$/.test(m.i) ? m.i : '', p: /^[A-Za-z0-9_-]{1,8000}$/.test(m.p) ? m.p : '', k: /^[A-Za-z0-9_-]{43}$/.test(m.k) ? m.k : '' });
     });
     r.wish = (Array.isArray(o.wish) ? o.wish : []).filter(function (w) { return w && good(w.a) && good(w.b) && w.a <= w.b; }).slice(0, 100)
       .map(function (w) { return { a: w.a, b: w.b, t: TYPE[w.t] ? w.t : 'annual', n: txt(w.n, 300) }; });
@@ -1417,7 +1444,7 @@
   var anchor = null, selKey = null, scope = 'break', view = 'home';
 
   var answers = {}; // the manager's answer to each break, nothing is chosen for them
-  var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', part = false, teamDay = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
+  var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', part = false, teamDay = '', from = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
   var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
   /* The app is often open in several tabs, because WhatsApp opens every link in a new one. Each tab has its own copy of
      the data, so a tab must never write its old copy over something that another tab has saved in the meantime. */
@@ -3074,6 +3101,38 @@
   var TCODE = { annual: 'a', casual: 'c', sick: 's', maternity: 'm', paternity: 'p' };
   function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
+  /* ---------- Who a link is from ----------
+     Each phone (or browser) has its own secret key, made on first use. It signs every plan link, and never leaves the
+     device: it is not in links and not in backups. The link carries the public half, which can check a signature but not
+     make one. So nobody can change a link, or send one in the name of a phone the manager already knows.
+     It cannot tell who holds the phone, so the first link from somebody still has to come from a sender you trust. */
+  var KEYSTORE = 'leavePlannerKey', myPair = null, checked = {};
+  function b64u(a) { var t = ''; for (var i = 0; i < a.length; i++) t += String.fromCharCode(a[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t) { t = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '=='.slice(0, (4 - t.length % 4) % 4)); var a = new Uint8Array(t.length); for (var i = 0; i < a.length; i++) a[i] = t.charCodeAt(i); return a; }
+  function toSign(json) { var t = unescape(encodeURIComponent('leave-planner:' + json)), a = new Uint8Array(t.length); for (var i = 0; i < a.length; i++) a[i] = t.charCodeAt(i); return a; }
+  function pair() {
+    if (myPair) return myPair;
+    try {
+      var t = localStorage.getItem(KEYSTORE);
+      if (!/^[A-Za-z0-9_-]{43}$/.test(t || '')) { t = b64u(window.crypto.getRandomValues(new Uint8Array(32))); localStorage.setItem(KEYSTORE, t); }
+      if (localStorage.getItem(KEYSTORE) === t) myPair = NACL.pair(unb64u(t));
+    } catch (e) {} // no storage, no key: the link still works, only without a signature
+    return myPair;
+  }
+  function seal(o) { // the finished link text, signed
+    var k = pair(); if (!k) return JSON.stringify(o);
+    o.k = b64u(k.p); o.s = b64u(NACL.sign(toSign(JSON.stringify(o)), k.s));
+    return JSON.stringify(o);
+  }
+  function signer(o) { // { k: key of the phone, or '' without a signature, bad: true if the link was changed }
+    if (!o || (o.k === undefined && o.s === undefined)) return { k: '', bad: false };
+    var id = JSON.stringify(o), sig = o.s, c = JSON.parse(id), ok = false;
+    if (checked[id]) return checked[id];
+    delete c.s;
+    try { ok = /^[A-Za-z0-9_-]{43}$/.test(o.k) && /^[A-Za-z0-9_-]{86}$/.test(sig) && NACL.verify(toSign(JSON.stringify(c)), unb64u(sig), unb64u(o.k)); } catch (e) {}
+    return checked[id] = { k: ok ? o.k : '', bad: !ok };
+  }
+  function sameName(a, b) { return a.trim().toLowerCase() === b.trim().toLowerCase(); }
   function packPlan(a, b, one) { var b_ = b; // a, b: only the leave between these days. one: a single break, sent without being asked // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
     var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''), l: {}, h: [[], []] };
     Object.keys(leaveSet).sort().forEach(function (k) { if (a && (k < a || k > b)) return; var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
@@ -3087,7 +3146,7 @@
       if (one) { o.y = +a.slice(0, 4); o.m = +a.slice(5, 7) - 1; } else o.t = 1;
       allBreaks().forEach(function (b) { var st = STATUS.indexOf(metaOf(b).s), f = daysIn(b).filter(function (k) { return k >= a && k <= b_; })[0]; if (st > 0 && f) (o.g = o.g || {})[day6(f)] = st; });
     }
-    return b64e(JSON.stringify(o));
+    return b64e(seal(o));
   }
   function base() { return /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : SITE; }
   function planUrl(a, b, one) { return base() + '#p=' + packPlan(a, b, one); }
@@ -3111,6 +3170,10 @@
         try { history.replaceState(null, '', '#/team'); } catch (e) { location.hash = '#/team'; }
         return false;
       }
+      var sg = signer(o), who = txt(o.u, 60);
+      if (sg.bad) from = 'bad';
+      else if (who && S.team.some(function (m) { return m.k && m.k === sg.k && m.n === who; })) from = 'known';
+      else if (who && S.team.some(function (m) { return sameName(m.n, who) && (m.k || (m.i && m.i !== o.i)); })) from = 'other';
       part = Array.isArray(o.q); // only a part of somebody's plan
       S.notes = {}; sharedName = txt(o.u, 60); ownLeaves = leaveSet;
       Object.keys(o.n && typeof o.n === 'object' ? o.n : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) S.notes[unKey(t)] = { t: txt(o.n[t], 300), s: '' }; });
@@ -3184,6 +3247,36 @@
     S.theme = S.theme === 'dark' ? 'light' : 'dark';
     applyTheme(); save();
   });
+
+  /* ---------- News ----------
+     Shown once to people who already use the app. To announce something new, change NEWS and the text below. */
+  var NEWS = '1.11.0', NEWSKEY = 'leavePlannerNews', byLink = /[#&][pqr]=/.test(location.hash);
+  function news() {
+    var seen; try { seen = localStorage.getItem(NEWSKEY); } catch (e) { return; }
+    function done() { try { localStorage.setItem(NEWSKEY, NEWS); } catch (e) {} }
+    if (seen === NEWS || sharedView || byLink) return; // somebody's request comes first, the news waits for the next visit
+    if (!S.setup) { done(); return; } // new here: nothing to update
+    var v = { v: NEWS }, box = document.createElement('div'), back = document.activeElement;
+    function li(a) { return '<ul>' + a.map(function (x) { return '<li>' + T(x, v) + '</li>'; }).join('') + '</ul>'; }
+    box.className = 'news';
+    box.innerHTML = '<div class="nbox" role="dialog" aria-modal="true" aria-labelledby="nTitle"><div class="nhead"><h2 id="nTitle">' + T('Update for testers') + '</h2><button type="button" class="nx" aria-label="' + T('Close') + '">×</button></div><div class="nbody" tabindex="0">' +
+      '<p>' + T("Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.", v) + '</p>' +
+      '<p><b>' + T('How to update:') + '</b></p>' + li(['App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.', 'Website: close all open Leave Planner tabs, then open it again.']) +
+      '<p>' + T('Settings should then show version {v}.', v) + '</p>' +
+      '<p><b>' + T("What's new:") + '</b></p>' + li(['Managers see a clear leave request page when they open your link', '"This break" sends only that break, not your whole plan', 'The Team page keeps everyone you add, and tapping a day shows who is away']) +
+      '<p>' + T("Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.") + '</p>' +
+      '<p><a href="' + SITE + '" dir="ltr">' + SITE + '</a></p></div></div>';
+    document.body.appendChild(box); document.documentElement.style.overflow = 'hidden';
+    var x = box.querySelector('.nx'), a = box.querySelector('a'); x.focus();
+    function close() { done(); document.documentElement.style.overflow = ''; if (box.parentNode) box.parentNode.removeChild(box); document.removeEventListener('keydown', keys); try { back.focus(); } catch (e) {} }
+    function keys(e) {
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { // stay inside the message
+        if (e.shiftKey && document.activeElement === x) { e.preventDefault(); a.focus(); } else if (!e.shiftKey && document.activeElement === a) { e.preventDefault(); x.focus(); }
+      }
+    }
+    x.addEventListener('click', close); a.addEventListener('click', done); document.addEventListener('keydown', keys);
+  }
 
   /* ---------- Init ---------- */
   if (loadShared()) {
@@ -3321,9 +3414,12 @@
   }
   function renderRequest() {
     $('shareBar').hidden = view === 'request';
-    $('rqTitle').textContent = rqName(); $('keepBox').hidden = part; // a single break must not replace a whole plan
+    $('rqTitle').textContent = rqName(); $('keepBox').hidden = part;
+    $('rqFrom').hidden = !from; $('rqFrom').className = from === 'known' ? 'note' : 'warn';
+    if (from) $('rqFrom').textContent = from === 'bad' ? T('This link was changed after it was created. Ask for a new one.') : (from === 'known' ? T("Sent from the same phone as {x}'s earlier links.", { x: sharedName }) : T('Not the phone {x} used before. Check with {x} before you answer.', { x: sharedName }));
+    // a single break must not replace a whole plan
     var bs = asks(), today = key(new Date());
-    $('replyCard').hidden = !bs.length; $('rpTeam').hidden = !sharedName || fromTeam;
+    $('replyCard').hidden = !bs.length; $('rpTeam').hidden = !sharedName || fromTeam || from === 'bad';
     $('rpBreaks').innerHTML = bs.map(function (b, i) {
       var p = buildPlan(b), t = metaOf(b).t;
       function stat(k, v) { return '<div class="stat"><div class="k">' + T(k) + '</div><div class="v">' + v + '</div></div>'; }
@@ -3485,7 +3581,7 @@
     var r = { found: [], bad: 0, anon: 0 }, l = [], good_ = [];
     tokens(text, 'p').forEach(function (t) {
       var o = unpack(t);
-      if (!o || !o.l || typeof o.l !== 'object') r.bad++; else if (!txt(o.u, 60).trim()) r.anon++; else good_.push('#p=' + t);
+      if (!o || !o.l || typeof o.l !== 'object' || signer(o).bad) r.bad++; else if (!txt(o.u, 60).trim()) r.anon++; else good_.push('#p=' + t);
     });
     addTeam(l, good_.join(' ')); r.found = l.map(function (m) { return m.n; }); r.text = good_.join(' ');
     return r;
@@ -3524,11 +3620,12 @@
   function addTeam(list, text) { // adds people from plan links, returns how many. Somebody who is already there is updated, everybody else stays
     var n = 0; addTeam.known = false;
     tokens(text, 'p').forEach(function (t) {
-      var o = unpack(t), nm = o ? txt(o.u, 60) : '', id = o && /^[a-z0-9]{1,16}$/.test(o.i) ? o.i : '', g = {}, l, at = -1; if (!nm) return;
+      var o = unpack(t), nm = o ? txt(o.u, 60) : '', id = o && /^[a-z0-9]{1,16}$/.test(o.i) ? o.i : '', g = {}, l, at = -1, sg = signer(o); if (!nm || sg.bad) return;
       l = readLeaves(o.l);
       Object.keys(o.g && typeof o.g === 'object' ? o.g : {}).forEach(function (k) { if (/^\d{6}$/.test(k) && good(unKey(k)) && o.g[k] > 0 && STATUS[o.g[k]]) g[unKey(k)] = STATUS[o.g[k]]; });
-      list.forEach(function (m, i) { // the same person has the same name and the same id
+      list.forEach(function (m, i) { // the same person has the same name and the same phone
         if (at > -1 || m.n !== nm) return;
+        if (m.k) { if (m.k === sg.k) at = i; return; } // once we know the phone, nothing else counts
         if (id && m.i ? m.i === id : Object.keys(l).some(function (k) { return m.l[k]; }) || !Object.keys(m.l).length) at = i; // links from before 1.9 have no id: the same person if a day is the same
       });
       if (at > -1) {
@@ -3537,11 +3634,11 @@
           Object.keys(was.l).forEach(function (k) { if (k < q[0] || k > q[1]) l[k] = was.l[k]; });
           Object.keys(was.g || {}).forEach(function (k) { if ((k < q[0] || k > q[1]) && !g[k]) g[k] = was.g[k]; });
         }
-        list.splice(at, 1); addTeam.known = true;
+        addTeam.known = true;
       }
-      list.push({ n: nm, i: id, l: l, g: g, p: t.length <= 8000 ? t : '' }); n++;
+      list[at > -1 ? at : list.length] = { n: nm, i: id, l: l, g: g, p: t.length <= 8000 ? t : '', k: sg.k }; n++;
     });
-    list.sort(function (a, b) { return a.n < b.n ? -1 : 1; });
+    list.sort(function (a, b) { return a.n < b.n ? -1 : (a.n > b.n ? 1 : 0); }); // people with the same name stay in the order they came
     return n;
   }
   $('tText').addEventListener('input', function () { showLinks(checkLinks(this.value)); });
@@ -3640,7 +3737,8 @@
     }).join(''));
     $('tList').innerHTML = S.team.map(function (m, j) {
       var st = stretches(m);
-      return '<div class="tk"><b>' + esc(m.n) + '</b>' + (st.length ? st.map(function (x) {
+      var twin = S.team.slice(0, j).some(function (x) { return sameName(x.n, m.n); });
+      return '<div class="tk"><b>' + esc(m.n) + '</b>' + (twin ? '<p class="warn" style="margin:6px 0">' + T('Same name as another person in your team, but from a different phone or browser. Check who sent it.') + '</p>' : '') + (st.length ? st.map(function (x) {
         return '<small class="tl"><i style="background:var(--c-' + x.t + ')"></i>' + (x.a === x.b ? short(parse(x.a)) : span(parse(x.a), parse(x.b))) + ' · ' + N(x.n, 'leave') + ' · ' + T(TYPE[x.t].name) + (x.s ? ' · ' + T(SNAME[x.s]) : '') + '</small>';
       }).join('') : '<small>' + T('No leave planned') + '</small>') +
         '<div class="actions" style="margin-top:8px">' + (m.p && st.length ? '<button class="btn" data-open="' + j + '">' + T('Open and reply') + '</button>' : '') +
@@ -3707,6 +3805,7 @@
   });
   if (!LIVE && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) checkUpdate(false);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - updAt > 36e5) checkUpdate(false); });
+  news();
   if (!hijriOK) toast(T('Islamic holidays unavailable in this browser. Add them in Holiday mode.'));
 })();
 </script>

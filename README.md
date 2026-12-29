@@ -179,6 +179,7 @@ See the [APK guide](docs/APK-GUIDE.md).
 - **No ads and no analytics**, on the website or in the Android app.
 - The Android app uses internet access, starts its reminders again after the phone restarts, and asks before it sends notifications. Reminders never leave the phone. Its source code is in [`android/`](android/).
 - To check for updates and download languages, the app contacts **GitHub Pages**. It never sends your plan.
+- **Links are signed** with a secret key that stays on your phone or browser. A manager's app can tell when a link was changed, or came from a different phone than before. It cannot tell who holds the phone, so check a first link with the person who sent it. Replies and "Approved" are not proof: use your company's own system for the official record.
 - **Manager replies and team dates** travel only inside the links people send each other. A manager's list stays on the manager's device.
 - A **shared link** contains your leave dates and leave types, any reasons you wrote, and your name if you entered one. It does not contain your balances. Anyone who has the link can read it.
 - Clearing your browser's site data deletes your plan, so keep a backup from **Settings**.

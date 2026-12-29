@@ -37,7 +37,7 @@ For a small fix, you can skip the download: open the file on GitHub, press the p
 
 ### Ground rules
 
-- Keep the app dependency-free and in a single `index.html`.
+- Keep the app in a single `index.html`, without anything that has to be downloaded. The only outside code is the signing part of [TweetNaCl.js](https://tweetnacl.js.org) (public domain), built in.
 - Check it at phone and desktop widths, in light and dark mode.
 - Existing saved plans, shared links and backups must still open.
 - Don't add tracking, advertising or anything that sends a user's plan elsewhere.

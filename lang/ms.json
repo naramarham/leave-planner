@@ -461,7 +461,22 @@
   "People found: {n} ({x})": "Orang dijumpai: {n} ({x})",
   "Links that could not be read: {n}. Ask for them again.": "Pautan yang tidak dapat dibaca: {n}. Minta dihantar semula.",
   "Links without a name: {n}. Ask the sender to add their name.": "Pautan tanpa nama: {n}. Minta penghantar menambah namanya.",
-  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tampal semua pautan di sini. Koma, ruang atau baris baharu, semuanya boleh."
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tampal semua pautan di sini. Koma, ruang atau baris baharu, semuanya boleh.",
+  "Sent from the same phone as {x}'s earlier links.": "Dihantar daripada telefon yang sama dengan pautan {x} sebelum ini.",
+  "Not the phone {x} used before. Check with {x} before you answer.": "Bukan telefon yang digunakan {x} sebelum ini. Sahkan dengan {x} sebelum menjawab.",
+  "This link was changed after it was created. Ask for a new one.": "Pautan ini diubah selepas dicipta. Minta yang baharu.",
+  "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "Nama yang sama dengan orang lain dalam pasukan anda, tetapi daripada telefon atau pelayar lain. Semak siapa penghantarnya.",
+  "Update for testers": "Kemas kini untuk penguji",
+  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "Salam semua, terima kasih kerana menguji Leave Planner. Kebanyakan perkara baharu dalam versi {v} datang daripada maklum balas anda.",
+  "How to update:": "Cara mengemas kini:",
+  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "Aplikasi: buka Tetapan dan ketik Semak kemas kini. Jika versi APK di bawah 1.3, pasang APK baharu daripada pautan dalam Tetapan. Cuti anda kekal.",
+  "Website: close all open Leave Planner tabs, then open it again.": "Laman web: tutup semua tab Leave Planner, kemudian buka semula.",
+  "Settings should then show version {v}.": "Tetapan sepatutnya memaparkan versi {v}.",
+  "What's new:": "Apa yang baharu:",
+  "Managers see a clear leave request page when they open your link": "Pengurus melihat halaman permohonan cuti yang jelas apabila membuka pautan anda",
+  "\"This break\" sends only that break, not your whole plan": "“Percutian ini” hanya menghantar percutian itu, bukan seluruh pelan anda",
+  "The Team page keeps everyone you add, and tapping a day shows who is away": "Halaman Pasukan menyimpan semua orang yang anda tambah, dan mengetik hari menunjukkan siapa yang bercuti",
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Hantarkan apa sahaja yang mengelirukan anda, walaupun seketika, dengan tangkapan skrin dan model telefon. Saya akan kumpulkan semuanya dan membaikinya sekali gus."
  },
  "units": {
   "day": "{n} hari",

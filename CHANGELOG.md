@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0
+
+- **Links are tied to the phone they come from.** Each phone or browser signs its links with its own secret key. Nobody can change somebody else's link, or replace their leave on the Team page by using their name
+- The request page says when a link comes from a phone the person used before, from a different one, or was changed
+- The Team page warns when two people have the same name
+- A one-time message tells people who already use the app what is new
+
 ## 1.10.0
 
 - **"This break" links hold only that break**, so a manager is not asked about leave you have not sent yet. "Full year" still sends the whole plan
