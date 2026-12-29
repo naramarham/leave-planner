@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8.0
+
+- **Leave requests have their own page.** A manager who opens a link sees "Ayesha's leave request" with the dates and the answer buttons first, and their own plan separately below. It used to open under the heading "My plan"
+- No answer is chosen in advance, so nothing is approved by accident
+- "Keep as mine" warns before it replaces your plan, and can be undone
+- The app asks for your name before you share a link, so your manager knows who is asking
+
 ## 1.7.0
 
 - Choose the time of day for reminders. It was always 9 in the morning. This also applies to reminders added to the phone calendar

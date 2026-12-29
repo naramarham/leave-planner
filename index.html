@@ -229,6 +229,11 @@
   .stat .v small { font-size:12px; font-weight:600; color:var(--muted); }
   .line { margin-top:12px; font-size:14px; font-weight:600; }
   .strip { display:flex; gap:8px; overflow-x:auto; padding:12px 2px 6px; -webkit-overflow-scrolling:touch; }
+  .ans { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .ans button { flex:1 1 28%; min-width:-webkit-max-content; min-width:max-content; min-height:46px; padding:0 12px; border-radius:12px; border:1.5px solid var(--border); background:var(--btn); font-size:14px; font-weight:700; }
+  .ans button[aria-checked="true"] { background:var(--fill); border-color:var(--fill); color:var(--on); }
+  .rq + .rq { border-top:1px solid var(--border); margin-top:18px; padding-top:18px; } .rq > b { display:block; font-size:18px; } .rq .stats { margin-top:12px; } .rq .line { margin-top:12px; }
+  .lk #days, .lk #modeSeg, .lk #modeHint, .lk #typeBar { pointer-events:none; } .lk #modeSeg, .lk #modeHint, .lk #typeBar, .lk .calbar, .lk #bClear { display:none; }
   .chip { flex:none; width:56px; border-radius:12px; border:1.5px solid var(--border); background:var(--card); text-align:center; padding:8px 0; }
   .chip .w { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; opacity:.75; }
   .chip .d { font-size:20px; font-weight:800; line-height:1.15; }
@@ -336,7 +341,7 @@
 <div class="app">
   <div class="sharebar" id="shareBar" hidden>
     <span id="shareTxt"></span>
-    <span class="sbtns"><button class="btn" id="shareKeep">Keep as mine</button><button class="btn" id="shareClose">Close</button></span>
+    <span class="sbtns"><button class="btn primary" id="shareBack">Back to the request</button><button class="btn" id="shareClose">Close</button></span>
   </div>
   <header class="top">
     <a class="home-link" href="#/home">
@@ -479,16 +484,7 @@
       <p class="line" id="sumLine"></p>
       <div class="strip" id="strip"></div>
       <p class="warn" id="warn" hidden></p>
-      <p class="quote" id="noteOut" hidden></p>
       <div class="field" id="noteBox"><label class="f" for="noteIn">Why you need this leave (optional)</label><input class="fi" id="noteIn" maxlength="300"><p class="hint">The reason is included when you share, copy or download this plan as a link, text, HTML or calendar file.</p></div>
-    </div>
-    <div class="card" id="replyCard" hidden>
-      <h2>Reply to this plan</h2>
-      <div id="rpBreaks"></div>
-      <div class="field"><label class="f" for="rpN">Comment (optional)</label><textarea class="fi" id="rpN" rows="3" maxlength="500"></textarea></div>
-      <div class="field"><label class="f" for="rpU">Your name</label><input class="fi" id="rpU" maxlength="60"></div>
-      <div class="actions"><button class="btn primary" id="rpGo">Send reply</button><button class="btn" id="rpTeam">Add to team</button></div>
-      <p class="hint">Your reply is a link. Send it back to the person who shared this plan.</p>
     </div>
     <div class="card">
       <h2>Send it</h2>
@@ -509,6 +505,31 @@
         <button class="btn" id="bFmtIcs">Calendar file</button>
       </div>
       <p class="hint" id="scopeHint"></p>
+      <div class="field" id="plNm"><label class="f" for="plName">Your name</label><input class="fi" id="plName" maxlength="60"><p class="hint">Your manager sees this name when they open your link.</p></div>
+    </div>
+  </section>
+
+  <!-- REQUEST: what a manager sees after opening someone's link -->
+  <section class="view" id="v-request" tabindex="-1" hidden>
+    <div><div class="vh" id="rqTitle"></div><p class="vs">Check the dates, then send your answer.</p></div>
+    <div class="card" id="replyCard">
+      <div id="rpBreaks"></div>
+      <div class="actions" style="margin:18px 0 4px"><button class="btn" id="rqCal">See it on the calendar</button></div>
+      <div class="field"><label class="f" for="rpN">Comment (optional)</label><textarea class="fi" id="rpN" rows="2" maxlength="500"></textarea></div>
+      <div class="field"><label class="f" for="rpU">Your name</label><input class="fi" id="rpU" maxlength="60"></div>
+      <div class="actions"><button class="btn primary" id="rpGo">Send reply</button><button class="btn" id="rpTeam">Add to team</button></div>
+      <p class="hint">Your reply is a link. Send it back to the person who shared this plan.</p>
+    </div>
+    <div class="card" id="ownCard">
+      <h2>Your own plan</h2>
+      <p class="note" style="margin-top:0">Your own leave is kept separately. Opening this request does not change it.</p>
+      <div id="ownList"></div>
+      <div class="actions"><button class="btn" id="ownGo">Open my plan</button></div>
+      <details>
+        <summary>Is this your own plan from another phone?</summary>
+        <p class="warn" id="keepWarn" hidden></p>
+        <div class="actions"><button class="btn" id="shareKeep">Keep as mine</button></div>
+      </details>
     </div>
   </section>
 
@@ -703,11 +724,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.7.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.8.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 11, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 12, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -726,7 +747,6 @@
     "Apply": ["لگائیں","تطبيق","应用","लागू करें","Aplicar"],
     "Review": ["دیکھیں","مراجعة","查看","देखें","Revisar"],
     "Keep as mine": ["میرا پلان بنائیں","اعتمادها كخطتي","设为我的计划","मेरी योजना बनाएँ","Guardar como mío"],
-    "Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.": ["آپ ایک شیئر کیا ہوا پلان دیکھ رہے ہیں: {c}، {l}۔ آپ کا اپنا پلان محفوظ ہے۔","أنت تشاهد خطة مشتركة: {c}، {l}. خطتك المحفوظة لم تتغير.","正在查看分享的计划：{c}，{l}。您自己保存的计划不受影响。","आप एक साझा योजना देख रहे हैं: {c}, {l}। आपकी अपनी योजना सुरक्षित है।","Estás viendo un plan compartido: {c}, {l}. Tu propio plan no ha cambiado."],
     "Saved as your plan": ["آپ کے پلان کے طور پر محفوظ ہو گیا","تم الحفظ كخطتك","已保存为您的计划","आपकी योजना के रूप में सहेजा गया","Guardado como tu plan"],
     // setup and home
     "Quick setup": ["فوری سیٹ اپ","إعداد سريع","快速设置","त्वरित सेटअप","Configuración rápida"],
@@ -1072,6 +1092,21 @@
     "Opens from your Home screen like any app, and works offline.": ["عام ایپ کی طرح ہوم اسکرین سے کھلتی ہے اور آف لائن بھی چلتی ہے۔","يفتح من الشاشة الرئيسية مثل أي تطبيق، ويعمل دون إنترنت.","像其他应用一样从主屏幕打开，并可离线使用。","किसी भी ऐप की तरह होम स्क्रीन से खुलता है और ऑफ़लाइन भी चलता है।","Se abre desde la pantalla de inicio como cualquier app y funciona sin conexión."],
     "Open your browser menu, then choose Install app or Add to Home screen.": ["براؤزر کا مینو کھولیں، پھر Install app یا Add to Home screen چنیں۔","افتح قائمة المتصفح، ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».","打开浏览器菜单，然后选择“安装应用”或“添加到主屏幕”。","ब्राउज़र का मेन्यू खोलें, फिर Install app या Add to Home screen चुनें।","Abre el menú del navegador y elige Instalar app o Añadir a pantalla de inicio."],
     "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": ["اگر آپ کا فون APK فائلوں کی اجازت نہیں دیتا تو ویب سائٹ کو اس طرح انسٹال کریں۔ نوٹیفکیشن کے سوا سب فیچرز وہی ہیں۔","إذا كان هاتفك لا يسمح بملفات APK، فثبّت الموقع بهذه الطريقة. يضم الميزات نفسها ما عدا الإشعارات.","如果您的手机不允许安装 APK 文件，可以用这种方式安装网站。除通知外，功能完全相同。","अगर आपका फ़ोन APK फ़ाइलों की अनुमति नहीं देता, तो वेबसाइट को इस तरह इंस्टॉल करें। सूचनाओं को छोड़कर सभी सुविधाएँ वही हैं।","Si tu teléfono no permite archivos APK, instala así la web. Tiene las mismas funciones, salvo las notificaciones."],
+    "{x}'s leave request": ["{x} کی چھٹی کی درخواست","طلب إجازة من {x}","{x} 的休假申请","{x} का छुट्टी का अनुरोध","Solicitud de {x}"],
+    "A leave request": ["چھٹی کی درخواست","طلب إجازة","休假申请","छुट्टी का अनुरोध","Una solicitud de ausencia"],
+    "Check the dates, then send your answer.": ["تاریخیں دیکھیں، پھر اپنا جواب بھیجیں۔","تحقق من التواريخ، ثم أرسل ردك.","请核对日期，然后发送您的答复。","तारीखें देखें, फिर अपना जवाब भेजें।","Revisa las fechas y envía tu respuesta."],
+    "Your answer": ["آپ کا جواب","ردك","您的答复","आपका जवाब","Tu respuesta"],
+    "Choose an answer first": ["پہلے جواب منتخب کریں","اختر ردًا أولًا","请先选择答复","पहले जवाब चुनें","Elige primero una respuesta"],
+    "See it on the calendar": ["کیلنڈر پر دیکھیں","عرض على التقويم","在日历上查看","कैलेंडर पर देखें","Ver en el calendario"],
+    "Your own plan": ["آپ کا اپنا پلان","خطتك أنت","您自己的计划","आपका अपना प्लान","Tu propio plan"],
+    "Your own leave is kept separately. Opening this request does not change it.": ["آپ کی اپنی چھٹیاں الگ محفوظ ہیں۔ یہ درخواست کھولنے سے ان میں کوئی تبدیلی نہیں ہوتی۔","إجازاتك محفوظة بشكل منفصل، وفتح هذا الطلب لا يغيّرها.","您自己的休假是单独保存的，打开此申请不会更改它。","आपकी अपनी छुट्टियाँ अलग रखी गई हैं। यह अनुरोध खोलने से वे नहीं बदलतीं।","Tus ausencias se guardan aparte. Abrir esta solicitud no las cambia."],
+    "You have no upcoming leave marked.": ["آپ کی کوئی آنے والی چھٹی نشان زد نہیں۔","لا توجد لديك إجازات قادمة محددة.","您没有标记即将到来的休假。","आपकी कोई आने वाली छुट्टी चुनी हुई नहीं है।","No tienes ausencias próximas marcadas."],
+    "Open my plan": ["میرا پلان کھولیں","فتح خطتي","打开我的计划","मेरा प्लान खोलें","Abrir mi plan"],
+    "Is this your own plan from another phone?": ["کیا یہ کسی دوسرے فون سے آپ کا اپنا پلان ہے؟","هل هذه خطتك من هاتف آخر؟","这是您在另一部手机上的计划吗？","क्या यह दूसरे फ़ोन से आपका अपना प्लान है?","¿Es tu propio plan de otro teléfono?"],
+    "This replaces the plan on this device: {l}.": ["یہ اس ڈیوائس پر موجود پلان کی جگہ لے لے گا: {l}۔","سيحل هذا محل الخطة على هذا الجهاز: {l}.","这将替换此设备上的计划：{l}。","यह इस डिवाइस के प्लान की जगह ले लेगा: {l}।","Esto reemplaza el plan de este dispositivo: {l}."],
+    "Replace my plan": ["میرا پلان بدل دیں","استبدال خطتي","替换我的计划","मेरा प्लान बदलें","Reemplazar mi plan"],
+    "Back to the request": ["درخواست پر واپس جائیں","العودة إلى الطلب","返回申请","अनुरोध पर वापस जाएँ","Volver a la solicitud"],
+    "Your manager sees this name when they open your link.": ["آپ کا مینیجر لنک کھولنے پر یہ نام دیکھتا ہے۔","يرى مديرك هذا الاسم عند فتح رابطك.","主管打开您的链接时会看到这个姓名。","आपका लिंक खोलने पर मैनेजर को यह नाम दिखता है।","Tu responsable ve este nombre al abrir tu enlace."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1369,7 +1404,8 @@
   }
   var anchor = null, selKey = null, scope = 'break', view = 'home';
 
-  var sharedView = false, sharedName = '', joined = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
+  var answers = {}; // the manager's answer to each break, nothing is chosen for them
+  var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
   var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
   function save() {
     if (sharedView) return; pruneNotes(); // never overwrite the viewer's own saved plan while looking at a shared one
@@ -1991,6 +2027,17 @@
   }
   function offText(n) { return T('{d} off', { d: N(n, 'day') }); }
 
+  function chips(p) { // one tile per day of a break
+    return p.days.length > 40 ? '' : p.days.filter(function (x) { return x.inb; }).map(function (x) {
+      var cls = 'chip' + (x.st !== 'work' ? ' s-' + x.st : '') + (x.lt ? ' lt-' + x.lt : '') + (x.tent ? ' tent' : '');
+      var lab = x.st === 'leave' ? T(TYPE[x.lt].name) : (x.st === 'hol' ? (x.tent ? T('Tent.') : T('Holiday')) : T('Off'));
+      return '<div class="' + cls + '"><div class="w">' + WD[dow(x.d)] + '</div><div class="d">' + x.d.getDate() + '</div><div class="s">' + lab + '</div></div>';
+    }).join('');
+  }
+  function planLine(p) {
+    return T('{o}: {r} using {l}. Back at work {b}.', { o: offText(p.len), r: span(p.start, p.end), l: N(p.used, 'leave'), b: long(p.back) }) + (p.extra ? ' ' + T('Leave days that fall on holidays or weekends: {n}.', { n: p.extra }) : '');
+  }
+  function tentText(p) { return T('This break includes a tentative holiday ({x}). The date can move, so confirm before you book.', { x: p.tent.join(', ') }); }
   function renderSummary() {
     var list = allBreaks(), best = pickBreak(list);
     curPlan = best ? buildPlan(best) : null;
@@ -2014,17 +2061,13 @@
     var p = curPlan;
     $('stLen').textContent = p.len;
     $('stBack').textContent = short(p.back);
-    $('sumLine').textContent = T('{o}: {r} using {l}. Back at work {b}.', { o: offText(p.len), r: span(p.start, p.end), l: N(p.used, 'leave'), b: long(p.back) }) + (p.extra ? ' ' + T('Leave days that fall on holidays or weekends: {n}.', { n: p.extra }) : '');
+    $('sumLine').textContent = planLine(p);
     $('cbText').textContent = span(p.start, p.end) + ': ' + offText(p.len);
     $('cbGo').textContent = T('Review');
-    if (p.days.length <= 40) $('strip').innerHTML = p.days.filter(function (x) { return x.inb; }).map(function (x) {
-      var cls = 'chip' + (x.st !== 'work' ? ' s-' + x.st : '') + (x.lt ? ' lt-' + x.lt : '') + (x.tent ? ' tent' : '');
-      var lab = x.st === 'leave' ? T(TYPE[x.lt].name) : (x.st === 'hol' ? (x.tent ? T('Tent.') : T('Holiday')) : T('Off'));
-      return '<div class="' + cls + '"><div class="w">' + WD[dow(x.d)] + '</div><div class="d">' + x.d.getDate() + '</div><div class="s">' + lab + '</div></div>';
-    }).join('');
+    $('strip').innerHTML = chips(p);
     if (p.tent.length || p.over.length) {
       $('warn').textContent = (p.over.length ? T('Over your leave balance: {x}.', { x: p.over.join(', ') }) + ' ' : '') +
-        (p.tent.length ? T('This break includes a tentative holiday ({x}). The date can move, so confirm before you book.', { x: p.tent.join(', ') }) : '');
+        (p.tent.length ? tentText(p) : '');
       $('warn').hidden = false;
     }
   }
@@ -2215,9 +2258,13 @@
   }
 
   /* ---------- Pages ---------- */
-  var VIEWS = ['home', 'calendar', 'ideas', 'year', 'plan', 'settings', 'tracker', 'team'], sharedToken = '';
+  var VIEWS = ['home', 'calendar', 'ideas', 'year', 'plan', 'settings', 'tracker', 'team', 'request'], sharedToken = '';
   function hashFor(v) { return '#/' + v + (sharedView ? '&p=' + sharedToken + (fromTeam ? '&reply' : '') : ''); }
   function open(v) { if (location.hash !== hashFor(v)) location.hash = hashFor(v); showView(v); }
+  function leaveShared(v) { // back to your own plan. The Back button returns to the request
+    try { history.pushState(null, '', '#/' + v); } catch (e) { location.hash = '#/' + v; }
+    location.reload();
+  }
   function showView(v) {
     var changed = v !== view;
     view = v;
@@ -2236,7 +2283,8 @@
   }
   function viewFromHash() {
     var m = /^#\/([a-z]+)/.exec(location.hash || '');
-    return m && VIEWS.indexOf(m[1]) > -1 ? m[1] : (sharedView ? 'plan' : 'home');
+    if (sharedView) return m && m[1] === 'calendar' ? 'calendar' : 'request'; // someone else's leave has its own page, never "My plan"
+    return m && m[1] !== 'request' && VIEWS.indexOf(m[1]) > -1 ? m[1] : 'home';
   }
   function tokenInHash() { var m = /[#&]p=([A-Za-z0-9_-]+)/.exec(location.hash || ''); return m ? m[1] : ''; }
 
@@ -2259,6 +2307,7 @@
     return { added: added, stopped: false };
   }
   function onDayTap(k) {
+    if (sharedView) return;
     var d = parse(k), st = status(d);
     if (S.mode === 'holiday') {
       ensureYear(d.getFullYear());
@@ -2324,7 +2373,7 @@
 
   document.addEventListener('click', function (e) { // page links keep the shared plan in the address
     var a = e.target.closest && !e.defaultPrevented ? e.target.closest('a[href^="#/"]') : null;
-    if (a) { e.preventDefault(); open(a.getAttribute('href').slice(2)); }
+    if (a) { e.preventDefault(); var to = a.getAttribute('href').slice(2); if (sharedView) leaveShared(to); else open(to); }
   });
   window.addEventListener('hashchange', function () {
     var t = tokenInHash();
@@ -3012,7 +3061,7 @@
         try { history.replaceState(null, '', '#/team'); } catch (e) { location.hash = '#/team'; }
         return false;
       }
-      S.notes = {}; sharedName = txt(o.u, 60);
+      S.notes = {}; sharedName = txt(o.u, 60); ownLeaves = leaveSet;
       Object.keys(o.n && typeof o.n === 'object' ? o.n : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) S.notes[unKey(t)] = { t: txt(o.n[t], 300), s: '' }; });
       S.country = o.c; S.weekend = (o.w === 'sun' || o.w === 'fri-sat') ? o.w : 'sat-sun';
       S.offset = [-1, 0, 1, 2].indexOf(o.o) > -1 ? o.o : cur().offset;
@@ -3065,8 +3114,10 @@
       out(new Blob([icsDoc(list)], { type: 'text/calendar' }), '.ics', 'text/calendar', 'Calendar file');
     }
   }
+  $('plName').addEventListener('change', function () { S.name = txt(this.value.trim(), 60); save(); });
   $('bFmtLink').addEventListener('click', function () {
     var p = needPlan(); if (!p) return;
+    if (!S.name) { toast(T('Enter your name first')); $('plName').focus(); return; } // without it, the manager cannot tell who is asking
     shareLink(planUrl());
   });
   function shareLink(url) {
@@ -3085,14 +3136,30 @@
 
   /* ---------- Init ---------- */
   if (loadShared()) {
-    $('shareBar').hidden = false;
+    document.body.className += ' lk'; // someone else's leave: look, but do not change
+    $('rpU').value = S.name;
     $('shareKeep').addEventListener('click', function () {
-      sharedView = false; save();
-      S.setup = true; sharedToken = ''; save();
-      try { history.replaceState(null, '', hashFor(view)); } catch (e) { location.hash = hashFor(view); }
-      $('shareBar').hidden = true; renderAll(); toast(T('Saved as your plan'));
+      var n = Object.keys(ownLeaves).length, old = null, w = $('keepWarn');
+      if (n && w.hidden) { // first tap: say what will be lost
+        w.textContent = T('This replaces the plan on this device: {l}.', { l: N(n, 'leave day') }); w.hidden = false;
+        this.textContent = T('Replace my plan'); return;
+      }
+      try { old = localStorage.getItem(STORE); } catch (e) {}
+      sharedView = false; S.setup = true; sharedToken = ''; save();
+      document.body.className = document.body.className.replace(' lk', '');
+      open('plan');
+      if (old) toast(T('Saved as your plan'), T('Undo'), function () { try { localStorage.setItem(STORE, old); } catch (e) {} location.reload(); });
+      else toast(T('Saved as your plan'));
     });
-    $('shareClose').addEventListener('click', function () { try { history.replaceState(null, '', '#/home'); } catch (e) { location.hash = '#/home'; } location.reload(); });
+    $('ownGo').addEventListener('click', function () { leaveShared(Object.keys(ownLeaves).length ? 'plan' : 'home'); });
+    $('shareBack').addEventListener('click', function () { open('request'); });
+    $('shareClose').addEventListener('click', function () { leaveShared('home'); });
+    $('rqCal').addEventListener('click', function () { var b = asks()[0]; if (b) { S.year = b.start.getFullYear(); S.month = b.start.getMonth(); } open('calendar'); });
+    $('rpBreaks').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-a]') : null; if (!b) return;
+      var i = b.getAttribute('data-i'), a = b.getAttribute('data-a');
+      answers[i] = a; renderRequest(); $('rpBreaks').querySelector('[data-i="' + i + '"][data-a="' + a + '"]').focus();
+    });
   }
   /* Fixed text in the page: remember the English original of each piece, so it can be shown in any language */
   var STATIC = [];
@@ -3118,7 +3185,7 @@
     $('verApk').hidden = !APP; // shell 1 is APK 1.0, shell 2 is APK 1.1, and so on
     if (APP) $('verApk').textContent = T('Android app (APK): version {v}', { v: '1.' + ((APP.shell ? APP.shell() : 1) - 1) }); $('updSt').textContent = '';
     if (newVer) { $('updMsg').textContent = T('Version {v} is ready.', { v: newVer }); $('updGo').textContent = T(LIVE ? 'Update now' : 'Get the new version'); }
-    if (sharedView) $('shareTxt').textContent = T('Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.', { c: CN(S.country), l: N(Object.keys(leaveSet).length, 'leave day') });
+    if (sharedView) $('shareTxt').textContent = rqName();
     $('wType').innerHTML = $('sugType').innerHTML;
     $('selExp').innerHTML = opts([[0, T('No expiry date')]].concat(MON3.map(function (m, i) { return [i + 1, short(new Date(2027, i + 1, 0, 12))]; })));
     buildSelects(); applyCountryText(); buildBalances(); buildTypeBar();
@@ -3197,6 +3264,31 @@
     });
     S.notes = keep;
   }
+  function rqName() { return sharedName ? T("{x}'s leave request", { x: sharedName }) : T('A leave request'); }
+  function asks() { // the breaks that need an answer: not the ones that are over, unless there is nothing else
+    var all = allBreaks(), now = all.filter(function (b) { return daysTo(b.end) >= 0; }); return now.length ? now : all;
+  }
+  function renderRequest() {
+    $('shareBar').hidden = view === 'request';
+    $('rqTitle').textContent = rqName();
+    var bs = asks(), today = key(new Date());
+    $('replyCard').hidden = !bs.length; $('rpTeam').hidden = !sharedName || fromTeam;
+    $('rpBreaks').innerHTML = bs.map(function (b, i) {
+      var p = buildPlan(b), t = metaOf(b).t;
+      function stat(k, v) { return '<div class="stat"><div class="k">' + T(k) + '</div><div class="v">' + v + '</div></div>'; }
+      return '<div class="rq"><b>' + span(b.start, b.end) + ' (' + b.end.getFullYear() + ')</b>' +
+        '<div class="stats">' + stat('Leaves used', p.used) + stat('Days off', p.len) + stat('Back at work', short(p.back)) + '</div>' +
+        (p.extra ? '<p class="line">' + T('Leave days that fall on holidays or weekends: {n}.', { n: p.extra }) + '</p>' : '') + '<div class="strip">' + chips(p) + '</div>' +
+        (t ? '<p class="quote">' + T('Reason') + ': ' + esc(t) + '</p>' : '') + (p.tent.length ? '<p class="warn">' + esc(tentText(p)) + '</p>' : '') +
+        '<p class="f" style="margin:16px 0 0;font-size:14px;font-weight:700">' + T('Your answer') + '</p><div class="ans" role="radiogroup" aria-label="' + T('Your answer') + ': ' + span(b.start, b.end) + '">' + ['ok', 'talk', 'no'].map(function (a) {
+          return '<button type="button" role="radio" aria-checked="' + (answers[i] === a) + '" data-i="' + i + '" data-a="' + a + '">' + T(SNAME[a]) + '</button>';
+        }).join('') + '</div></div>';
+    }).join('');
+    var own = stretches({ l: ownLeaves }).filter(function (x) { return x.b >= today; }).slice(0, 5);
+    $('ownList').innerHTML = own.length ? own.map(function (x) {
+      return '<div class="tk"><small class="tl"><i style="background:var(--c-' + x.t + ')"></i>' + (x.a === x.b ? short(parse(x.a)) : span(parse(x.a), parse(x.b))) + ' · ' + N(x.n, 'leave') + ' · ' + T(TYPE[x.t].name) + '</small></div>';
+    }).join('') : '<p class="none">' + T('You have no upcoming leave marked.') + '</p>';
+  }
   function statusOpts(ids) { return opts(ids.map(function (i) { return [i, T(SNAME[i])]; })); }
   function lost(t, y) { var p = partsOf(t, y, usedByYear(t)); return Math.max(0, p.own + p.carried - Math.min(Math.max(0, p.own), S.carry[t])); }
   function due() { // carried days that expire: [{ d: date, t: text }]
@@ -3272,17 +3364,10 @@
       if (document.activeElement !== $('askName')) $('askName').value = S.name;
     }
     var m = curPlan ? metaOf(curPlan) : null;
-    $('noteBox').hidden = !m || sharedView;
+    $('noteBox').hidden = !m;
+    if (document.activeElement !== $('plName')) $('plName').value = S.name;
     if (m && document.activeElement !== $('noteIn')) $('noteIn').value = m.t;
-    $('noteOut').hidden = !(sharedView && m && m.t);
-    if (sharedView && m) $('noteOut').textContent = T('Reason') + ': ' + m.t;
-    $('replyCard').hidden = !sharedView || !curPlan; $('rpTeam').hidden = !sharedName || fromTeam;
-    if (sharedView) {
-      if (!$('rpBreaks').children.length) $('rpBreaks').innerHTML = allBreaks().map(function (b, i) {
-        return '<div class="tk"><b>' + span(b.start, b.end) + '</b><small>' + offText(b.len) + ' · ' + N(b.used, 'leave') + (metaOf(b).t ? ' · ' + esc(metaOf(b).t) : '') + '</small><select data-i="' + i + '" aria-label="' + T('Reply to this plan') + '">' + statusOpts(['ok', 'talk', 'no']) + '</select></div>';
-      }).join('');
-      return;
-    }
+    if (sharedView) { renderRequest(); return; }
     if (view !== 'tracker') return;
     var bs = allBreaks();
     $('tkList').innerHTML = bs.length ? bs.map(function (b, i) {
@@ -3344,9 +3429,10 @@
   function unpack(t) { try { var o = JSON.parse(b64d(t)); return o && o.v === 1 ? o : null; } catch (e) { return null; } }
   function day6(k) { return k.replace(/-/g, '').slice(2); }
   $('rpGo').addEventListener('click', function () {
-    var bs = allBreaks(), o = { v: 1, u: txt($('rpU').value.trim(), 60), n: txt($('rpN').value.trim(), 500), b: [] };
+    var bs = asks(), o = { v: 1, u: txt($('rpU').value.trim(), 60), n: txt($('rpN').value.trim(), 500), b: [] };
+    bs.forEach(function (b, i) { if (answers[i]) o.b.push([daysIn(b).map(day6), STATUS.indexOf(answers[i])]); });
+    if (!o.b.length) { toast(T('Choose an answer first')); $('rpBreaks').querySelector('[data-a]').focus(); return; }
     if (!o.u) { toast(T('Enter your name first')); $('rpU').focus(); return; }
-    Array.prototype.forEach.call($('rpBreaks').querySelectorAll('select'), function (x) { o.b.push([daysIn(bs[+x.getAttribute('data-i')]).map(day6), STATUS.indexOf(x.value)]); });
     shareLink(base() + '#r=' + b64e(JSON.stringify(o)));
   });
   function addReply(text) { // returns the number of breaks the reply was for, or -1 if there is no reply in the text

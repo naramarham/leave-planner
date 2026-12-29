@@ -17,7 +17,6 @@
   "Apply": "Appliquer",
   "Review": "Vérifier",
   "Keep as mine": "Garder ce plan",
-  "Viewing a shared plan: {c}, {l}. Your own saved plan is untouched.": "Vous consultez un plan partagé : {c}, {l}. Votre propre plan reste inchangé.",
   "Saved as your plan": "Enregistré comme votre plan",
   "Quick setup": "Configuration rapide",
   "You can change all of this later in Settings, and set a different number for each year.": "Vous pourrez tout modifier plus tard dans les Paramètres et choisir un nombre différent pour chaque année.",
@@ -439,7 +438,22 @@
   "Open your browser menu, then choose Install app or Add to Home screen.": "Ouvrez le menu du navigateur, puis choisissez Installer l’application ou Ajouter à l’écran d’accueil.",
   "If your phone does not allow APK files, install the website this way instead. It has the same features, except notifications.": "Si votre téléphone n’autorise pas les fichiers APK, installez le site de cette façon. Il a les mêmes fonctions, sauf les notifications.",
   "Your phone shows a notification at {t}, unless you have already applied.": "Votre téléphone affiche une notification à {t}, sauf si vous avez déjà fait la demande.",
-  "At this time": "À cette heure"
+  "At this time": "À cette heure",
+  "{x}'s leave request": "Demande de congé : {x}",
+  "A leave request": "Une demande de congé",
+  "Check the dates, then send your answer.": "Vérifiez les dates, puis envoyez votre réponse.",
+  "Your answer": "Votre réponse",
+  "Choose an answer first": "Choisissez d’abord une réponse",
+  "See it on the calendar": "Voir dans le calendrier",
+  "Your own plan": "Votre propre plan",
+  "Your own leave is kept separately. Opening this request does not change it.": "Vos congés sont enregistrés à part. Ouvrir cette demande ne les modifie pas.",
+  "You have no upcoming leave marked.": "Vous n’avez aucun congé à venir.",
+  "Open my plan": "Ouvrir mon plan",
+  "Is this your own plan from another phone?": "Est-ce votre propre plan, venant d’un autre téléphone ?",
+  "This replaces the plan on this device: {l}.": "Ceci remplace le plan de cet appareil : {l}.",
+  "Replace my plan": "Remplacer mon plan",
+  "Back to the request": "Retour à la demande",
+  "Your manager sees this name when they open your link.": "Votre responsable voit ce nom en ouvrant votre lien."
  },
  "units": {
   "day": {
