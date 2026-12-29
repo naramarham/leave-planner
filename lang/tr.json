@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "Yöneticiler bağlantınızı açınca net bir izin talebi sayfası görür",
   "\"This break\" sends only that break, not your whole plan": "“Bu dönem” yalnızca o dönemi gönderir, tüm planınızı değil",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "Ekip sayfası eklediğiniz herkesi tutar, bir güne dokununca kimin izinli olduğu görünür",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Sizi bir an bile şaşırtan her şeyi ekran görüntüsü ve telefon modelinizle bana gönderin. Hepsini toplayıp birlikte düzelteceğim."
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Sizi bir an bile şaşırtan her şeyi ekran görüntüsü ve telefon modelinizle bana gönderin. Hepsini toplayıp birlikte düzelteceğim.",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "İndirme başladı. Tarayıcının indirilenler bölümünden leave-planner.apk dosyasını açın, sonra Yükle’ye dokunun.",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Tarayıcı dosya hakkında uyarırsa Sakla veya Yine de indir’i seçin. Play Store dışındaki her uygulamada bu uyarı çıkar.",
+  "Nothing happened? Try another way": "Bir şey olmadı mı? Başka yol deneyin",
+  "Get it from GitHub": "GitHub’dan alın",
+  "That did not work. Check your connection, or get it from GitHub.": "Olmadı. Bağlantınızı kontrol edin veya GitHub’dan alın."
  },
  "units": {
   "day": "{n} gün",

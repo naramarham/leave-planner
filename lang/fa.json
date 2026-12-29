@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "مدیر با باز کردن پیوند شما صفحهٔ روشنی از درخواست مرخصی می‌بیند",
   "\"This break\" sends only that break, not your whole plan": "«این تعطیلات» فقط همان را می‌فرستد، نه کل برنامهٔ شما را",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "صفحهٔ تیم همهٔ افرادی را که اضافه می‌کنید نگه می‌دارد و زدن روی یک روز نشان می‌دهد چه کسی نیست",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "هر چیزی که حتی لحظه‌ای شما را گیج کرد، با عکس صفحه و مدل گوشی برایم بفرستید. همه را جمع می‌کنم و یک‌جا درست می‌کنم."
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "هر چیزی که حتی لحظه‌ای شما را گیج کرد، با عکس صفحه و مدل گوشی برایم بفرستید. همه را جمع می‌کنم و یک‌جا درست می‌کنم.",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "دانلود شروع شد. leave-planner.apk را از دانلودهای مرورگر باز کنید و روی نصب بزنید.",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "اگر مرورگر دربارهٔ فایل هشدار داد، نگه داشتن یا دانلود در هر حال را انتخاب کنید. این هشدار برای هر برنامه‌ای بیرون از Play Store می‌آید.",
+  "Nothing happened? Try another way": "اتفاقی نیفتاد؟ راه دیگری را امتحان کنید",
+  "Get it from GitHub": "دریافت از GitHub",
+  "That did not work. Check your connection, or get it from GitHub.": "نشد. اتصال خود را بررسی کنید یا از GitHub بگیرید."
  },
  "units": {
   "day": "{n} روز",

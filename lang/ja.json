@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "管理者がリンクを開くと、わかりやすい休暇申請ページが表示されます",
   "\"This break\" sends only that break, not your whole plan": "「この連休」はその連休だけを送り、計画全体は送りません",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "チームページには追加した全員が残り、日付をタップすると休む人がわかります",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "少しでも迷ったところがあれば、スクリーンショットとスマホの機種名を添えてお送りください。まとめて修正します。"
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "少しでも迷ったところがあれば、スクリーンショットとスマホの機種名を添えてお送りください。まとめて修正します。",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "ダウンロードを開始しました。ブラウザのダウンロードからleave-planner.apkを開き、インストールをタップしてください。",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "ファイルについて警告が出たら、「保存」または「ダウンロードを続行」を選んでください。Playストア以外のアプリでは必ず表示されます。",
+  "Nothing happened? Try another way": "何も起きない場合は別の方法を試す",
+  "Get it from GitHub": "GitHubから入手",
+  "That did not work. Check your connection, or get it from GitHub.": "うまくいきませんでした。接続を確認するか、GitHubから入手してください。"
  },
  "units": {
   "day": "{n}日",

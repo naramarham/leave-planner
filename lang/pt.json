@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "Gestores veem uma página clara do pedido de folga ao abrir seu link",
   "\"This break\" sends only that break, not your whole plan": "“Este descanso” envia só aquele descanso, não todo o seu plano",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "A página Equipe mantém todos que você adiciona, e tocar em um dia mostra quem está ausente",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Enviem qualquer coisa que tenha confundido vocês, mesmo por um instante, com uma captura de tela e o modelo do celular. Vou reunir tudo e corrigir de uma vez."
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Enviem qualquer coisa que tenha confundido vocês, mesmo por um instante, com uma captura de tela e o modelo do celular. Vou reunir tudo e corrigir de uma vez.",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "Download iniciado. Abra leave-planner.apk nos downloads do navegador e toque em Instalar.",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Se o navegador alertar sobre o arquivo, escolha Manter ou Baixar mesmo assim. O alerta aparece para todo app de fora da Play Store.",
+  "Nothing happened? Try another way": "Nada aconteceu? Tente de outra forma",
+  "Get it from GitHub": "Baixar pelo GitHub",
+  "That did not work. Check your connection, or get it from GitHub.": "Não funcionou. Verifique sua conexão ou baixe pelo GitHub."
  },
  "units": {
   "day": {

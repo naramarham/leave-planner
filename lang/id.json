@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "Manajer melihat halaman permintaan cuti yang jelas saat membuka tautan Anda",
   "\"This break\" sends only that break, not your whole plan": "“Libur ini” hanya mengirim libur itu, bukan seluruh rencana Anda",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "Halaman Tim menyimpan semua orang yang Anda tambahkan, dan mengetuk tanggal menunjukkan siapa yang cuti",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Kirimkan apa pun yang membuat Anda bingung, walau sebentar, dengan tangkapan layar dan model ponsel. Saya akan mengumpulkan semuanya dan memperbaikinya sekaligus."
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Kirimkan apa pun yang membuat Anda bingung, walau sebentar, dengan tangkapan layar dan model ponsel. Saya akan mengumpulkan semuanya dan memperbaikinya sekaligus.",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "Unduhan dimulai. Buka leave-planner.apk dari unduhan browser, lalu ketuk Instal.",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Jika browser memperingatkan tentang file ini, pilih Simpan atau Tetap unduh. Peringatan ini muncul untuk semua aplikasi di luar Play Store.",
+  "Nothing happened? Try another way": "Tidak terjadi apa-apa? Coba cara lain",
+  "Get it from GitHub": "Ambil dari GitHub",
+  "That did not work. Check your connection, or get it from GitHub.": "Tidak berhasil. Periksa koneksi Anda, atau ambil dari GitHub."
  },
  "units": {
   "day": "{n} hari",

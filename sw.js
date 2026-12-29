@@ -1,6 +1,6 @@
 /* Offline support: always try the network first, so updates show up straight away,
    and fall back to the saved copy when there is no connection. */
-var CACHE = 'leave-planner-v2';
+var CACHE = 'leave-planner-v3';
 var FILES = ['./', './index.html', './manifest.webmanifest', './assets/favicon.svg', './assets/icon-192.png', './assets/icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
@@ -12,6 +12,7 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (new URL(e.request.url).pathname.indexOf('/download/') > -1) return; // the APK: leave downloads to the browser, they can stall when they pass through here
   if (e.request.mode !== 'navigate' && e.request.cache === 'reload') return; // the update check needs a real answer, not the saved copy
   e.respondWith(fetch(e.request).then(function (r) {
     if (r.ok) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }

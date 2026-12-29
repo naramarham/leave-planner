@@ -704,7 +704,13 @@
       <p class="hint" id="updSt" role="status"></p>
       <div class="links">
         <a id="ghLink" target="_blank" rel="noopener">View this project on GitHub</a>
-        <a id="apkLink" target="_blank" rel="noopener">Download the Android app (APK)</a>
+        <a id="apkLink">Download the Android app (APK)</a>
+      </div>
+      <div id="apkHelp" role="status" hidden>
+        <p class="note" id="apkMsg" style="font-weight:700"></p>
+        <p class="hint">If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.</p>
+        <div class="actions"><button class="btn" id="apkAlt" style="height:auto;min-height:38px;padding-top:8px;padding-bottom:8px;white-space:normal">Nothing happened? Try another way</button></div>
+        <p class="hint"><a id="apkGh" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Get it from GitHub</a></p>
       </div>
     </div>
   </section>
@@ -740,11 +746,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.11.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.12.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 15, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 16, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1146,6 +1152,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "\"This break\" sends only that break, not your whole plan": ["«یہ چھٹی» صرف وہی چھٹی بھیجتا ہے، پورا پلان نہیں","خيار «هذه الفترة» يرسل تلك الفترة فقط، وليس خطتك كاملة","“本次休假”只发送该次休假，而不是整个计划","«यह छुट्टी» केवल वही छुट्टी भेजता है, पूरा प्लान नहीं","«Este descanso» envía solo ese descanso, no todo tu plan"],
     "The Team page keeps everyone you add, and tapping a day shows who is away": ["ٹیم کے صفحے پر شامل کیے گئے سب لوگ رہتے ہیں، اور دن پر ٹیپ کرنے سے پتا چلتا ہے کہ کون چھٹی پر ہے","تحتفظ صفحة الفريق بكل من تضيفه، والضغط على يوم يعرض الغائبين","团队页面会保留您添加的每个人，点按日期可查看谁在休假","टीम पेज पर जोड़े गए सभी लोग बने रहते हैं, और दिन पर टैप करने से पता चलता है कि कौन छुट्टी पर है","La página Equipo conserva a todas las personas que añades, y al tocar un día se ve quién está ausente"],
     "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": ["جو بات بھی آپ کو ایک لمحے کے لیے الجھائے، مجھے اسکرین شاٹ اور فون کے ماڈل کے ساتھ بھیجیں۔ میں سب جمع کر کے ایک ساتھ ٹھیک کروں گا۔","أرسلوا لي أي شيء أربككم ولو للحظة، مع لقطة شاشة وطراز الهاتف. سأجمع كل شيء وأصلحه معًا.","如果有任何让您困惑的地方，哪怕只是一瞬间，请连同截图和手机型号发给我。我会汇总后一起修复。","जो भी बात आपको एक पल के लिए भी उलझाए, उसे स्क्रीनशॉट और फ़ोन के मॉडल के साथ मुझे भेजें। मैं सब इकट्ठा करके एक साथ ठीक करूँगा।","Enviadme cualquier cosa que os haya confundido, aunque fuera un momento, con una captura y el modelo del teléfono. Lo reuniré todo y lo arreglaré de una vez."],
+    "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": ["ڈاؤن لوڈ شروع ہو گیا۔ براؤزر کے ڈاؤن لوڈز سے leave-planner.apk کھولیں، پھر انسٹال پر ٹیپ کریں۔","بدأ التنزيل. افتح leave-planner.apk من تنزيلات المتصفح، ثم اضغط على تثبيت.","下载已开始。请在浏览器的下载列表中打开 leave-planner.apk，然后点按“安装”。","डाउनलोड शुरू हो गया। ब्राउज़र के डाउनलोड से leave-planner.apk खोलें, फिर इंस्टॉल पर टैप करें।","Descarga iniciada. Abre leave-planner.apk desde las descargas del navegador y toca Instalar."],
+    "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": ["اگر براؤزر فائل کے بارے میں خبردار کرے تو Keep یا Download anyway چنیں۔ پلے اسٹور سے باہر کی ہر ایپ پر یہ انتباہ آتا ہے۔","إذا حذّرك المتصفح من الملف، فاختر الاحتفاظ به أو التنزيل على أي حال. يظهر التحذير لكل تطبيق من خارج متجر Play.","如果浏览器提示文件有风险，请选择“保留”或“仍要下载”。所有非 Play 商店的应用都会出现此提示。","अगर ब्राउज़र फ़ाइल के बारे में चेतावनी दे, तो Keep या Download anyway चुनें। Play Store से बाहर के हर ऐप पर यह चेतावनी आती है।","Si el navegador avisa sobre el archivo, elige Conservar o Descargar de todos modos. Avisa con cualquier app de fuera de Play Store."],
+    "Nothing happened? Try another way": ["کچھ نہیں ہوا؟ دوسرا طریقہ آزمائیں","لم يحدث شيء؟ جرّب طريقة أخرى","没有反应？试试其他方式","कुछ नहीं हुआ? दूसरा तरीका आज़माएँ","¿No pasó nada? Prueba de otra forma"],
+    "Get it from GitHub": ["GitHub سے حاصل کریں","الحصول عليه من GitHub","从 GitHub 获取","GitHub से लें","Obtenerla en GitHub"],
+    "That did not work. Check your connection, or get it from GitHub.": ["یہ طریقہ نہیں چلا۔ اپنا انٹرنیٹ دیکھیں، یا GitHub سے حاصل کریں۔","لم ينجح ذلك. تحقق من اتصالك، أو احصل عليه من GitHub.","未能成功。请检查网络连接，或从 GitHub 获取。","यह तरीका नहीं चला। अपना कनेक्शन जाँचें, या GitHub से लें।","No funcionó. Revisa tu conexión u obtenla en GitHub."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -2587,13 +2598,20 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     updateReportLink();
   }
   var REPO = 'naramarham/leave-planner'; // set this to your GitHub "owner/repo" to show the report link
-  function apkUrl() { return 'https://github.com/' + REPO + '/raw/main/download/leave-planner.apk'; }
+  /* The APK comes from this site, as a normal download in the same tab. It used to open in a new tab that went through two
+     GitHub addresses, and in some browsers (Edge, installed web apps) that tab stayed empty for ever. */
+  var APKFILE = 'leave-planner.apk';
+  function apkFile() { return (LIVE ? SITE : new URL('.', location.href).href) + 'download/' + APKFILE; }
+  function apkPage() { return SITE.replace(/\/$/, '') + '#/settings&get'; } // for use inside the Android app: without the last slash the app hands it to the browser
   function updateReportLink() {
     var ok = REPO.indexOf('YOUR-USERNAME') < 0;
     $('reportP').hidden = !ok;
-    $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || (IN_APK && !(APP && !(APP.shell && APP.shell() >= SHELL))); // inside the app: only when a newer APK exists
+    $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || IOS || (IN_APK && !(APP && !(APP.shell && APP.shell() >= SHELL))); // inside the app: only when a newer APK exists
     if (!ok) return;
-    $('ghLink').href = 'https://github.com/' + REPO; $('apkLink').href = apkUrl();
+    $('ghLink').href = 'https://github.com/' + REPO; 
+    var web = !IN_APK && !APP && /^https?:$/.test(location.protocol), l = $('apkLink');
+    if (web) { l.href = apkFile(); l.setAttribute('download', APKFILE); l.removeAttribute('target'); } else { l.href = apkPage(); l.target = '_blank'; l.rel = 'noopener'; }
+    $('apkGh').href = 'https://github.com/' + REPO + '/blob/main/download/' + APKFILE;
     var body = 'Country: ' + cur().name + '\nYear viewed: ' + S.year + '\nDate(s) affected: \nWhat is wrong (wrong date, missing, should not be a holiday): \nOfficial source link (please): \n';
     $('reportLink').href = 'https://github.com/' + REPO + '/issues/new?labels=holiday-data&title=' + encodeURIComponent('Holiday data: ' + cur().name + ' ' + S.year) + '&body=' + encodeURIComponent(body);
   }
@@ -3248,6 +3266,21 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     applyTheme(); save();
   });
 
+  function apkSay(t) { $('apkMsg').textContent = T(t); $('apkHelp').hidden = false; }
+  $('apkLink').addEventListener('click', function () { if (this.hasAttribute('download')) apkSay("Download started. Open leave-planner.apk from your browser's downloads, then tap Install."); });
+  $('apkAlt').addEventListener('click', function () { // the page fetches the file itself and hands it over complete
+    var b = this; b.disabled = true;
+    fetch(apkFile(), { cache: 'reload' }).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (d) {
+      var h = new Uint8Array(d); if (h.length < 10000 || h[0] !== 80 || h[1] !== 75) throw 0; // not an APK, for example a sign-in page of a public Wi-Fi
+      var a = document.createElement('a'), u = URL.createObjectURL(new Blob([d], { type: 'application/vnd.android.package-archive' }));
+      a.href = u; a.download = APKFILE; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      b.disabled = false; apkSay("Download started. Open leave-planner.apk from your browser's downloads, then tap Install.");
+    }).catch(function () { b.disabled = false; apkSay('That did not work. Check your connection, or get it from GitHub.'); });
+  });
+  function showApk() { if (/&get\b/.test(location.hash) && view === 'settings') setTimeout(function () { $('appVer').scrollIntoView({ block: 'center' }); $('apkLink').focus(); }, 80); }
+  window.addEventListener('hashchange', showApk);
+
   /* ---------- News ----------
      Shown once to people who already use the app. To announce something new, change NEWS and the text below. */
   var NEWS = '1.11.0', NEWSKEY = 'leavePlannerNews', byLink = /[#&][pqr]=/.test(location.hash);
@@ -3758,7 +3791,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     if (!APP && !IN_APK && /Android/.test(navigator.userAgent) && (q.length || n < 1)) {
       var tk = q.length ? 'q=' + q[0] : 'r=' + r[0];
       toast(T(q.length ? 'Do you use the Android app?' : (n < 0 ? 'There is no reply in that text' : 'That reply is for dates you have changed or removed')), T('Open in the app'), function () {
-        location.href = 'intent://open/#' + tk + '#Intent;scheme=leaveplanner;package=com.naramarham.leaveplanner;S.browser_fallback_url=' + encodeURIComponent(apkUrl()) + ';end';
+        location.href = 'intent://open/#' + tk + '#Intent;scheme=leaveplanner;package=com.naramarham.leaveplanner;S.browser_fallback_url=' + encodeURIComponent(SITE + '#/settings&get') + ';end';
       });
     }
   }
@@ -3799,12 +3832,13 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   $('bUpd').addEventListener('click', function () { checkUpdate(true); });
   $('updLater').addEventListener('click', function () { $('updBar').hidden = true; });
   $('updGo').addEventListener('click', function () {
-    if (!LIVE) { window.open(apkUrl(), '_blank', 'noopener'); return; }
+    if (!LIVE) { window.open(apkPage(), '_blank', 'noopener'); return; }
     var b = this; b.disabled = true;
     latest().then(function () { location.reload(); }).catch(function () { b.disabled = false; toast(T('Could not check for updates. Check your connection and try again.')); });
   });
   if (!LIVE && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) checkUpdate(false);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && Date.now() - updAt > 36e5) checkUpdate(false); });
+  showApk();
   news();
   if (!hijriOK) toast(T('Islamic holidays unavailable in this browser. Add them in Holiday mode.'));
 })();

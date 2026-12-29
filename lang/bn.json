@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "আপনার লিংক খুললে ম্যানেজার ছুটির অনুরোধের পরিষ্কার একটি পাতা দেখেন",
   "\"This break\" sends only that break, not your whole plan": "“এই ছুটি” শুধু সেই ছুটিটি পাঠায়, পুরো পরিকল্পনা নয়",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "দল পাতায় যোগ করা সবাই থাকেন, আর দিনে ট্যাপ করলে কে ছুটিতে আছেন দেখা যায়",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "কোনো কিছু এক মুহূর্তের জন্যও বিভ্রান্ত করলে স্ক্রিনশট ও ফোনের মডেলসহ আমাকে পাঠান। সব একসঙ্গে করে ঠিক করব।"
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "কোনো কিছু এক মুহূর্তের জন্যও বিভ্রান্ত করলে স্ক্রিনশট ও ফোনের মডেলসহ আমাকে পাঠান। সব একসঙ্গে করে ঠিক করব।",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "ডাউনলোড শুরু হয়েছে। ব্রাউজারের ডাউনলোড থেকে leave-planner.apk খুলুন, তারপর ইনস্টল ট্যাপ করুন।",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "ব্রাউজার ফাইলটি নিয়ে সতর্ক করলে Keep বা Download anyway বেছে নিন। Play Store-এর বাইরের সব অ্যাপেই এই সতর্কতা আসে।",
+  "Nothing happened? Try another way": "কিছু হয়নি? অন্যভাবে চেষ্টা করুন",
+  "Get it from GitHub": "GitHub থেকে নিন",
+  "That did not work. Check your connection, or get it from GitHub.": "কাজ হয়নি। সংযোগ দেখুন, বা GitHub থেকে নিন।"
  },
  "units": {
   "day": "{n} দিন",

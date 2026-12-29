@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.0
+
+- **Fixed: the APK download could stay stuck on an empty page**, for example in Microsoft Edge or in the installed web app. The file now comes straight from the website as a normal download, without a new tab
+- If nothing happens, Settings offers a second way to download it, and a link to GitHub
+
 ## 1.11.0
 
 - **Links are tied to the phone they come from.** Each phone or browser signs its links with its own secret key. Nobody can change somebody else's link, or replace their leave on the Team page by using their name

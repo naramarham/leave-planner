@@ -476,7 +476,12 @@
   "Managers see a clear leave request page when they open your link": "Открыв вашу ссылку, руководитель видит понятную страницу с запросом на отпуск",
   "\"This break\" sends only that break, not your whole plan": "«Этот период» отправляет только этот период, а не весь план",
   "The Team page keeps everyone you add, and tapping a day shows who is away": "На странице «Команда» остаются все добавленные люди, а нажатие на день показывает, кто отсутствует",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Присылайте всё, что вас хоть на миг запутало, со снимком экрана и моделью телефона. Я соберу всё и исправлю вместе."
+  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Присылайте всё, что вас хоть на миг запутало, со снимком экрана и моделью телефона. Я соберу всё и исправлю вместе.",
+  "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "Загрузка началась. Откройте leave-planner.apk в загрузках браузера и нажмите «Установить».",
+  "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Если браузер предупреждает о файле, выберите «Сохранить» или «Всё равно скачать». Так бывает со всеми приложениями не из Play Маркета.",
+  "Nothing happened? Try another way": "Ничего не произошло? Другой способ",
+  "Get it from GitHub": "Скачать с GitHub",
+  "That did not work. Check your connection, or get it from GitHub.": "Не получилось. Проверьте подключение или скачайте с GitHub."
  },
  "units": {
   "day": {
