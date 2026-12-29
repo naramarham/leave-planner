@@ -156,8 +156,6 @@
   "Download as": "যেভাবে ডাউনলোড করবেন",
   "Link": "লিংক",
   "Calendar file": "ক্যালেন্ডার ফাইল",
-  "Sends all 12 months of {y}.": "{y} সালের 12 মাসের পুরোটাই পাঠানো হবে।",
-  "Sends only the break shown here. A link always opens your whole plan.": "শুধু এখানে দেখানো ছুটিটি পাঠানো হবে। লিংক খুললে সব সময় আপনার পুরো প্ল্যান দেখা যাবে।",
   "Text copied": "টেক্সট কপি হয়েছে",
   "Link copied": "লিংক কপি হয়েছে",
   "Saved to your downloads": "ডাউনলোডস ফোল্ডারে সেভ হয়েছে",
@@ -388,7 +386,6 @@
   "Share request": "অনুরোধ শেয়ার করুন",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "এই লিংক ইমেইলে বা আপনার গ্রুপে পাঠান। প্রত্যেকে নিজের দিন চিহ্নিত করে আপনাকে একটি লিংক ফেরত পাঠাবেন।",
   "Add team dates": "দলের তারিখ যোগ করুন",
-  "Paste one or more links your team sent back": "দলের পাঠানো এক বা একাধিক লিংক এখানে পেস্ট করুন",
   "Team dates stay on this device. Nothing is sent to a server.": "দলের তারিখ এই ডিভাইসেই থাকে। কোনো সার্ভারে কিছু পাঠানো হয় না।",
   "Last day to use carried days": "জের টানা ছুটি ব্যবহারের শেষ দিন",
   "Open in the app": "অ্যাপে খুলুন",
@@ -456,7 +453,15 @@
   "Add people from links": "লিংক থেকে মানুষ যোগ করুন",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "একসঙ্গে কয়েকটি মেসেজ পেস্ট করতে পারেন। নতুন মানুষ যোগ হয়, দল থেকে কেউ বাদ যায় না।",
   "See your team": "আপনার দল দেখুন",
-  "{x} was already in your team. Their dates are updated.": "{x} আগে থেকেই আপনার দলে আছেন। তারিখগুলো আপডেট হয়েছে।"
+  "{x} was already in your team. Their dates are updated.": "{x} আগে থেকেই আপনার দলে আছেন। তারিখগুলো আপডেট হয়েছে।",
+  "Sends only the break shown here.": "শুধু এখানে দেখানো ছুটিটি পাঠায়।",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "{y} সালের ১২ মাসই পাঠায়। লিংক আপনার পুরো পরিকল্পনা খোলে।",
+  "Tap a day to see who is away.": "কে ছুটিতে আছেন দেখতে একটি দিনে ট্যাপ করুন।",
+  "Nobody is away on {d}.": "{d} তারিখে কেউ ছুটিতে নেই।",
+  "People found: {n} ({x})": "পাওয়া গেছে: {n} জন ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "যে লিংক পড়া যায়নি: {n}। আবার পাঠাতে বলুন।",
+  "Links without a name: {n}. Ask the sender to add their name.": "নাম ছাড়া লিংক: {n}। প্রেরককে নাম যোগ করতে বলুন।",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "সব লিংক এখানে পেস্ট করুন। কমা, স্পেস বা নতুন লাইন, সবই চলবে।"
  },
  "units": {
   "day": "{n} দিন",

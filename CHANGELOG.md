@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0
+
+- **"This break" links hold only that break**, so a manager is not asked about leave you have not sent yet. "Full year" still sends the whole plan
+- **Tap a day on the Team calendar** to see who is away, with the type of leave and its status
+- **Pasted links are checked at once:** the Team page shows who was found, says when a link is broken or has no name, and separates links that were pasted without a gap
+- After adding people, the Team calendar goes to the month of their leave
+
 ## 1.9.0
 
 - **Team keeps everyone.** With the app open in several tabs, an older tab could save over a person added in a newer one, so only the latest showed. Tabs now combine their changes. This also protects leave, balances and settings

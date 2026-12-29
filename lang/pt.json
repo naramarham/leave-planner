@@ -156,8 +156,6 @@
   "Download as": "Baixar como",
   "Link": "Link",
   "Calendar file": "Arquivo de calendário",
-  "Sends all 12 months of {y}.": "Envia os 12 meses de {y}.",
-  "Sends only the break shown here. A link always opens your whole plan.": "Envia só o descanso exibido aqui. Um link sempre abre o plano completo.",
   "Text copied": "Texto copiado",
   "Link copied": "Link copiado",
   "Saved to your downloads": "Salvo nos seus downloads",
@@ -388,7 +386,6 @@
   "Share request": "Enviar consulta",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "Envie este link por e-mail ou no seu grupo. Cada pessoa marca seus dias e devolve um link a você.",
   "Add team dates": "Adicionar datas da equipe",
-  "Paste one or more links your team sent back": "Cole um ou mais links enviados pela equipe",
   "Team dates stay on this device. Nothing is sent to a server.": "As datas da equipe ficam neste dispositivo. Nada é enviado a um servidor.",
   "Last day to use carried days": "Último dia para usar os dias transferidos",
   "Open in the app": "Abrir no aplicativo",
@@ -456,7 +453,15 @@
   "Add people from links": "Adicionar pessoas por links",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Você pode colar várias mensagens de uma vez. Pessoas novas são adicionadas e ninguém sai da equipe.",
   "See your team": "Ver sua equipe",
-  "{x} was already in your team. Their dates are updated.": "{x} já estava na sua equipe. As datas foram atualizadas."
+  "{x} was already in your team. Their dates are updated.": "{x} já estava na sua equipe. As datas foram atualizadas.",
+  "Sends only the break shown here.": "Envia apenas a folga mostrada aqui.",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "Envia os 12 meses de {y}. Um link abre seu plano completo.",
+  "Tap a day to see who is away.": "Toque em um dia para ver quem está ausente.",
+  "Nobody is away on {d}.": "Ninguém está ausente em {d}.",
+  "People found: {n} ({x})": "Pessoas encontradas: {n} ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "Links que não puderam ser lidos: {n}. Peça de novo.",
+  "Links without a name: {n}. Ask the sender to add their name.": "Links sem nome: {n}. Peça a quem enviou para incluir o nome.",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Cole todos os links aqui. Vírgulas, espaços ou novas linhas funcionam."
  },
  "units": {
   "day": {

@@ -156,8 +156,6 @@
   "Download as": "İndirme biçimi",
   "Link": "Bağlantı",
   "Calendar file": "Takvim dosyası",
-  "Sends all 12 months of {y}.": "{y} yılının 12 ayının tamamını gönderir.",
-  "Sends only the break shown here. A link always opens your whole plan.": "Yalnızca burada gösterilen izin dönemini gönderir. Bağlantı her zaman planınızın tamamını açar.",
   "Text copied": "Metin kopyalandı",
   "Link copied": "Bağlantı kopyalandı",
   "Saved to your downloads": "İndirilenler klasörüne kaydedildi",
@@ -388,7 +386,6 @@
   "Share request": "İsteği paylaş",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "Bu bağlantıyı e-postayla veya grubunuzda gönderin. Herkes günlerini işaretler ve size bir bağlantı gönderir.",
   "Add team dates": "Ekip tarihlerini ekle",
-  "Paste one or more links your team sent back": "Ekibinizin gönderdiği bir veya daha fazla bağlantıyı yapıştırın",
   "Team dates stay on this device. Nothing is sent to a server.": "Ekip tarihleri bu cihazda kalır. Hiçbir sunucuya bir şey gönderilmez.",
   "Last day to use carried days": "Devreden günleri kullanmak için son gün",
   "Open in the app": "Uygulamada aç",
@@ -456,7 +453,15 @@
   "Add people from links": "Bağlantılardan kişi ekle",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Birkaç mesajı birden yapıştırabilirsiniz. Yeni kişiler eklenir, ekibinizden kimse silinmez.",
   "See your team": "Ekibinizi görün",
-  "{x} was already in your team. Their dates are updated.": "{x} zaten ekibinizde. Tarihleri güncellendi."
+  "{x} was already in your team. Their dates are updated.": "{x} zaten ekibinizde. Tarihleri güncellendi.",
+  "Sends only the break shown here.": "Yalnızca burada gösterilen izni gönderir.",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "{y} yılının 12 ayını gönderir. Bağlantı planınızın tamamını açar.",
+  "Tap a day to see who is away.": "Kimin izinli olduğunu görmek için bir güne dokunun.",
+  "Nobody is away on {d}.": "{d} günü izinli kimse yok.",
+  "People found: {n} ({x})": "Bulunan kişiler: {n} ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "Okunamayan bağlantı: {n}. Yeniden isteyin.",
+  "Links without a name: {n}. Ask the sender to add their name.": "Adsız bağlantı: {n}. Gönderenden adını eklemesini isteyin.",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tüm bağlantıları buraya yapıştırın. Virgül, boşluk veya yeni satır olabilir."
  },
  "units": {
   "day": "{n} gün",

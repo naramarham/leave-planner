@@ -156,8 +156,6 @@
   "Download as": "Muat turun sebagai",
   "Link": "Pautan",
   "Calendar file": "Fail kalendar",
-  "Sends all 12 months of {y}.": "Menghantar kesemua 12 bulan bagi {y}.",
-  "Sends only the break shown here. A link always opens your whole plan.": "Hanya menghantar percutian yang dipaparkan di sini. Pautan sentiasa membuka keseluruhan pelan anda.",
   "Text copied": "Teks disalin",
   "Link copied": "Pautan disalin",
   "Saved to your downloads": "Disimpan ke folder muat turun",
@@ -388,7 +386,6 @@
   "Share request": "Kongsi permintaan",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "Hantar pautan ini melalui e-mel atau dalam kumpulan anda. Setiap orang menandakan hari mereka dan menghantar pautan kembali kepada anda.",
   "Add team dates": "Tambah tarikh pasukan",
-  "Paste one or more links your team sent back": "Tampal satu atau lebih pautan daripada pasukan anda",
   "Team dates stay on this device. Nothing is sent to a server.": "Tarikh pasukan kekal pada peranti ini. Tiada apa-apa dihantar ke pelayan.",
   "Last day to use carried days": "Hari terakhir menggunakan cuti bawa ke hadapan",
   "Open in the app": "Buka dalam aplikasi",
@@ -456,7 +453,15 @@
   "Add people from links": "Tambah orang daripada pautan",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Anda boleh menampal beberapa mesej sekali gus. Orang baharu ditambah, dan tiada sesiapa dibuang daripada pasukan.",
   "See your team": "Lihat pasukan anda",
-  "{x} was already in your team. Their dates are updated.": "{x} sudah ada dalam pasukan anda. Tarikhnya dikemas kini."
+  "{x} was already in your team. Their dates are updated.": "{x} sudah ada dalam pasukan anda. Tarikhnya dikemas kini.",
+  "Sends only the break shown here.": "Hanya menghantar cuti yang dipaparkan di sini.",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "Menghantar semua 12 bulan bagi {y}. Pautan membuka keseluruhan pelan anda.",
+  "Tap a day to see who is away.": "Ketik hari untuk melihat siapa yang bercuti.",
+  "Nobody is away on {d}.": "Tiada sesiapa bercuti pada {d}.",
+  "People found: {n} ({x})": "Orang dijumpai: {n} ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "Pautan yang tidak dapat dibaca: {n}. Minta dihantar semula.",
+  "Links without a name: {n}. Ask the sender to add their name.": "Pautan tanpa nama: {n}. Minta penghantar menambah namanya.",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tampal semua pautan di sini. Koma, ruang atau baris baharu, semuanya boleh."
  },
  "units": {
   "day": "{n} hari",

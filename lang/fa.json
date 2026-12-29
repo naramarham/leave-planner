@@ -156,8 +156,6 @@
   "Download as": "دانلود به‌صورت",
   "Link": "لینک",
   "Calendar file": "فایل تقویم",
-  "Sends all 12 months of {y}.": "هر 12 ماه سال {y} ارسال می‌شود.",
-  "Sends only the break shown here. A link always opens your whole plan.": "فقط تعطیلات نمایش‌داده‌شده در اینجا ارسال می‌شود. لینک همیشه کل برنامه شما را باز می‌کند.",
   "Text copied": "متن کپی شد",
   "Link copied": "لینک کپی شد",
   "Saved to your downloads": "در پوشه دانلودها ذخیره شد",
@@ -388,7 +386,6 @@
   "Share request": "هم‌رسانی درخواست",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "این پیوند را با ایمیل یا در گروه بفرستید. هر کس روزهایش را علامت می‌زند و پیوندی برای شما می‌فرستد.",
   "Add team dates": "افزودن تاریخ‌های تیم",
-  "Paste one or more links your team sent back": "یک یا چند پیوند ارسالی تیم را اینجا بچسبانید",
   "Team dates stay on this device. Nothing is sent to a server.": "تاریخ‌های تیم روی همین دستگاه می‌مانند. چیزی به سرور فرستاده نمی‌شود.",
   "Last day to use carried days": "آخرین روز استفاده از روزهای انتقالی",
   "Open in the app": "باز کردن در برنامه",
@@ -456,7 +453,15 @@
   "Add people from links": "افزودن افراد از پیوندها",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "می‌توانید چند پیام را یک‌جا بچسبانید. افراد جدید اضافه می‌شوند و کسی از تیم حذف نمی‌شود.",
   "See your team": "دیدن تیم شما",
-  "{x} was already in your team. Their dates are updated.": "{x} از قبل در تیم شماست. تاریخ‌ها به‌روز شد."
+  "{x} was already in your team. Their dates are updated.": "{x} از قبل در تیم شماست. تاریخ‌ها به‌روز شد.",
+  "Sends only the break shown here.": "فقط تعطیلاتی را که اینجا نشان داده شده می‌فرستد.",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "همهٔ ۱۲ ماه {y} را می‌فرستد. پیوند کل برنامهٔ شما را باز می‌کند.",
+  "Tap a day to see who is away.": "روی یک روز بزنید تا ببینید چه کسی مرخصی است.",
+  "Nobody is away on {d}.": "در {d} کسی مرخصی نیست.",
+  "People found: {n} ({x})": "افراد پیداشده: {n} ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "پیوندهایی که خوانده نشد: {n}. دوباره بخواهید بفرستند.",
+  "Links without a name: {n}. Ask the sender to add their name.": "پیوندهای بدون نام: {n}. از فرستنده بخواهید نامش را اضافه کند.",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "همهٔ پیوندها را اینجا بچسبانید. ویرگول، فاصله یا خط جدید فرقی ندارد."
  },
  "units": {
   "day": "{n} روز",

@@ -156,8 +156,6 @@
   "Download as": "ダウンロードする形式",
   "Link": "リンク",
   "Calendar file": "カレンダーファイル",
-  "Sends all 12 months of {y}.": "{y}年の12か月分を送ります。",
-  "Sends only the break shown here. A link always opens your whole plan.": "ここに表示中の連休だけを送ります。リンクの場合は、常にプラン全体が開きます。",
   "Text copied": "文面をコピーしました",
   "Link copied": "リンクをコピーしました",
   "Saved to your downloads": "ダウンロードに保存しました",
@@ -388,7 +386,6 @@
   "Share request": "依頼を共有",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "このリンクをメールやグループで送ってください。各自が日にちを選び、リンクを送り返します。",
   "Add team dates": "チームの日程を追加",
-  "Paste one or more links your team sent back": "チームから届いたリンクを貼り付け（複数可）",
   "Team dates stay on this device. Nothing is sent to a server.": "チームの日程はこの端末にだけ保存され、サーバーには送信されません。",
   "Last day to use carried days": "繰り越し日数の使用期限",
   "Open in the app": "アプリで開く",
@@ -456,7 +453,15 @@
   "Add people from links": "リンクからメンバーを追加",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "複数のメッセージを一度に貼り付けられます。新しい人が追加され、チームの人が削除されることはありません。",
   "See your team": "チームを見る",
-  "{x} was already in your team. Their dates are updated.": "{x}さんはすでにチームにいます。日付を更新しました。"
+  "{x} was already in your team. Their dates are updated.": "{x}さんはすでにチームにいます。日付を更新しました。",
+  "Sends only the break shown here.": "ここに表示中の連休だけを送ります。",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "{y}年の12か月分を送ります。リンクではプラン全体が開きます。",
+  "Tap a day to see who is away.": "日付をタップすると、休む人が表示されます。",
+  "Nobody is away on {d}.": "{d}に休む人はいません。",
+  "People found: {n} ({x})": "見つかった人：{n}（{x}）",
+  "Links that could not be read: {n}. Ask for them again.": "読み取れなかったリンク：{n}。もう一度送ってもらってください。",
+  "Links without a name: {n}. Ask the sender to add their name.": "名前のないリンク：{n}。送信者に名前の入力を依頼してください。",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "すべてのリンクをここに貼り付けてください。カンマ、スペース、改行のどれでも大丈夫です。"
  },
  "units": {
   "day": "{n}日",

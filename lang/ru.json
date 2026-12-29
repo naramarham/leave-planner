@@ -156,8 +156,6 @@
   "Download as": "Скачать как",
   "Link": "Ссылка",
   "Calendar file": "Файл календаря",
-  "Sends all 12 months of {y}.": "Отправляются все 12 месяцев, {y} год.",
-  "Sends only the break shown here. A link always opens your whole plan.": "Отправляется только показанный здесь период. Ссылка всегда открывает весь план.",
   "Text copied": "Текст скопирован",
   "Link copied": "Ссылка скопирована",
   "Saved to your downloads": "Сохранено в загрузках",
@@ -388,7 +386,6 @@
   "Share request": "Отправить запрос",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "Отправьте эту ссылку по почте или в группу. Каждый отметит свои дни и пришлёт вам ссылку.",
   "Add team dates": "Добавить даты команды",
-  "Paste one or more links your team sent back": "Вставьте одну или несколько ссылок от команды",
   "Team dates stay on this device. Nothing is sent to a server.": "Даты команды остаются на этом устройстве. На сервер ничего не отправляется.",
   "Last day to use carried days": "Последний день для перенесённых дней",
   "Open in the app": "Открыть в приложении",
@@ -456,7 +453,15 @@
   "Add people from links": "Добавить людей по ссылкам",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Можно вставить сразу несколько сообщений. Новые люди добавятся, и никто не будет удалён из команды.",
   "See your team": "Открыть команду",
-  "{x} was already in your team. Their dates are updated.": "{x} уже в вашей команде. Даты обновлены."
+  "{x} was already in your team. Their dates are updated.": "{x} уже в вашей команде. Даты обновлены.",
+  "Sends only the break shown here.": "Отправляется только показанный здесь отдых.",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "Отправляются все 12 месяцев {y} года. Ссылка открывает весь ваш план.",
+  "Tap a day to see who is away.": "Нажмите на день, чтобы увидеть, кто отсутствует.",
+  "Nobody is away on {d}.": "Никто не отсутствует: {d}.",
+  "People found: {n} ({x})": "Найдено людей: {n} ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "Не удалось прочитать ссылок: {n}. Попросите прислать их снова.",
+  "Links without a name: {n}. Ask the sender to add their name.": "Ссылок без имени: {n}. Попросите отправителя указать имя.",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Вставьте сюда все ссылки. Подойдут запятые, пробелы или новые строки."
  },
  "units": {
   "day": {

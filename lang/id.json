@@ -156,8 +156,6 @@
   "Download as": "Unduh sebagai",
   "Link": "Tautan",
   "Calendar file": "File kalender",
-  "Sends all 12 months of {y}.": "Mengirim seluruh 12 bulan di {y}.",
-  "Sends only the break shown here. A link always opens your whole plan.": "Hanya mengirim masa libur yang tampil di sini. Tautan selalu membuka seluruh rencana Anda.",
   "Text copied": "Teks disalin",
   "Link copied": "Tautan disalin",
   "Saved to your downloads": "Disimpan ke folder unduhan",
@@ -388,7 +386,6 @@
   "Share request": "Bagikan permintaan",
   "Send this link by email or in your group. Each person marks their days and sends a link back to you.": "Kirim tautan ini lewat email atau di grup Anda. Setiap orang menandai harinya dan mengirim tautan kembali kepada Anda.",
   "Add team dates": "Tambah tanggal tim",
-  "Paste one or more links your team sent back": "Tempel satu atau beberapa tautan dari tim Anda",
   "Team dates stay on this device. Nothing is sent to a server.": "Tanggal tim tetap di perangkat ini. Tidak ada yang dikirim ke server.",
   "Last day to use carried days": "Hari terakhir memakai cuti bawaan",
   "Open in the app": "Buka di aplikasi",
@@ -456,7 +453,15 @@
   "Add people from links": "Tambahkan orang dari tautan",
   "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Anda dapat menempel beberapa pesan sekaligus. Orang baru ditambahkan, dan tidak ada yang dihapus dari tim.",
   "See your team": "Lihat tim Anda",
-  "{x} was already in your team. Their dates are updated.": "{x} sudah ada di tim Anda. Tanggalnya diperbarui."
+  "{x} was already in your team. Their dates are updated.": "{x} sudah ada di tim Anda. Tanggalnya diperbarui.",
+  "Sends only the break shown here.": "Hanya mengirim libur yang ditampilkan di sini.",
+  "Sends all 12 months of {y}. A link opens your whole plan.": "Mengirim semua 12 bulan tahun {y}. Tautan membuka seluruh rencana Anda.",
+  "Tap a day to see who is away.": "Ketuk tanggal untuk melihat siapa yang cuti.",
+  "Nobody is away on {d}.": "Tidak ada yang cuti pada {d}.",
+  "People found: {n} ({x})": "Orang ditemukan: {n} ({x})",
+  "Links that could not be read: {n}. Ask for them again.": "Tautan yang tidak terbaca: {n}. Minta dikirim lagi.",
+  "Links without a name: {n}. Ask the sender to add their name.": "Tautan tanpa nama: {n}. Minta pengirim menambahkan namanya.",
+  "Paste all the links here. Commas, spaces or new lines are all fine.": "Tempel semua tautan di sini. Koma, spasi, atau baris baru, semuanya bisa."
  },
  "units": {
   "day": "{n} hari",

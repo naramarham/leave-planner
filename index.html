@@ -312,8 +312,10 @@
   .tk { padding:12px 0; border-bottom:1px solid var(--border); } .tk:last-child { border-bottom:0; } .tk b { font-size:14px; } .tk small { display:block; color:var(--muted); font-size:12px; margin:2px 0 8px; overflow-wrap:anywhere; }
   #wList:not(:empty) { margin-bottom:14px; } #tkList .none, #wList .none { margin:0; }
   .rem { display:block; padding:9px 0; font-size:13px; font-weight:600; color:var(--ink); text-decoration:none; }
-  .tgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:12px; } .tgrid div { min-height:42px; border-radius:9px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; }
+  .tgrid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:12px; } .tgrid button { min-height:42px; padding:0; color:inherit; border-radius:9px; background:var(--soft); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:13px; }
   .tk .tl { display:flex; align-items:center; gap:7px; margin:4px 0; } .tk .tl i { width:9px; height:9px; border-radius:50%; flex:none; }
+  .tgrid button[aria-pressed="true"] { box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--ink); opacity:1; }
+  .tday { background:var(--soft); border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px; } .tday b { font-size:14px; } .tday .tl { display:flex; align-items:center; gap:7px; margin-top:6px; } .tday i { width:9px; height:9px; border-radius:50%; flex:none; }
   .tgrid .o { opacity:.5; } .tgrid .n1 { background:var(--fill); color:var(--on); opacity:1; } .tgrid .n2 { background:var(--danger); color:#fff; opacity:1; } .tgrid small { font-size:10px; font-weight:700; }
   .links a { display:block; padding:10px 0; color:var(--blue); font-weight:700; font-size:13px; }
   .links a[hidden] { display:none; }
@@ -525,7 +527,7 @@
       <p class="note" style="margin-top:0">Your own leave is kept separately. Opening this request does not change it.</p>
       <div id="ownList"></div>
       <div class="actions"><button class="btn" id="ownGo">Open my plan</button></div>
-      <details>
+      <details id="keepBox">
         <summary>Is this your own plan from another phone?</summary>
         <p class="warn" id="keepWarn" hidden></p>
         <div class="actions"><button class="btn" id="shareKeep">Keep as mine</button></div>
@@ -581,7 +583,8 @@
     </div>
     <div class="card" id="tmAdd">
       <h2>Add people from links</h2>
-      <label class="f" for="tText">Paste one or more links your team sent back</label><textarea class="fi" id="tText" rows="3"></textarea>
+      <label class="f" for="tText">Paste all the links here. Commas, spaces or new lines are all fine.</label><textarea class="fi" id="tText" rows="3"></textarea>
+      <div id="tFound" role="status"></div>
       <div class="actions"><button class="btn" id="tAdd">Add to team</button></div>
       <p class="hint">You can paste several messages at once. New people are added, and nobody in your team is removed.</p>
       <p class="hint">Team dates stay on this device. Nothing is sent to a server.</p>
@@ -590,7 +593,7 @@
       <h2>Who is away</h2>
       <p class="note" id="tBusy" style="margin:0 0 10px" hidden></p>
       <div class="calhead"><button class="nav" id="tPrev" aria-label="Previous month">‹</button><b class="title" id="tTitle" style="font-size:18px"></b><button class="nav" id="tNext" aria-label="Next month">›</button></div>
-      <div class="wds" id="tWds"></div><div class="tgrid" id="tGrid"></div>
+      <div class="wds" id="tWds"></div><div class="tgrid" id="tGrid"></div><div class="tday" id="tDay" role="status"></div>
       <div id="tList"></div>
     </div>
   </section>
@@ -725,11 +728,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.9.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.10.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 13, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 14, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -896,8 +899,6 @@
     "PNG": ["PNG","PNG","PNG","PNG","PNG"],
     "HTML": ["HTML","HTML","HTML","HTML","HTML"],
     "Calendar file": ["کیلنڈر فائل","ملف تقويم","日历文件","कैलेंडर फ़ाइल","Archivo de calendario"],
-    "Sends all 12 months of {y}.": ["{y} کے تمام 12 مہینے بھیجے جائیں گے۔","يرسل أشهر {y} الاثني عشر كلها.","发送{y}年全部12个月。","{y} के सभी 12 महीने भेजे जाएँगे।","Envía los 12 meses de {y}."],
-    "Sends only the break shown here. A link always opens your whole plan.": ["صرف یہاں دکھائی گئی چھٹی بھیجی جائے گی۔ لنک ہمیشہ پورا پلان کھولتا ہے۔","يرسل الفترة المعروضة هنا فقط. الرابط يفتح خطتك كاملة دائمًا.","仅发送此处显示的休假。链接始终会打开完整计划。","सिर्फ़ यहाँ दिखाई गई छुट्टी भेजी जाएगी। लिंक हमेशा पूरी योजना खोलता है।","Envía solo el descanso que se muestra aquí. Un enlace siempre abre todo tu plan."],
     "Text copied": ["متن کاپی ہو گیا","تم نسخ النص","文字已复制","टेक्स्ट कॉपी हुआ","Texto copiado"],
     "Link copied": ["لنک کاپی ہو گیا","تم نسخ الرابط","链接已复制","लिंक कॉपी हुआ","Enlace copiado"],
     "File saved": ["فائل محفوظ ہو گئی", "تم حفظ الملف", "文件已保存", "फ़ाइल सहेजी गई", "Archivo guardado"],
@@ -1042,7 +1043,6 @@
     "Share request": ["درخواست شیئر کریں","مشاركة الطلب","分享征询","अनुरोध साझा करें","Compartir consulta"],
     "Send this link by email or in your group. Each person marks their days and sends a link back to you.": ["یہ لنک ای میل یا اپنے گروپ میں بھیجیں۔ ہر شخص اپنے دن نشان زد کر کے آپ کو ایک لنک واپس بھیجے گا۔","أرسل هذا الرابط بالبريد الإلكتروني أو في مجموعتك. يحدد كل شخص أيامه ثم يرسل إليك رابطًا.","通过电子邮件或群聊发送此链接。每个人标记自己的日期后，会发回一个链接给您。","यह लिंक ईमेल या अपने ग्रुप में भेजें। हर व्यक्ति अपने दिन चुनकर आपको एक लिंक वापस भेजेगा।","Envía este enlace por correo o en tu grupo. Cada persona marca sus días y te devuelve un enlace."],
     "Add team dates": ["ٹیم کی تاریخیں شامل کریں","إضافة تواريخ الفريق","添加团队日期","टीम की तारीखें जोड़ें","Añadir fechas del equipo"],
-    "Paste one or more links your team sent back": ["ٹیم کے بھیجے ہوئے ایک یا زیادہ لنک یہاں پیسٹ کریں","الصق رابطًا أو أكثر مما أرسله فريقك","粘贴团队发回的一个或多个链接","टीम के भेजे एक या ज़्यादा लिंक यहाँ पेस्ट करें","Pega uno o más enlaces que te envió tu equipo"],
     "Team dates stay on this device. Nothing is sent to a server.": ["ٹیم کی تاریخیں اسی ڈیوائس پر رہتی ہیں۔ کسی سرور کو کچھ نہیں بھیجا جاتا۔","تبقى تواريخ الفريق على هذا الجهاز. لا يُرسل أي شيء إلى خادم.","团队日期只保存在此设备上，不会发送到服务器。","टीम की तारीखें इसी डिवाइस पर रहती हैं। किसी सर्वर को कुछ नहीं भेजा जाता।","Las fechas del equipo se quedan en este dispositivo. No se envía nada a ningún servidor."],
     "Last day to use carried days": ["منتقل شدہ چھٹیاں استعمال کرنے کا آخری دن","آخر يوم لاستخدام الأيام المرحّلة","结转假期的最后使用日","आगे लाई गई छुट्टियाँ इस्तेमाल करने का आखिरी दिन","Último día para usar los días acumulados"],
     "Open in the app": ["ایپ میں کھولیں","افتح في التطبيق","在应用中打开","ऐप में खोलें","Abrir en la app"],
@@ -1111,6 +1111,14 @@
     "You can paste several messages at once. New people are added, and nobody in your team is removed.": ["آپ ایک ساتھ کئی پیغامات پیسٹ کر سکتے ہیں۔ نئے لوگ شامل ہو جاتے ہیں اور ٹیم سے کوئی نہیں ہٹتا۔","يمكنك لصق عدة رسائل دفعة واحدة. يُضاف الأشخاص الجدد ولا يُحذف أحد من فريقك.","可以一次粘贴多条消息。新成员会被添加，团队中的现有成员不会被移除。","आप एक साथ कई संदेश पेस्ट कर सकते हैं। नए लोग जुड़ते हैं और टीम से कोई नहीं हटता।","Puedes pegar varios mensajes a la vez. Se añaden las personas nuevas y no se quita a nadie de tu equipo."],
     "See your team": ["اپنی ٹیم دیکھیں","عرض فريقك","查看您的团队","अपनी टीम देखें","Ver tu equipo"],
     "{x} was already in your team. Their dates are updated.": ["{x} پہلے سے آپ کی ٹیم میں ہے۔ تاریخیں اپ ڈیٹ ہو گئیں۔","{x} موجود في فريقك بالفعل. تم تحديث التواريخ.","{x} 已在您的团队中，日期已更新。","{x} पहले से आपकी टीम में है। तारीखें अपडेट हो गईं।","{x} ya estaba en tu equipo. Sus fechas se han actualizado."],
+    "Sends only the break shown here.": ["صرف یہاں دکھائی گئی چھٹی بھیجی جائے گی۔","يرسل الإجازة المعروضة هنا فقط.","仅发送此处显示的休假。","केवल यहाँ दिखाई गई छुट्टी भेजी जाती है।","Envía solo el descanso que se muestra aquí."],
+    "Sends all 12 months of {y}. A link opens your whole plan.": ["{y} کے تمام 12 مہینے بھیجے جاتے ہیں۔ لنک آپ کا پورا پلان کھولتا ہے۔","يرسل أشهر {y} الاثني عشر كلها. الرابط يفتح خطتك كاملة.","发送 {y} 年全部 12 个月。链接会打开您的完整计划。","{y} के सभी 12 महीने भेजे जाते हैं। लिंक आपका पूरा प्लान खोलता है।","Envía los 12 meses de {y}. Un enlace abre tu plan completo."],
+    "Tap a day to see who is away.": ["کسی دن پر ٹیپ کر کے دیکھیں کہ کون چھٹی پر ہے۔","اضغط على يوم لمعرفة الغائبين.","点按日期可查看谁在休假。","कौन छुट्टी पर है, यह देखने के लिए किसी दिन पर टैप करें।","Toca un día para ver quién está ausente."],
+    "Nobody is away on {d}.": ["{d} کو کوئی چھٹی پر نہیں۔","لا أحد غائب في {d}.","{d}没有人休假。","{d} को कोई छुट्टी पर नहीं है।","Nadie está ausente el {d}."],
+    "People found: {n} ({x})": ["ملنے والے افراد: {n} ({x})","الأشخاص الموجودون: {n} ({x})","找到的人：{n}（{x}）","मिले लोग: {n} ({x})","Personas encontradas: {n} ({x})"],
+    "Links that could not be read: {n}. Ask for them again.": ["جو لنک پڑھے نہیں جا سکے: {n}۔ انہیں دوبارہ منگوائیں۔","روابط تعذرت قراءتها: {n}. اطلبها مرة أخرى.","无法读取的链接：{n}。请让对方重新发送。","जो लिंक पढ़े नहीं जा सके: {n}। उन्हें दोबारा मँगवाएँ।","Enlaces que no se pudieron leer: {n}. Pídelos de nuevo."],
+    "Links without a name: {n}. Ask the sender to add their name.": ["بغیر نام کے لنک: {n}۔ بھیجنے والے سے نام شامل کرنے کو کہیں۔","روابط بلا اسم: {n}. اطلب من المرسل إضافة اسمه.","没有姓名的链接：{n}。请让发送者填写姓名。","बिना नाम के लिंक: {n}। भेजने वाले से नाम जोड़ने को कहें।","Enlaces sin nombre: {n}. Pide a quien lo envió que añada su nombre."],
+    "Paste all the links here. Commas, spaces or new lines are all fine.": ["تمام لنک یہاں پیسٹ کریں۔ کاما، خالی جگہ یا نئی لائن، سب ٹھیک ہیں۔","الصق كل الروابط هنا. يمكن الفصل بفواصل أو مسافات أو أسطر جديدة.","把所有链接粘贴到这里，用逗号、空格或换行分隔都可以。","सभी लिंक यहाँ पेस्ट करें। कॉमा, स्पेस या नई लाइन, सब ठीक है।","Pega aquí todos los enlaces. Sirven comas, espacios o líneas nuevas."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1409,7 +1417,7 @@
   var anchor = null, selKey = null, scope = 'break', view = 'home';
 
   var answers = {}; // the manager's answer to each break, nothing is chosen for them
-  var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
+  var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', part = false, teamDay = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
   var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
   /* The app is often open in several tabs, because WhatsApp opens every link in a new one. Each tab has its own copy of
      the data, so a tab must never write its old copy over something that another tab has saved in the meantime. */
@@ -2304,15 +2312,16 @@
     try { history.pushState(null, '', '#/' + v); } catch (e) { location.hash = '#/' + v; }
     location.reload();
   }
+  function teamMonth() { // go to the first month in which someone is away, unless somebody is away in the month on screen
+    var tk = key(new Date()), pm = S.year + '-' + pad(S.month + 1), ks = [];
+    S.team.forEach(function (m) { ks = ks.concat(Object.keys(m.l)); });
+    ks = ks.filter(function (k) { return k >= tk; }).sort();
+    if (ks.length && !ks.some(function (k) { return k.indexOf(pm) === 0; })) { S.year = +ks[0].slice(0, 4); S.month = +ks[0].slice(5, 7) - 1; }
+  }
   function showView(v) {
     var changed = v !== view;
     view = v;
-    if (changed && v === 'team') { // start at the first month in which someone is away
-      var tk = key(new Date()), pm = S.year + '-' + pad(S.month + 1), ks = [];
-      S.team.forEach(function (m) { ks = ks.concat(Object.keys(m.l)); });
-      ks = ks.filter(function (k) { return k >= tk; }).sort();
-      if (ks.length && !ks.some(function (k) { return k.indexOf(pm) === 0; })) { S.year = +ks[0].slice(0, 4); S.month = +ks[0].slice(5, 7) - 1; }
-    }
+    if (changed && v === 'team') teamMonth();
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
       if (a.getAttribute('data-nav') === (v === 'tracker' ? 'plan' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -2454,7 +2463,7 @@
   $('sugType').addEventListener('change', function () { S.active = $('sugType').value; save(); renderAll(); });
   function applyScope() {
     Array.prototype.forEach.call($('scopeSeg').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-scope') === scope ? 'true' : 'false'); });
-    $('scopeHint').textContent = scope === 'year' ? T('Sends all 12 months of {y}.', { y: S.year }) : T('Sends only the break shown here. A link always opens your whole plan.');
+    $('scopeHint').textContent = scope === 'year' ? T('Sends all 12 months of {y}. A link opens your whole plan.', { y: S.year }) : T('Sends only the break shown here.');
   }
   $('scopeSeg').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button') : null;
@@ -3065,7 +3074,7 @@
   var TCODE = { annual: 'a', casual: 'c', sick: 's', maternity: 'm', paternity: 'p' };
   function b64e(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function b64d(str) { str = str.replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return decodeURIComponent(escape(atob(str))); }
-  function packPlan(a, b) { var b_ = b; // a, b: only the leave between these days // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
+  function packPlan(a, b, one) { var b_ = b; // a, b: only the leave between these days. one: a single break, sent without being asked // balances and carry-over rules are left out on purpose: the person who opens the link only needs the dates
     var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''), l: {}, h: [[], []] };
     Object.keys(leaveSet).sort().forEach(function (k) { if (a && (k < a || k > b)) return; var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.hol).sort().forEach(function (k) { o.h[S.hol[k] ? 0 : 1].push(k.replace(/-/g, '').slice(2)); });
@@ -3074,13 +3083,14 @@
     if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12) || 'a'; save(); }
     o.i = S.uid; // tells two people with the same name apart
     if (a) { // an answer to a manager's request: says so, for which period, and carries the status of each break
-      o.t = 1; o.q = [day6(a), day6(b)];
+      o.q = [day6(a), day6(b)];
+      if (one) { o.y = +a.slice(0, 4); o.m = +a.slice(5, 7) - 1; } else o.t = 1;
       allBreaks().forEach(function (b) { var st = STATUS.indexOf(metaOf(b).s), f = daysIn(b).filter(function (k) { return k >= a && k <= b_; })[0]; if (st > 0 && f) (o.g = o.g || {})[day6(f)] = st; });
     }
     return b64e(JSON.stringify(o));
   }
   function base() { return /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : SITE; }
-  function planUrl(a, b) { return base() + '#p=' + packPlan(a, b); }
+  function planUrl(a, b, one) { return base() + '#p=' + packPlan(a, b, one); }
   function unKey(t) { return '20' + t.slice(0, 2) + '-' + t.slice(2, 4) + '-' + t.slice(4, 6); }
   var REV = { a: 'annual', c: 'casual', s: 'sick', m: 'maternity', p: 'paternity' };
   function readLeaves(l) { // the leave days inside a plan link
@@ -3101,6 +3111,7 @@
         try { history.replaceState(null, '', '#/team'); } catch (e) { location.hash = '#/team'; }
         return false;
       }
+      part = Array.isArray(o.q); // only a part of somebody's plan
       S.notes = {}; sharedName = txt(o.u, 60); ownLeaves = leaveSet;
       Object.keys(o.n && typeof o.n === 'object' ? o.n : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) S.notes[unKey(t)] = { t: txt(o.n[t], 300), s: '' }; });
       S.country = o.c; S.weekend = (o.w === 'sun' || o.w === 'fri-sat') ? o.w : 'sat-sun';
@@ -3158,7 +3169,7 @@
   $('bFmtLink').addEventListener('click', function () {
     var p = needPlan(); if (!p) return;
     if (!S.name) { toast(T('Enter your name first')); $('plName').focus(); return; } // without it, the manager cannot tell who is asking
-    shareLink(planUrl());
+    shareLink(scope === 'year' ? planUrl() : planUrl(key(p.start), key(p.end), true));
   });
   function shareLink(url) {
     if (APP) { APP.shareText(url); return; }
@@ -3310,7 +3321,7 @@
   }
   function renderRequest() {
     $('shareBar').hidden = view === 'request';
-    $('rqTitle').textContent = rqName();
+    $('rqTitle').textContent = rqName(); $('keepBox').hidden = part; // a single break must not replace a whole plan
     var bs = asks(), today = key(new Date());
     $('replyCard').hidden = !bs.length; $('rpTeam').hidden = !sharedName || fromTeam;
     $('rpBreaks').innerHTML = bs.map(function (b, i) {
@@ -3465,7 +3476,28 @@
   });
 
   /* ---------- Replies and team, all through links ---------- */
-  function tokens(text, c) { var out = [], m, re = new RegExp('[#&]' + c + '=([A-Za-z0-9_-]+)', 'g'); while ((m = re.exec(text))) out.push(m[1]); return out; }
+  function tokens(text, c) { // the links in a text, whatever is between them
+    var out = [], m, re = new RegExp('[#&]' + c + '=([A-Za-z0-9_-]+)', 'g');
+    text = String(text).replace(/(https?|leaveplanner|intent):\/\//gi, ' $&'); // also when there is nothing between them
+    while ((m = re.exec(text))) out.push(m[1]); return out;
+  }
+  function checkLinks(text) { // { found: [names], bad: links that cannot be read, anon: links without a name }
+    var r = { found: [], bad: 0, anon: 0 }, l = [], good_ = [];
+    tokens(text, 'p').forEach(function (t) {
+      var o = unpack(t);
+      if (!o || !o.l || typeof o.l !== 'object') r.bad++; else if (!txt(o.u, 60).trim()) r.anon++; else good_.push('#p=' + t);
+    });
+    addTeam(l, good_.join(' ')); r.found = l.map(function (m) { return m.n; }); r.text = good_.join(' ');
+    return r;
+  }
+  function showLinks(r) {
+    var h = [];
+    if (r.found.length) h.push('<p class="note" style="margin:10px 0 0;font-weight:700">' + esc(T('People found: {n} ({x})', { n: r.found.length, x: r.found.join(', ') })) + '</p>');
+    if (r.bad) h.push('<p class="warn">' + T('Links that could not be read: {n}. Ask for them again.', { n: r.bad }) + '</p>');
+    if (r.anon) h.push('<p class="warn">' + T('Links without a name: {n}. Ask the sender to add their name.', { n: r.anon }) + '</p>');
+    if (!h.length && $('tText').value.trim()) h.push('<p class="warn">' + T('There are no team dates in that text') + '</p>');
+    $('tFound').innerHTML = h.join('');
+  }
   function unpack(t) { try { var o = JSON.parse(b64d(t)); return o && o.v === 1 ? o : null; } catch (e) { return null; } }
   function day6(k) { return k.replace(/-/g, '').slice(2); }
   $('rpGo').addEventListener('click', function () {
@@ -3512,10 +3544,13 @@
     list.sort(function (a, b) { return a.n < b.n ? -1 : 1; });
     return n;
   }
+  $('tText').addEventListener('input', function () { showLinks(checkLinks(this.value)); });
   $('tAdd').addEventListener('click', function () {
-    var n = addTeam(S.team, $('tText').value);
-    if (!n) { toast(T('There are no team dates in that text')); return; }
-    $('tText').value = ''; save(); renderAll(); toast(T('People added: {n}', { n: n }));
+    var r = checkLinks($('tText').value), n = r.found.length;
+    if (!n) { showLinks(r); if (!r.bad && !r.anon) toast(T('There are no team dates in that text')); return; }
+    addTeam(S.team, r.text); $('tText').value = ''; teamMonth(); save(); renderAll();
+    r.found = []; showLinks(r); // links that did not work stay mentioned
+    toast(T('People added: {n}', { n: n }));
   });
   var inTeam = false;
   $('rpTeam').addEventListener('click', function () { // the shared plan is on screen, so change the saved data directly
@@ -3549,6 +3584,11 @@
     send();
   });
   $('askNo').addEventListener('click', function () { S.ask = null; save(); renderAll(); });
+  $('tGrid').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-d]') : null; if (!b) return;
+    var k = b.getAttribute('data-d'); teamDay = teamDay === k ? '' : k; renderTeam();
+    $('tGrid').querySelector('[data-d="' + k + '"]').focus();
+  });
   $('tPrev').addEventListener('click', function () { go(-1); });
   $('tNext').addEventListener('click', function () { go(1); });
   $('tList').addEventListener('click', function (e) {
@@ -3589,9 +3629,15 @@
     for (i = dow(new Date(S.year, S.month, 1, 12)); i > 0; i--) h += '<span></span>';
     for (i = 1; i <= n; i++) {
       var k = pre + pad(i), who = S.team.filter(function (m) { return m.l[k]; }).map(function (m) { return m.n; });
-      h += '<div class="' + (who.length ? 'n' + Math.min(2, who.length) : (isWeekend(parse(k)) || holidayInfo(parse(k)) ? 'o' : '')) + '" title="' + esc(who.join(', ')) + '">' + i + (who.length ? '<small>' + who.length + '</small>' : '') + '</div>';
+      h += '<button type="button" data-d="' + k + '" aria-pressed="' + (k === teamDay) + '" class="' + (who.length ? 'n' + Math.min(2, who.length) : (isWeekend(parse(k)) || holidayInfo(parse(k)) ? 'o' : '')) + '" aria-label="' + short(parse(k)) + (who.length ? ': ' + esc(who.join(', ')) : '') + '">' + i + (who.length ? '<small>' + who.length + '</small>' : '') + '</button>';
     }
     $('tGrid').innerHTML = h;
+    if (teamDay.indexOf(pre) !== 0) teamDay = '';
+    var on = S.team.filter(function (m) { return m.l[teamDay]; });
+    $('tDay').innerHTML = !teamDay ? T('Tap a day to see who is away.') : (!on.length ? T('Nobody is away on {d}.', { d: long(parse(teamDay)) }) : '<b>' + long(parse(teamDay)) + '</b>' + on.map(function (m) {
+      var st = stretches(m).filter(function (x) { return teamDay >= x.a && teamDay <= x.b; })[0];
+      return '<div class="tl"><i style="background:var(--c-' + m.l[teamDay] + ')"></i><span>' + esc(m.n) + ' · ' + T(TYPE[m.l[teamDay]].name) + (st && st.s ? ' · ' + T(SNAME[st.s]) : '') + '</span></div>';
+    }).join(''));
     $('tList').innerHTML = S.team.map(function (m, j) {
       var st = stretches(m);
       return '<div class="tk"><b>' + esc(m.n) + '</b>' + (st.length ? st.map(function (x) {
