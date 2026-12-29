@@ -578,11 +578,12 @@
       <div class="field"><label class="f" for="qM">Message (optional)</label><input class="fi" id="qM" maxlength="500"></div>
       <div class="actions"><button class="btn primary" id="qGo">Share request</button></div>
       <p class="hint">Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.</p>
-      <details>
-        <summary>Tapping a link does not work?</summary>
-        <div class="field"><label class="f" for="tText">Paste one or more links your team sent back</label><textarea class="fi" id="tText" rows="3"></textarea></div>
-        <div class="actions"><button class="btn" id="tAdd">Add to team</button></div>
-      </details>
+    </div>
+    <div class="card" id="tmAdd">
+      <h2>Add people from links</h2>
+      <label class="f" for="tText">Paste one or more links your team sent back</label><textarea class="fi" id="tText" rows="3"></textarea>
+      <div class="actions"><button class="btn" id="tAdd">Add to team</button></div>
+      <p class="hint">You can paste several messages at once. New people are added, and nobody in your team is removed.</p>
       <p class="hint">Team dates stay on this device. Nothing is sent to a server.</p>
     </div>
     <div class="card" id="tmWho" hidden>
@@ -724,11 +725,11 @@
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.8.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.9.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 12, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 13, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1058,7 +1059,6 @@
     "Mark my days": ["میرے دن نشان زد کریں","تحديد أيامي","标记我的日期","मेरे दिन चुनें","Marcar mis días"],
     "Are you a manager? Open Team": ["کیا آپ مینیجر ہیں؟ ٹیم کھولیں","هل أنت مدير؟ افتح الفريق","您是主管吗？打开团队","क्या आप मैनेजर हैं? टीम खोलें","¿Diriges un equipo? Abre Equipo"],
     "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": ["یہ لنک اپنے گروپ میں بھیجیں۔ ہر فرد اپنے دن نشان زد کر کے واپس لنک بھیجتا ہے۔ ہر لنک پر ٹیپ کریں، تاریخیں یہاں آ جائیں گی۔","أرسل الرابط إلى مجموعتك. يحدد كل شخص أيامه ويرسل إليك رابطًا. اضغط على كل رابط لتظهر تواريخه هنا.","把链接发到您的群组。每个人标记自己的日期后会发回一个链接。点开每个链接，日期就会显示在这里。","यह लिंक अपने ग्रुप में भेजें। हर व्यक्ति अपने दिन चुनकर वापस एक लिंक भेजता है। हर लिंक पर टैप करें, उनकी तारीखें यहाँ दिखेंगी।","Envía el enlace a tu grupo. Cada persona marca sus días y te devuelve un enlace. Toca cada enlace y sus fechas aparecerán aquí."],
-    "Tapping a link does not work?": ["لنک پر ٹیپ کرنے سے کام نہیں ہو رہا؟","الضغط على الرابط لا يعمل؟","点击链接没有反应？","लिंक पर टैप करने से काम नहीं हो रहा?","¿No funciona al tocar un enlace?"],
     "Time to apply for leave": ["چھٹی کی درخواست دینے کا وقت","حان وقت تقديم طلب الإجازة","该申请休假了","छुट्टी के लिए आवेदन करने का समय","Es hora de solicitar tu ausencia"],
     "Next reminder: {d}": ["اگلی یاد دہانی: {d}","التذكير التالي: {d}","下次提醒：{d}","अगला रिमाइंडर: {d}","Próximo recordatorio: {d}"],
     "You are thinking about leave on {r}. It starts {w}.": ["آپ {r} کی چھٹی کا سوچ رہے ہیں۔ یہ {w} شروع ہوگی۔","تفكر في إجازة {r}. تبدأ {w}.","您正在考虑 {r} 休假，{w}开始。","आप {r} की छुट्टी के बारे में सोच रहे हैं। यह {w} शुरू होगी।","Estás pensando en ausentarte: {r}. Empieza {w}."],
@@ -1107,6 +1107,10 @@
     "Replace my plan": ["میرا پلان بدل دیں","استبدال خطتي","替换我的计划","मेरा प्लान बदलें","Reemplazar mi plan"],
     "Back to the request": ["درخواست پر واپس جائیں","العودة إلى الطلب","返回申请","अनुरोध पर वापस जाएँ","Volver a la solicitud"],
     "Your manager sees this name when they open your link.": ["آپ کا مینیجر لنک کھولنے پر یہ نام دیکھتا ہے۔","يرى مديرك هذا الاسم عند فتح رابطك.","主管打开您的链接时会看到这个姓名。","आपका लिंक खोलने पर मैनेजर को यह नाम दिखता है।","Tu responsable ve este nombre al abrir tu enlace."],
+    "Add people from links": ["لنکس سے لوگ شامل کریں","إضافة أشخاص من الروابط","通过链接添加成员","लिंक से लोग जोड़ें","Añadir personas desde enlaces"],
+    "You can paste several messages at once. New people are added, and nobody in your team is removed.": ["آپ ایک ساتھ کئی پیغامات پیسٹ کر سکتے ہیں۔ نئے لوگ شامل ہو جاتے ہیں اور ٹیم سے کوئی نہیں ہٹتا۔","يمكنك لصق عدة رسائل دفعة واحدة. يُضاف الأشخاص الجدد ولا يُحذف أحد من فريقك.","可以一次粘贴多条消息。新成员会被添加，团队中的现有成员不会被移除。","आप एक साथ कई संदेश पेस्ट कर सकते हैं। नए लोग जुड़ते हैं और टीम से कोई नहीं हटता।","Puedes pegar varios mensajes a la vez. Se añaden las personas nuevas y no se quita a nadie de tu equipo."],
+    "See your team": ["اپنی ٹیم دیکھیں","عرض فريقك","查看您的团队","अपनी टीम देखें","Ver tu equipo"],
+    "{x} was already in your team. Their dates are updated.": ["{x} پہلے سے آپ کی ٹیم میں ہے۔ تاریخیں اپ ڈیٹ ہو گئیں۔","{x} موجود في فريقك بالفعل. تم تحديث التواريخ.","{x} 已在您的团队中，日期已更新。","{x} पहले से आपकी टीम में है। तारीखें अपडेट हो गईं।","{x} ya estaba en tu equipo. Sus fechas se han actualizado."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1407,15 +1411,50 @@
   var answers = {}; // the manager's answer to each break, nothing is chosen for them
   var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
   var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
-  function save() {
-    if (sharedView) return; pruneNotes(); // never overwrite the viewer's own saved plan while looking at a shared one
-    try {
-      localStorage.setItem(STORE, JSON.stringify({
+  /* The app is often open in several tabs, because WhatsApp opens every link in a new one. Each tab has its own copy of
+     the data, so a tab must never write its old copy over something that another tab has saved in the meantime. */
+  function dump() {
+    return {
         bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, setup: S.setup, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
         notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, remAt: S.remAt, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint
-      }));
-    } catch (e) {}
+      };
   }
+  function stored() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
+  var syncRaw = stored(), syncObj = JSON.parse(JSON.stringify(dump())); // the saved data as this tab last saw it
+  function plain(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function merge(base, mine, theirs) { // keeps what the other tab saved, except where this tab changed the same thing
+    if (theirs === undefined || JSON.stringify(mine) === JSON.stringify(theirs)) return mine;
+    if (JSON.stringify(mine) === JSON.stringify(base)) return theirs;
+    if (!plain(mine) || !plain(theirs)) return mine;
+    var b = plain(base) ? base : {}, r = {};
+    Object.keys(mine).forEach(function (k) { if (theirs[k] !== undefined || b[k] === undefined || JSON.stringify(mine[k]) !== JSON.stringify(b[k])) r[k] = merge(b[k], mine[k], theirs[k]); });
+    Object.keys(theirs).forEach(function (k) { if (mine[k] === undefined && (b[k] === undefined || JSON.stringify(theirs[k]) !== JSON.stringify(b[k]))) r[k] = theirs[k]; });
+    return r;
+  }
+  function mergeList(base, mine, theirs) { // team and ideas: everything added in either tab, without what was removed in one of them
+    function has(l, x) { x = JSON.stringify(x); return l.some(function (y) { return JSON.stringify(y) === x; }); }
+    return mine.filter(function (x) { return has(theirs, x) || !has(base, x); }).concat(theirs.filter(function (x) { return !has(mine, x) && !has(base, x); }));
+  }
+  function save() {
+    if (sharedView) return; pruneNotes(); // never overwrite the viewer's own saved plan while looking at a shared one
+    var o = JSON.parse(JSON.stringify(dump())), raw = stored(), other = null;
+    if (raw && raw !== syncRaw) try { other = JSON.parse(raw); } catch (e) {}
+    if (other) {
+      var m = merge(syncObj, o, other);
+      ['team', 'wish'].forEach(function (k) { if (Array.isArray(other[k])) m[k] = mergeList(syncObj[k], o[k], other[k]); });
+      o = m;
+    }
+    try { raw = JSON.stringify(o); localStorage.setItem(STORE, raw); syncRaw = raw; syncObj = o; } catch (e) {}
+    if (other) setTimeout(function () { location.reload(); }, 0); // show the combined data
+  }
+  function catchUp() { // another tab has saved something: show it, but never while the person is typing
+    var e = document.activeElement;
+    if (sharedView || stored() === syncRaw || (e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))) return;
+    location.reload();
+  }
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === STORE) catchUp(); });
+  window.addEventListener('focus', catchUp);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) catchUp(); });
 
   /* ---------- Date helpers ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -3032,9 +3071,10 @@
     Object.keys(S.hol).sort().forEach(function (k) { o.h[S.hol[k] ? 0 : 1].push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.notes).forEach(function (k) { if (S.notes[k].t && !(a && (k < a || k > b))) (o.n = o.n || {})[k.replace(/-/g, '').slice(2)] = S.notes[k].t; });
     if (S.name) o.u = S.name;
-    if (a) { // an answer to a manager's request: says so, and carries the status of each break
-      if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12) || 'a'; save(); }
-      o.t = 1; o.i = S.uid;
+    if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12) || 'a'; save(); }
+    o.i = S.uid; // tells two people with the same name apart
+    if (a) { // an answer to a manager's request: says so, for which period, and carries the status of each break
+      o.t = 1; o.q = [day6(a), day6(b)];
       allBreaks().forEach(function (b) { var st = STATUS.indexOf(metaOf(b).s), f = daysIn(b).filter(function (k) { return k >= a && k <= b_; })[0]; if (st > 0 && f) (o.g = o.g || {})[day6(f)] = st; });
     }
     return b64e(JSON.stringify(o));
@@ -3449,13 +3489,25 @@
   }
   function replyToast(n) { toast(T(n < 0 ? 'There is no reply in that text' : (n ? 'Reply added to your tracker' : 'That reply is for dates you have changed or removed'))); }
   $('rpAdd').addEventListener('click', function () { var n = addReply($('rpText').value); if (n > 0) $('rpText').value = ''; renderAll(); replyToast(n); });
-  function addTeam(list, text) { // adds or replaces people from plan links, returns how many
-    var n = 0;
+  function addTeam(list, text) { // adds people from plan links, returns how many. Somebody who is already there is updated, everybody else stays
+    var n = 0; addTeam.known = false;
     tokens(text, 'p').forEach(function (t) {
-      var o = unpack(t), nm = o ? txt(o.u, 60) : '', id = o && /^[a-z0-9]{1,16}$/.test(o.i) ? o.i : '', g = {}; if (!nm) return;
-      for (var i = list.length - 1; i >= 0; i--) if (id && list[i].i ? list[i].i === id : list[i].n === nm) list.splice(i, 1);
+      var o = unpack(t), nm = o ? txt(o.u, 60) : '', id = o && /^[a-z0-9]{1,16}$/.test(o.i) ? o.i : '', g = {}, l, at = -1; if (!nm) return;
+      l = readLeaves(o.l);
       Object.keys(o.g && typeof o.g === 'object' ? o.g : {}).forEach(function (k) { if (/^\d{6}$/.test(k) && good(unKey(k)) && o.g[k] > 0 && STATUS[o.g[k]]) g[unKey(k)] = STATUS[o.g[k]]; });
-      list.push({ n: nm, i: id, l: readLeaves(o.l), g: g, p: t.length <= 8000 ? t : '' }); n++;
+      list.forEach(function (m, i) { // the same person has the same name and the same id
+        if (at > -1 || m.n !== nm) return;
+        if (id && m.i ? m.i === id : Object.keys(l).some(function (k) { return m.l[k]; }) || !Object.keys(m.l).length) at = i; // links from before 1.9 have no id: the same person if a day is the same
+      });
+      if (at > -1) {
+        var q = Array.isArray(o.q) ? o.q.map(function (x) { return /^\d{6}$/.test(x) ? unKey(x) : ''; }) : [], was = list[at];
+        if (good(q[0]) && good(q[1])) { // an answer about one period leaves the rest of what we know alone
+          Object.keys(was.l).forEach(function (k) { if (k < q[0] || k > q[1]) l[k] = was.l[k]; });
+          Object.keys(was.g || {}).forEach(function (k) { if ((k < q[0] || k > q[1]) && !g[k]) g[k] = was.g[k]; });
+        }
+        list.splice(at, 1); addTeam.known = true;
+      }
+      list.push({ n: nm, i: id, l: l, g: g, p: t.length <= 8000 ? t : '' }); n++;
     });
     list.sort(function (a, b) { return a.n < b.n ? -1 : 1; });
     return n;
@@ -3465,13 +3517,17 @@
     if (!n) { toast(T('There are no team dates in that text')); return; }
     $('tText').value = ''; save(); renderAll(); toast(T('People added: {n}', { n: n }));
   });
+  var inTeam = false;
   $('rpTeam').addEventListener('click', function () { // the shared plan is on screen, so change the saved data directly
+    if (inTeam) { leaveShared('team'); return; }
     try {
       var o = JSON.parse(localStorage.getItem(STORE) || '{}'), list = Array.isArray(o.team) ? o.team : [];
       if (o.setup === undefined) o.setup = false;
       if (!o.bals) o.bals = oneYear({ annual: 4 });
       addTeam(list, location.hash); o.team = list;
-      localStorage.setItem(STORE, JSON.stringify(o)); toast(T('People added: {n}', { n: 1 }));
+      localStorage.setItem(STORE, JSON.stringify(o));
+      inTeam = true; this.textContent = T('See your team');
+      toast(T(addTeam.known ? '{x} was already in your team. Their dates are updated.' : 'Added to your team: {x}', { x: sharedName }));
     } catch (e) { toast(T('This device is blocking storage, so it cannot restore.')); }
   });
   $('qGo').addEventListener('click', function () {
@@ -3518,7 +3574,7 @@
       var A = S.asked && S.asked.b >= key(today) ? S.asked : { a: key(today), b: key(new Date(today.getFullYear(), today.getMonth() + 4, 0, 12)) };
       $('qA').value = A.a; $('qB').value = A.b;
     }
-    if (has) v.insertBefore($('tmWho'), $('tmAsk')); else v.insertBefore($('tmAsk'), $('tmWho'));
+    if (has) { v.insertBefore($('tmWho'), $('tmAsk')); v.insertBefore($('tmAdd'), $('tmAsk')); } else { v.insertBefore($('tmAsk'), $('tmWho')); v.insertBefore($('tmAdd'), $('tmWho')); }
     $('tmWho').hidden = !has;
     $('tAsked').hidden = !S.asked;
     if (S.asked) $('tAsked').textContent = T('You asked about {a} to {b}. Replies so far: {n}', { a: short(parse(S.asked.a)), b: short(parse(S.asked.b)), n: S.team.length });

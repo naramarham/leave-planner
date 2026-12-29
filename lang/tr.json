@@ -405,7 +405,6 @@
   "Mark my days": "Günlerimi işaretle",
   "Are you a manager? Open Team": "Yönetici misiniz? Ekip’i açın",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Bağlantıyı grubunuza gönderin. Herkes günlerini işaretleyip size bir bağlantı gönderir. Her bağlantıya dokunun, tarihler burada görünür.",
-  "Tapping a link does not work?": "Bağlantıya dokunmak işe yaramıyor mu?",
   "Time to apply for leave": "İzin başvurusu zamanı",
   "Next reminder: {d}": "Sonraki hatırlatma: {d}",
   "You are thinking about leave on {r}. It starts {w}.": "{r} için izin düşünüyorsunuz. Başlangıç: {w}.",
@@ -453,7 +452,11 @@
   "This replaces the plan on this device: {l}.": "Bu, bu cihazdaki planın yerini alır: {l}.",
   "Replace my plan": "Planımı değiştir",
   "Back to the request": "Talebe dön",
-  "Your manager sees this name when they open your link.": "Yöneticiniz bağlantınızı açınca bu adı görür."
+  "Your manager sees this name when they open your link.": "Yöneticiniz bağlantınızı açınca bu adı görür.",
+  "Add people from links": "Bağlantılardan kişi ekle",
+  "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Birkaç mesajı birden yapıştırabilirsiniz. Yeni kişiler eklenir, ekibinizden kimse silinmez.",
+  "See your team": "Ekibinizi görün",
+  "{x} was already in your team. Their dates are updated.": "{x} zaten ekibinizde. Tarihleri güncellendi."
  },
  "units": {
   "day": "{n} gün",

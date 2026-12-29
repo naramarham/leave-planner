@@ -74,7 +74,8 @@ No account setup required.
 
 1. Open **Team** in the menu, enter your name and the period, and tap **Share request**. Send the link to your team's group.
 2. Each person opens the link, marks their days and taps **Share my dates**. They can also answer that they plan no leave.
-3. Tap each link you get back. That person is added to your **Team** page, with their dates, leave type and status.
+3. Tap each link you get back. That person is added to your **Team** page, with their dates, leave type and status. You can also paste several links at once under **Add people from links**.
+4. Someone sent you a leave request without being asked? Open it and tap **Add to team**.
 
 Use the same phone and the same browser or app each time, because the team list is kept on that device. If someone changes their dates, they share again and the new answer replaces the old one. Nobody needs an account.
 

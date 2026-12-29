@@ -405,7 +405,6 @@
   "Mark my days": "Tanda hari saya",
   "Are you a manager? Open Team": "Anda pengurus? Buka Pasukan",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Hantar pautan kepada kumpulan anda. Setiap orang menanda harinya dan menghantar semula pautan. Ketik setiap pautan, dan tarikhnya muncul di sini.",
-  "Tapping a link does not work?": "Ketik pautan tidak berfungsi?",
   "Time to apply for leave": "Masa untuk memohon cuti",
   "Next reminder: {d}": "Peringatan seterusnya: {d}",
   "You are thinking about leave on {r}. It starts {w}.": "Anda sedang memikirkan cuti {r}. Bermula {w}.",
@@ -453,7 +452,11 @@
   "This replaces the plan on this device: {l}.": "Ini menggantikan pelan pada peranti ini: {l}.",
   "Replace my plan": "Gantikan pelan saya",
   "Back to the request": "Kembali ke permohonan",
-  "Your manager sees this name when they open your link.": "Pengurus melihat nama ini apabila membuka pautan anda."
+  "Your manager sees this name when they open your link.": "Pengurus melihat nama ini apabila membuka pautan anda.",
+  "Add people from links": "Tambah orang daripada pautan",
+  "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Anda boleh menampal beberapa mesej sekali gus. Orang baharu ditambah, dan tiada sesiapa dibuang daripada pasukan.",
+  "See your team": "Lihat pasukan anda",
+  "{x} was already in your team. Their dates are updated.": "{x} sudah ada dalam pasukan anda. Tarikhnya dikemas kini."
  },
  "units": {
   "day": "{n} hari",

@@ -405,7 +405,6 @@
   "Mark my days": "Marquer mes jours",
   "Are you a manager? Open Team": "Vous êtes responsable ? Ouvrir Équipe",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "Envoyez le lien à votre groupe. Chacun marque ses jours et vous renvoie un lien. Touchez chaque lien : les dates s’affichent ici.",
-  "Tapping a link does not work?": "Toucher un lien ne marche pas ?",
   "Time to apply for leave": "Il est temps de demander votre congé",
   "Next reminder: {d}": "Prochain rappel : {d}",
   "You are thinking about leave on {r}. It starts {w}.": "Vous pensez à un congé : {r}. Début : {w}.",
@@ -453,7 +452,11 @@
   "This replaces the plan on this device: {l}.": "Ceci remplace le plan de cet appareil : {l}.",
   "Replace my plan": "Remplacer mon plan",
   "Back to the request": "Retour à la demande",
-  "Your manager sees this name when they open your link.": "Votre responsable voit ce nom en ouvrant votre lien."
+  "Your manager sees this name when they open your link.": "Votre responsable voit ce nom en ouvrant votre lien.",
+  "Add people from links": "Ajouter des personnes par lien",
+  "You can paste several messages at once. New people are added, and nobody in your team is removed.": "Vous pouvez coller plusieurs messages à la fois. Les nouvelles personnes sont ajoutées et personne n’est retiré de l’équipe.",
+  "See your team": "Voir votre équipe",
+  "{x} was already in your team. Their dates are updated.": "{x} était déjà dans votre équipe. Ses dates sont à jour."
  },
  "units": {
   "day": {

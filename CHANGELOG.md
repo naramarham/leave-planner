@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.9.0
+
+- **Team keeps everyone.** With the app open in several tabs, an older tab could save over a person added in a newer one, so only the latest showed. Tabs now combine their changes. This also protects leave, balances and settings
+- Two people with the same name are kept apart
+- **Add people from links** is always visible on the Team page, and takes several pasted messages at once
+- Answers to two requests about different periods add up, the second no longer replaces the first
+- After "Add to team", the button opens your team
+
 ## 1.8.0
 
 - **Leave requests have their own page.** A manager who opens a link sees "Ayesha's leave request" with the dates and the answer buttons first, and their own plan separately below. It used to open under the heading "My plan"

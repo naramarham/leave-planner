@@ -405,7 +405,6 @@
   "Mark my days": "আমার দিন চিহ্নিত করুন",
   "Are you a manager? Open Team": "আপনি কি ম্যানেজার? দল খুলুন",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "লিংকটি আপনার গ্রুপে পাঠান। প্রত্যেকে নিজের দিন চিহ্নিত করে একটি লিংক ফেরত পাঠায়। প্রতিটি লিংকে ট্যাপ করলে তাদের তারিখ এখানে দেখা যাবে।",
-  "Tapping a link does not work?": "লিংকে ট্যাপ করলে কাজ হচ্ছে না?",
   "Time to apply for leave": "ছুটির আবেদন করার সময়",
   "Next reminder: {d}": "পরের রিমাইন্ডার: {d}",
   "You are thinking about leave on {r}. It starts {w}.": "আপনি {r} ছুটির কথা ভাবছেন। এটি {w} শুরু হবে।",
@@ -453,7 +452,11 @@
   "This replaces the plan on this device: {l}.": "এটি এই ডিভাইসের পরিকল্পনার জায়গা নেবে: {l}।",
   "Replace my plan": "আমার পরিকল্পনা বদলান",
   "Back to the request": "অনুরোধে ফিরে যান",
-  "Your manager sees this name when they open your link.": "আপনার লিংক খুললে ম্যানেজার এই নামটি দেখেন।"
+  "Your manager sees this name when they open your link.": "আপনার লিংক খুললে ম্যানেজার এই নামটি দেখেন।",
+  "Add people from links": "লিংক থেকে মানুষ যোগ করুন",
+  "You can paste several messages at once. New people are added, and nobody in your team is removed.": "একসঙ্গে কয়েকটি মেসেজ পেস্ট করতে পারেন। নতুন মানুষ যোগ হয়, দল থেকে কেউ বাদ যায় না।",
+  "See your team": "আপনার দল দেখুন",
+  "{x} was already in your team. Their dates are updated.": "{x} আগে থেকেই আপনার দলে আছেন। তারিখগুলো আপডেট হয়েছে।"
  },
  "units": {
   "day": "{n} দিন",

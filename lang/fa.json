@@ -405,7 +405,6 @@
   "Mark my days": "علامت زدن روزهایم",
   "Are you a manager? Open Team": "مدیر هستید؟ تیم را باز کنید",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "پیوند را برای گروهتان بفرستید. هر نفر روزهایش را علامت می‌زند و پیوندی برمی‌گرداند. روی هر پیوند بزنید تا تاریخ‌ها اینجا نشان داده شود.",
-  "Tapping a link does not work?": "زدن روی پیوند کار نمی‌کند؟",
   "Time to apply for leave": "وقت درخواست مرخصی است",
   "Next reminder: {d}": "یادآوری بعدی: {d}",
   "You are thinking about leave on {r}. It starts {w}.": "به مرخصی {r} فکر می‌کنید. شروع: {w}.",
@@ -453,7 +452,11 @@
   "This replaces the plan on this device: {l}.": "این جای برنامهٔ این دستگاه را می‌گیرد: {l}.",
   "Replace my plan": "جایگزینی برنامهٔ من",
   "Back to the request": "بازگشت به درخواست",
-  "Your manager sees this name when they open your link.": "مدیر شما هنگام باز کردن پیوند این نام را می‌بیند."
+  "Your manager sees this name when they open your link.": "مدیر شما هنگام باز کردن پیوند این نام را می‌بیند.",
+  "Add people from links": "افزودن افراد از پیوندها",
+  "You can paste several messages at once. New people are added, and nobody in your team is removed.": "می‌توانید چند پیام را یک‌جا بچسبانید. افراد جدید اضافه می‌شوند و کسی از تیم حذف نمی‌شود.",
+  "See your team": "دیدن تیم شما",
+  "{x} was already in your team. Their dates are updated.": "{x} از قبل در تیم شماست. تاریخ‌ها به‌روز شد."
  },
  "units": {
   "day": "{n} روز",

@@ -405,7 +405,6 @@
   "Mark my days": "自分の日を選ぶ",
   "Are you a manager? Open Team": "管理者の方はチームを開く",
   "Send the link to your group. Each person marks their days and sends a link back. Tap each link, and their dates appear here.": "リンクをグループに送ります。各自が日付を選び、リンクを返送します。届いたリンクをタップすると、ここに日付が表示されます。",
-  "Tapping a link does not work?": "リンクをタップしても開きませんか？",
   "Time to apply for leave": "休暇を申請する時期です",
   "Next reminder: {d}": "次のリマインダー：{d}",
   "You are thinking about leave on {r}. It starts {w}.": "{r}の休暇を検討中です。開始：{w}。",
@@ -453,7 +452,11 @@
   "This replaces the plan on this device: {l}.": "この端末の計画を置き換えます：{l}。",
   "Replace my plan": "自分の計画を置き換える",
   "Back to the request": "申請に戻る",
-  "Your manager sees this name when they open your link.": "管理者がリンクを開くと、この名前が表示されます。"
+  "Your manager sees this name when they open your link.": "管理者がリンクを開くと、この名前が表示されます。",
+  "Add people from links": "リンクからメンバーを追加",
+  "You can paste several messages at once. New people are added, and nobody in your team is removed.": "複数のメッセージを一度に貼り付けられます。新しい人が追加され、チームの人が削除されることはありません。",
+  "See your team": "チームを見る",
+  "{x} was already in your team. Their dates are updated.": "{x}さんはすでにチームにいます。日付を更新しました。"
  },
  "units": {
   "day": "{n}日",
