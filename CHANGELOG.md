@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.1
+
+- The Android app is now also a [GitHub release](https://github.com/naramarham/leave-planner/releases/latest), and the app links to it
+- The update message shows the version you have, not the one it was written for
+
 ## 1.12.0
 
 - **Fixed: the APK download could stay stuck on an empty page**, for example in Microsoft Edge or in the installed web app. The file now comes straight from the website as a normal download, without a new tab

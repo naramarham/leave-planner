@@ -746,7 +746,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.12.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.12.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
@@ -2611,7 +2611,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     $('ghLink').href = 'https://github.com/' + REPO; 
     var web = !IN_APK && !APP && /^https?:$/.test(location.protocol), l = $('apkLink');
     if (web) { l.href = apkFile(); l.setAttribute('download', APKFILE); l.removeAttribute('target'); } else { l.href = apkPage(); l.target = '_blank'; l.rel = 'noopener'; }
-    $('apkGh').href = 'https://github.com/' + REPO + '/blob/main/download/' + APKFILE;
+    $('apkGh').href = 'https://github.com/' + REPO + '/releases/latest';
     var body = 'Country: ' + cur().name + '\nYear viewed: ' + S.year + '\nDate(s) affected: \nWhat is wrong (wrong date, missing, should not be a holiday): \nOfficial source link (please): \n';
     $('reportLink').href = 'https://github.com/' + REPO + '/issues/new?labels=holiday-data&title=' + encodeURIComponent('Holiday data: ' + cur().name + ' ' + S.year) + '&body=' + encodeURIComponent(body);
   }
@@ -3289,7 +3289,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     function done() { try { localStorage.setItem(NEWSKEY, NEWS); } catch (e) {} }
     if (seen === NEWS || sharedView || byLink) return; // somebody's request comes first, the news waits for the next visit
     if (!S.setup) { done(); return; } // new here: nothing to update
-    var v = { v: NEWS }, box = document.createElement('div'), back = document.activeElement;
+    var v = { v: VERSION }, box = document.createElement('div'), back = document.activeElement;
     function li(a) { return '<ul>' + a.map(function (x) { return '<li>' + T(x, v) + '</li>'; }).join('') + '</ul>'; }
     box.className = 'news';
     box.innerHTML = '<div class="nbox" role="dialog" aria-modal="true" aria-labelledby="nTitle"><div class="nhead"><h2 id="nTitle">' + T('Update for testers') + '</h2><button type="button" class="nx" aria-label="' + T('Close') + '">×</button></div><div class="nbody" tabindex="0">' +
