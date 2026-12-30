@@ -185,6 +185,7 @@
   .calhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
   .calhead .title { font-size:22px; font-weight:800; letter-spacing:-.01em; }
   .nav { width:40px; height:40px; border-radius:12px; border:1.5px solid var(--border); font-size:18px; font-weight:700; }
+  .nav:disabled { opacity:.35; cursor:default; }
   .wds, .days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
   .wds div { text-align:center; font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; padding-bottom:4px; }
   .day {
@@ -746,7 +747,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.12.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.13.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
@@ -1810,11 +1811,13 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   /* ---------- Suggestions ---------- */
   /* Every idea starts or ends with a whole weekend or public holiday, so the leave days are always
      joined to days that are already free. Ideas that would leave one lonely workday before the next
-     weekend are only used when there is nothing better. */
+     weekend are only used when there is nothing better. Only days after today are used: nobody can ask for leave in the past. */
   function suggest(maxLen) { // returns up to 3 ideas for the viewed month
     var first = new Date(S.year, S.month, 1, 12);
     var last = new Date(S.year, S.month + 1, 0, 12);
-    var from = addDays(first, -20), to = addDays(last, 20);
+    var from = addDays(first, -20), to = addDays(last, 20), n0 = new Date(), next = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate() + 1, 12); // next: tomorrow
+    if (last < next) { sugMax = {}; return []; } // the whole month is over
+    if (from < next) from = next; // leave up to today has been taken: it stays, and it stays counted
     // days to plan with = what is left of the active type, plus what is already marked nearby (Apply replaces those)
     var typ = S.active, avail = {}, U = usedByYear(S.active);
     charged().forEach(function (x) {
@@ -2218,7 +2221,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   function renderSuggestions() {
     var box = $('sugg');
     var tn = LV(S.active);
-    $('iTitle').textContent = monthYear(S.year, S.month);
+    $('iTitle').textContent = monthYear(S.year, S.month); $('iPrev').disabled = nowMonth() <= 0;
     $('sugType').value = S.active;
     Array.prototype.forEach.call($('maxSeg').children, function (b) {
       b.setAttribute('aria-pressed', +b.getAttribute('data-max') === S.maxDays ? 'true' : 'false');
@@ -2350,6 +2353,16 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     try { history.pushState(null, '', '#/' + v); } catch (e) { location.hash = '#/' + v; }
     location.reload();
   }
+  function nowMonth() { var n = new Date(); return S.year * 12 + S.month - n.getFullYear() * 12 - n.getMonth(); } // months from now, below 0 is in the past
+  function ideasMonth() { // never open Ideas on a month that is over. If this month has nothing left, go to the next one that has
+    if (nowMonth() > 0) return; // a month ahead that the person chose
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    for (var i = 0; i < 12; i++) {
+      S.year = y + Math.floor((m + i) / 12); S.month = (m + i) % 12;
+      if (suggest(S.maxDays).length) return;
+    }
+    S.year = y; S.month = m;
+  }
   function teamMonth() { // go to the first month in which someone is away, unless somebody is away in the month on screen
     var tk = key(new Date()), pm = S.year + '-' + pad(S.month + 1), ks = [];
     S.team.forEach(function (m) { ks = ks.concat(Object.keys(m.l)); });
@@ -2360,6 +2373,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     var changed = v !== view;
     view = v;
     if (changed && v === 'team') teamMonth();
+    if (changed && v === 'ideas') ideasMonth();
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
       if (a.getAttribute('data-nav') === (v === 'tracker' ? 'plan' : v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

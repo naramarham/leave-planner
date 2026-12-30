@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.0
+
+- **Ideas only suggests days after today.** Past months are skipped, and when this month has nothing left, Ideas opens on the next month that has something
+- **Fixed:** applying an idea could remove leave you had already taken in the weeks before. Leave up to today now always stays
+
 ## 1.12.1
 
 - The Android app is now also a [GitHub release](https://github.com/naramarham/leave-planner/releases/latest), and the app links to it
