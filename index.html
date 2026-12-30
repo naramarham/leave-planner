@@ -290,6 +290,7 @@
   /* Leave balances */
   .bal { display:grid; gap:8px; grid-template-columns:minmax(0,1fr); }
   .bal-row { display:flex; align-items:center; gap:10px; padding:9px 10px; border:1.5px solid var(--border); border-radius:12px; cursor:pointer; transition:border-color .15s, background-color .15s; }
+  .bal-row, .brk { white-space:normal; } /* these hold sentences, so they wrap, unlike other buttons */
   .bal-row.sel { border-color:var(--ink); background:var(--soft); }
   .bal-row .dot { width:12px; height:12px; border-radius:50%; flex:none; background:var(--c); }
   #count select { flex:none; width:62%; }
@@ -304,6 +305,7 @@
   .step input { width:44px; min-width:0; flex:1; height:42px; border:0; border-radius:0; background:none; color:inherit; text-align:center; font:inherit; font-size:16px; font-weight:700; padding:0; -moz-appearance:textfield; appearance:textfield; }
   .step input::-webkit-inner-spin-button, .step input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
   @media (max-width:380px) { .bal-row { gap:8px; padding:8px; } .step button { width:36px; } .step input { width:36px; } }
+  @media (max-width:300px) { .bal-row { flex-wrap:wrap; } .bal-row .bn { flex:1 1 60%; } #count select { width:100%; } } /* folded phones: the buttons get their own line */
   .step.big button { width:60px; height:50px; } .step.big input { height:50px; font-size:20px; }
 
   .note { margin-top:18px; font-size:12px; color:var(--muted); line-height:1.5; }
@@ -789,7 +791,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.17.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.17.2'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
@@ -2326,6 +2328,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   function renderHome() {
     var setup = !S.setup && !sharedView;
     renderOffer();
+    if (setup) { $('suCountry').value = S.country; if (document.activeElement !== $('suBal')) $('suBal').value = quickBal(); }
     $('setup').hidden = !setup || !!offer; $('hero').hidden = setup; $('homeRows').hidden = setup;
     var ty = new Date().getFullYear(), next = null, left = remainingOf('annual', ty);
     allBreaks().forEach(function (b) { if (!next && daysTo(b.end) >= 0) next = b; });
@@ -2648,10 +2651,16 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     open('calendar');
   });
   $('cbGo').addEventListener('click', function () { open(curPlan ? 'plan' : 'ideas'); });
+  /* Quick setup and Settings show the same numbers: a change in one is saved and shown in the other at once */
+  function quickBal() { return balOf('annual', Math.max.apply(null, Object.keys(S.bals).map(Number))); } // the latest year filled in
+  function setQuick(v) { setBal('annual', new Date().getFullYear(), v); Object.keys(S.bals).forEach(function (y) { S.bals[y].annual = days(v); }); } // "each year"
+  $('suBal').addEventListener('change', function () { setQuick(this.value); this.value = quickBal(); save(); renderAll(); });
+  $('suCountry').addEventListener('change', function () { setCountry(this.value); });
   $('suGo').addEventListener('click', function () {
-    setBal('annual', new Date().getFullYear(), $('suBal').value);
+    var y = new Date().getFullYear(), v = days($('suBal').value);
+    if (v !== quickBal()) setQuick(v);
+    else if (balOf('annual', y) === 4) setBal('annual', y, v); // only a later year was filled in, this one still has the starting number
     S.setup = true;
-    if ($('suCountry').value !== S.country) setCountry($('suCountry').value);
     save(); renderAll();
     if (S.ask) toAsked();
   });
@@ -3658,7 +3667,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   applyLang();
   applyTheme();
   pruneLeaves();
-  $('suCountry').value = S.country; $('suBal').value = balOf('annual', new Date().getFullYear());
+  $('suCountry').value = S.country; $('suBal').value = quickBal();
   showView(viewFromHash());
   if (wantPack) addLang(wantPack, true); // this device's own language, on the first visit
   else if (PACK && PACK.v !== PACK_V) getPack(S.lang, function (good) { if (good) { applyLang(); renderAll(); } });

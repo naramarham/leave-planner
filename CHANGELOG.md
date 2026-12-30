@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.2
+
+- **Fixed:** Quick setup and Settings could show different numbers of annual leave days, and finishing Quick setup could replace the number set in Settings. Both now always show the same days and country
+- **Fixed:** long text under a leave balance ran behind the buttons and off the screen
+
 ## 1.17.1
 
 - On computers and tablets, the menu now stays in view while you scroll, as it already did on phones

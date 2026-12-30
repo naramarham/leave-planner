@@ -1,6 +1,48 @@
 {
  "versions": [
   {
+   "v": "1.17.2",
+   "d": "2026-12-30",
+   "fixed": [
+    {
+     "en": "Quick setup and Settings now always show the same number of leave days and the same country",
+     "ur": "فوری سیٹ اپ اور سیٹنگز میں اب چھٹیوں کی تعداد اور ملک ہمیشہ ایک جیسے نظر آتے ہیں",
+     "ar": "يعرض الإعداد السريع والإعدادات الآن دائمًا عدد أيام الإجازة نفسه والبلد نفسه",
+     "zh": "快速设置和设置页面现在始终显示相同的假期天数和国家",
+     "hi": "त्वरित सेटअप और सेटिंग्स में अब छुट्टियों की संख्या और देश हमेशा एक जैसे दिखते हैं",
+     "es": "La configuración rápida y Ajustes ahora muestran siempre los mismos días y el mismo país",
+     "id": "Penyiapan cepat dan Pengaturan kini selalu menampilkan jumlah hari cuti dan negara yang sama",
+     "ms": "Persediaan pantas dan Tetapan kini sentiasa menunjukkan bilangan hari cuti dan negara yang sama",
+     "bn": "দ্রুত সেটআপ ও সেটিংসে এখন সব সময় একই ছুটির সংখ্যা ও একই দেশ দেখা যায়",
+     "de": "Schnelleinrichtung und Einstellungen zeigen jetzt immer dieselben Urlaubstage und dasselbe Land",
+     "fr": "La configuration rapide et les Paramètres affichent désormais toujours les mêmes jours et le même pays",
+     "pt": "A configuração rápida e as Configurações agora mostram sempre os mesmos dias e o mesmo país",
+     "ru": "Быстрая настройка и Настройки теперь всегда показывают одинаковое число дней и одну страну",
+     "tr": "Hızlı kurulum ve Ayarlar artık her zaman aynı izin gününü ve aynı ülkeyi gösteriyor",
+     "fa": "راه‌اندازی سریع و تنظیمات اکنون همیشه تعداد روزهای مرخصی و کشور یکسانی نشان می‌دهند",
+     "ja": "かんたん設定と設定画面に、常に同じ休暇日数と国が表示されるようになりました"
+    },
+    {
+     "en": "Long text under your leave balances no longer runs behind the buttons or off the screen",
+     "ur": "چھٹیوں کے بیلنس کے نیچے لمبی تحریر اب بٹنوں کے پیچھے یا اسکرین سے باہر نہیں جاتی",
+     "ar": "لم يعد النص الطويل أسفل أرصدة الإجازات يختفي خلف الأزرار أو يخرج عن الشاشة",
+     "zh": "假期余额下方的长文字不再被按钮遮挡或超出屏幕",
+     "hi": "छुट्टी बैलेंस के नीचे का लंबा टेक्स्ट अब बटनों के पीछे या स्क्रीन से बाहर नहीं जाता",
+     "es": "El texto largo bajo tus saldos ya no queda detrás de los botones ni se sale de la pantalla",
+     "id": "Teks panjang di bawah saldo cuti tidak lagi tertutup tombol atau keluar dari layar",
+     "ms": "Teks panjang di bawah baki cuti tidak lagi terlindung di belakang butang atau terkeluar dari skrin",
+     "bn": "ছুটির ব্যালেন্সের নিচের লম্বা লেখা আর বোতামের পেছনে বা স্ক্রিনের বাইরে যায় না",
+     "de": "Langer Text unter Ihren Urlaubskonten verschwindet nicht mehr hinter den Tasten oder am Rand",
+     "fr": "Le texte long sous vos soldes ne passe plus derrière les boutons ni hors de l'écran",
+     "pt": "O texto longo abaixo dos seus saldos não fica mais atrás dos botões nem sai da tela",
+     "ru": "Длинный текст под остатком отпуска больше не уходит за кнопки и за край экрана",
+     "tr": "İzin bakiyelerinin altındaki uzun metin artık düğmelerin arkasına veya ekran dışına taşmıyor",
+     "fa": "متن بلند زیر مانده مرخصی دیگر پشت دکمه‌ها یا بیرون از صفحه نمی‌رود",
+     "ja": "休暇残高の下の長い文章が、ボタンの裏や画面の外にはみ出さなくなりました"
+    }
+   ]
+  },
+  {
    "v": "1.17.1",
    "d": "2026-12-30",
    "new": [

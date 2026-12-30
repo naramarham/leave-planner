@@ -146,7 +146,7 @@ The app starts in your browser's language when it is available. Translations wer
 
 ## Quick start
 
-**Latest version:** 1.17.1 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
+**Latest version:** 1.17.2 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 
