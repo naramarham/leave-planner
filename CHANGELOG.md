@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.17.1
+
+- On computers and tablets, the menu now stays in view while you scroll, as it already did on phones
+
 ## 1.17.0
 
 - **What's new.** After every update, the app shows once what changed since the version you had, on the website and in the Android app. It never interrupts a leave request you opened or something you are typing

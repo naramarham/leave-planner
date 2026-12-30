@@ -38,7 +38,7 @@
   body {
     background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.4; min-height:100vh; min-height:100dvh; overflow-x:hidden; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+    line-height:1.4; min-height:100vh; min-height:100dvh; overflow-x:hidden; overflow-x:clip; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
     transition:background-color .25s, color .25s;
   }
   button, select, input { font:inherit; color:inherit; }
@@ -81,7 +81,8 @@
   a:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
   @media (max-width:759px) { .app { padding-bottom:calc(96px + env(safe-area-inset-bottom)); } }
   @media (min-width:760px) {
-    .tabs { position:static; border:1px solid var(--border); border-radius:14px; padding:5px; margin-bottom:18px; }
+    .tabs { position:sticky; top:10px; bottom:auto; border:1px solid var(--border); border-radius:14px; padding:5px; margin-bottom:18px; box-shadow:0 -10px 0 4px var(--bg); } /* the shadow hides the page in the gap above. The menu stays in view while the page scrolls, like the bar at the bottom on phones */
+    html { scroll-padding-top:84px; } /* whatever the page jumps to must not end up behind the menu */
     .tabs a { flex-direction:row; justify-content:center; gap:8px; font-size:14px; padding:9px 0; }
   }
 
@@ -788,7 +789,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.17.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.17.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };

@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "v": "1.17.1",
+   "d": "2026-12-30",
+   "new": [
+    {
+     "en": "On computers and tablets, the menu now stays in view while you scroll",
+     "ur": "کمپیوٹر اور ٹیبلٹ پر اب اسکرول کرتے وقت بھی مینو نظر آتا رہتا ہے",
+     "ar": "على أجهزة الكمبيوتر والأجهزة اللوحية تبقى القائمة ظاهرة أثناء التمرير",
+     "zh": "在电脑和平板上，滚动页面时菜单始终可见",
+     "hi": "कंप्यूटर और टैबलेट पर अब स्क्रॉल करते समय भी मेनू दिखता रहता है",
+     "es": "En ordenadores y tabletas, el menú sigue visible al desplazarte",
+     "id": "Di komputer dan tablet, menu kini tetap terlihat saat Anda menggulir",
+     "ms": "Pada komputer dan tablet, menu kini kekal kelihatan semasa anda menatal",
+     "bn": "কম্পিউটার ও ট্যাবলেটে এখন স্ক্রল করলেও মেনু দেখা যায়",
+     "de": "Auf Computern und Tablets bleibt das Menü beim Scrollen jetzt sichtbar",
+     "fr": "Sur ordinateur et tablette, le menu reste visible pendant le défilement",
+     "pt": "Em computadores e tablets, o menu agora fica visível ao rolar a página",
+     "ru": "На компьютерах и планшетах меню остаётся на виду при прокрутке",
+     "tr": "Bilgisayar ve tabletlerde menü artık kaydırırken görünür kalıyor",
+     "fa": "در رایانه و تبلت، منو هنگام پیمایش صفحه همچنان دیده می‌شود",
+     "ja": "パソコンとタブレットで、スクロール中もメニューが表示されたままになりました"
+    }
+   ]
+  },
+  {
    "v": "1.17.0",
    "d": "2026-12-30",
    "new": [
