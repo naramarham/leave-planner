@@ -384,6 +384,14 @@
     <div><b id="updMsg"></b><p class="note" style="margin-top:2px">Updating keeps your leaves and settings.</p></div>
     <div class="actions"><button class="btn primary" id="updGo">Update now</button><button class="btn" id="updLater">Later</button></div>
   </div>
+  <div class="card upd" id="csOffer" hidden>
+    <h2 id="csTitle"></h2>
+    <p class="note" style="margin-top:0">This sets the holidays, weekend and leave rules of your company. Your marked leave, notes and team stay on this device.</p>
+    <ul class="hols" id="csList"></ul>
+    <label class="sw" id="csLimBox"><span>Also use these leave limits</span><input type="checkbox" role="switch" id="csLim" checked></label>
+    <p class="warn" id="csWarn" hidden></p>
+    <div class="actions"><button class="btn primary" id="csUse">Use this setup</button><button class="btn" id="csNo">Dismiss</button></div>
+  </div>
   <div class="card upd" id="askCard" hidden>
     <h2>Leave request</h2>
     <p id="askTxt" class="note" style="margin-top:0"></p><p id="askMsg" class="quote" hidden></p>
@@ -501,7 +509,8 @@
       <p class="line" id="sumLine"></p>
       <div class="strip" id="strip"></div>
       <p class="warn" id="warn" hidden></p>
-      <div class="field" id="noteBox"><label class="f" for="noteIn">Why you need this leave (optional)</label><input class="fi" id="noteIn" maxlength="300"><p class="hint">The reason is included when you share, copy or download this plan as a link, text, HTML or calendar file.</p></div>
+      <div class="field" id="noteBox"><label class="f" for="noteIn">Why you need this leave (optional)</label><input class="fi" id="noteIn" maxlength="300"><p class="hint">The reason is included when you share, copy or download this plan as a link, text, HTML or calendar file.</p>
+        <div class="field"><label class="f" for="coverIn">Who covers for you (optional)</label><input class="fi" id="coverIn" maxlength="60"></div></div>
     </div>
     <div class="card">
       <h2>Send it</h2>
@@ -523,6 +532,13 @@
       </div>
       <p class="hint" id="scopeHint"></p>
       <div class="field" id="plNm"><label class="f" for="plName">Your name</label><input class="fi" id="plName" maxlength="60"><p class="hint">Your manager sees this name when they open your link.</p></div>
+    </div>
+    <div class="card" id="aqCard" hidden>
+      <h2>Request in words</h2>
+      <p class="note" style="margin:0 0 10px">Ready to paste into an email or your HR portal. You can change it first.</p>
+      <label class="sw" id="aqEnBox" hidden><span>Write it in English</span><input type="checkbox" role="switch" id="aqEn"></label>
+      <textarea class="fi" id="aqText" rows="12" dir="auto" aria-label="Request in words"></textarea>
+      <div class="actions"><button class="btn primary" id="aqCopy">Copy text</button><button class="btn" id="aqShare">Share</button></div>
     </div>
   </section>
 
@@ -681,6 +697,13 @@
       <div class="field"><label class="f" for="coDate">Date (repeats every year)</label><input class="fi" type="date" id="coDate"></div>
       <div class="actions"><button class="btn primary" id="coAdd">Add holiday</button><button class="btn" id="bResetHol">Reset custom holidays</button></div>
     </div>
+    <div class="card" id="csCard">
+      <h2>Share your company setup</h2>
+      <p class="hint" style="margin:0 0 12px">Set up the holidays, weekend and rules once, then send one link to your colleagues. Your own leave, notes and team are not in it.</p>
+      <label class="f" for="csName">Company name (optional)</label><input class="fi" id="csName" maxlength="60">
+      <label class="sw" style="border-top:0;margin-top:6px"><span>Include leave limits</span><input type="checkbox" role="switch" id="csInc" checked></label>
+      <div class="actions"><button class="btn primary" id="csGo">Share setup link</button></div>
+    </div>
     <div class="card" id="backup">
       <h2>Backup and restore</h2>
       <p class="note" style="margin-top:0">Your plan is saved on this device only. Clearing the app's storage or data, clearing your browser's site data, or uninstalling the app deletes it. Keep a backup so you can bring everything back.</p>
@@ -763,11 +786,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.15.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.16.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 18, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 19, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1188,6 +1211,34 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "Add holiday": ["چھٹی شامل کریں","إضافة عطلة","添加假日","छुट्टी जोड़ें","Añadir festivo"],
     "Enter a name and a date.": ["نام اور تاریخ درج کریں۔","أدخل اسمًا وتاريخًا.","请输入名称和日期。","नाम और तारीख भरें।","Escribe un nombre y una fecha."],
     "{x} added. It repeats every year.": ["{x} شامل ہو گئی۔ یہ ہر سال دہرائی جائے گی۔","تمت إضافة {x}. تتكرر كل سنة.","已添加{x}。每年重复。","{x} जोड़ी गई। यह हर साल दोहराई जाएगी।","{x} añadido. Se repite cada año."],
+    "Who covers for you (optional)": ["آپ کی جگہ کون کام کرے گا (اختیاری)","من ينوب عنك (اختياري)","由谁代班（可选）","आपकी जगह कौन काम करेगा (वैकल्पिक)","Quién te cubre (opcional)"],
+    "Covered by": ["ذمہ داری","ينوب عنه","代班人","ज़िम्मेदारी","Cubre"],
+    "Request in words": ["درخواست الفاظ میں","الطلب مكتوبًا","文字申请","शब्दों में अनुरोध","Solicitud por escrito"],
+    "Ready to paste into an email or your HR portal. You can change it first.": ["ای میل یا HR پورٹل میں پیسٹ کرنے کے لیے تیار۔ آپ پہلے اس میں تبدیلی کر سکتے ہیں۔","جاهز للصق في رسالة بريد أو في بوابة الموارد البشرية. يمكنك تعديله أولًا.","可直接粘贴到邮件或人事系统，也可以先修改。","ईमेल या HR पोर्टल में पेस्ट करने के लिए तैयार। आप पहले इसे बदल सकते हैं।","Lista para pegar en un correo o en el portal de RR. HH. Puedes cambiarla antes."],
+    "Write it in English": ["انگریزی میں لکھیں","اكتبه بالإنجليزية","用英文书写","अंग्रेज़ी में लिखें","Escribirla en inglés"],
+    "Hello,": ["السلام علیکم،","مرحبًا،","您好，","नमस्ते,","Hola:"],
+    "I would like to request leave on {a}: {l}.": ["میں {a} کو چھٹی کی درخواست کرنا چاہتا/چاہتی ہوں: {l}۔","أود طلب إجازة يوم {a}: {l}.","我想申请{a}休假：{l}。","मैं {a} को छुट्टी का अनुरोध करना चाहता/चाहती हूँ: {l}।","Quisiera solicitar permiso el {a}: {l}."],
+    "I would like to request leave from {a} to {b}: {l}.": ["میں {a} سے {b} تک چھٹی کی درخواست کرنا چاہتا/چاہتی ہوں: {l}۔","أود طلب إجازة من {a} إلى {b}: {l}.","我想申请从{a}到{b}休假：{l}。","मैं {a} से {b} तक छुट्टी का अनुरोध करना चाहता/चाहती हूँ: {l}।","Quisiera solicitar permiso del {a} al {b}: {l}."],
+    "I will be back at work on {d}.": ["میں {d} کو کام پر واپس آؤں گا/گی۔","سأعود إلى العمل يوم {d}.","我将于{d}返回工作。","मैं {d} को काम पर लौटूँगा/लौटूँगी।","Volveré al trabajo el {d}."],
+    "{x} will cover for me while I am away.": ["میری غیر موجودگی میں {x} میرا کام سنبھالیں گے۔","سينوب عني {x} أثناء غيابي.","我不在期间由{x}代班。","मेरी अनुपस्थिति में {x} मेरा काम संभालेंगे।","{x} me cubrirá mientras esté fuera."],
+    "Please let me know if these dates work for you.": ["براہ کرم بتائیں کہ کیا یہ تاریخیں مناسب ہیں۔","يرجى إخباري إن كانت هذه التواريخ مناسبة.","请告知这些日期是否合适。","कृपया बताएँ कि क्या ये तारीखें ठीक हैं।","Por favor, dime si estas fechas te parecen bien."],
+    "Thank you,": ["شکریہ،","شكرًا لك،","谢谢，","धन्यवाद,","Gracias,"],
+    "Use your leave before it is lost": ["اپنی چھٹیاں ضائع ہونے سے پہلے استعمال کریں","استخدم إجازتك قبل أن تضيع","请在休假作废前使用","छुट्टियाँ खत्म होने से पहले इस्तेमाल करें","Usa tus días antes de perderlos"],
+    "Company setup": ["کمپنی کا سیٹ اپ","إعداد الشركة","公司设置","कंपनी सेटअप","Configuración de la empresa"],
+    "This sets the holidays, weekend and leave rules of your company. Your marked leave, notes and team stay on this device.": ["یہ آپ کی کمپنی کی تعطیلات، ویک اینڈ اور چھٹی کے اصول سیٹ کرتا ہے۔ آپ کی نشان زد چھٹیاں، نوٹس اور ٹیم اسی ڈیوائس پر رہیں گے۔","يضبط هذا عطل شركتك وعطلة نهاية الأسبوع وقواعد الإجازات. تبقى إجازاتك المحددة وملاحظاتك وفريقك على هذا الجهاز.","这会设置贵公司的假日、周末和休假规则。您标记的休假、备注和团队仍保留在此设备上。","यह आपकी कंपनी की छुट्टियाँ, सप्ताहांत और छुट्टी के नियम सेट करता है। आपकी चिह्नित छुट्टियाँ, नोट और टीम इसी डिवाइस पर रहते हैं।","Esto ajusta los festivos, el fin de semana y las reglas de permisos de tu empresa. Tus días marcados, notas y equipo se quedan en este dispositivo."],
+    "Also use these leave limits": ["چھٹیوں کی یہ حد بھی استعمال کریں","استخدم أيضًا حدود الإجازات هذه","同时使用这些休假额度","छुट्टियों की यह सीमा भी इस्तेमाल करें","Usar también estos límites de permisos"],
+    "Use this setup": ["یہ سیٹ اپ استعمال کریں","استخدم هذا الإعداد","使用此设置","यह सेटअप इस्तेमाल करें","Usar esta configuración"],
+    "Share your company setup": ["اپنی کمپنی کا سیٹ اپ شیئر کریں","شارك إعداد شركتك","分享公司设置","अपनी कंपनी का सेटअप शेयर करें","Comparte la configuración de tu empresa"],
+    "Set up the holidays, weekend and rules once, then send one link to your colleagues. Your own leave, notes and team are not in it.": ["تعطیلات، ویک اینڈ اور اصول ایک بار سیٹ کریں، پھر اپنے ساتھیوں کو ایک لنک بھیجیں۔ آپ کی اپنی چھٹیاں، نوٹس اور ٹیم اس میں شامل نہیں۔","اضبط العطل وعطلة نهاية الأسبوع والقواعد مرة واحدة، ثم أرسل رابطًا واحدًا إلى زملائك. لا يتضمن إجازاتك أو ملاحظاتك أو فريقك.","只需设置一次假日、周末和规则，然后把一个链接发给同事。其中不包含您自己的休假、备注和团队。","छुट्टियाँ, सप्ताहांत और नियम एक बार सेट करें, फिर अपने साथियों को एक लिंक भेजें। आपकी अपनी छुट्टियाँ, नोट और टीम इसमें नहीं हैं।","Ajusta los festivos, el fin de semana y las reglas una vez y envía un solo enlace a tus compañeros. No incluye tus permisos, notas ni equipo."],
+    "Company name (optional)": ["کمپنی کا نام (اختیاری)","اسم الشركة (اختياري)","公司名称（可选）","कंपनी का नाम (वैकल्पिक)","Nombre de la empresa (opcional)"],
+    "Include leave limits": ["چھٹیوں کی حد شامل کریں","تضمين حدود الإجازات","包含休假额度","छुट्टियों की सीमा शामिल करें","Incluir los límites de permisos"],
+    "Share setup link": ["سیٹ اپ لنک شیئر کریں","مشاركة رابط الإعداد","分享设置链接","सेटअप लिंक शेयर करें","Compartir enlace"],
+    "Holidays turned off": ["بند کی گئی تعطیلات","عطل متوقفة","已关闭的假日","बंद की गई छुट्टियाँ","Festivos desactivados"],
+    "Added holidays": ["شامل کی گئی تعطیلات","عطل مضافة","已添加的假日","जोड़ी गई छुट्टियाँ","Festivos añadidos"],
+    "Leave limits": ["چھٹیوں کی حد","حدود الإجازات","休假额度","छुट्टियों की सीमा","Límites de permisos"],
+    "{l} on your calendar will be given back, because they are days off in this setup.": ["آپ کے کیلنڈر سے واپس مل جائیں گی: {l}، کیونکہ اس سیٹ اپ میں یہ چھٹی کے دن ہیں۔","ستُعاد إليك من تقويمك: {l}، لأنها أيام عطلة في هذا الإعداد.","日历上的{l}将退还给您，因为在此设置中这些是休息日。","आपके कैलेंडर से वापस मिलेंगी: {l}, क्योंकि इस सेटअप में ये छुट्टी के दिन हैं।","Recuperarás de tu calendario: {l}, porque son días libres en esta configuración."],
+    "Company setup is in use": ["کمپنی کا سیٹ اپ لاگو ہو گیا","إعداد الشركة قيد الاستخدام","公司设置已启用","कंपनी सेटअप लागू है","Configuración de la empresa en uso"],
+    "Request for leave": ["چھٹی کی درخواست","طلب إجازة","休假申请","छुट्टी का अनुरोध","Solicitud de permiso"],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1416,7 +1467,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   function good(k) { return /^20\d\d-\d\d-\d\d$/.test(k) && key(parse(k)) === k; }
   function txt(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, n) : ''; }
   var STATUS = ['', 'applied', 'ok', 'talk', 'no'];
-  /* notes: { firstDay: { t: why, s: status, r: manager's comment, b: manager's name, k: the leave days the status is for, x: dates changed } }
+  /* notes: { firstDay: { t: why, s: status, r: manager's comment, b: manager's name, k: the leave days the status is for, x: dates changed, c: who covers } }
      wish:  [{ a, b, t: type, n: note }]      said: { person: { day: my answer } }      team: [{ n: name, i: id, l: { day: type }, g: { firstDay: status }, p: the link, k: key of the phone it came from }]      ask: { u: who asks, a, b, m: message } */
   function plainText(v, n) { return txt(v, n).replace(/[<>"]/g, '').trim(); }
   function cleanOff(x) { var r = {}; Object.keys(plain(x) ? x : {}).slice(0, 60).forEach(function (n) { if (n && plainText(n, 90) === n) r[n] = 1; }); return r; }
@@ -1425,7 +1476,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     var nt = {}, tm = [], q = o.ask, w = o.asked;
     Object.keys(o.notes && typeof o.notes === 'object' ? o.notes : {}).forEach(function (k) {
       var m = o.notes[k]; if (!good(k) || !m || typeof m !== 'object') return;
-      nt[k] = { t: txt(m.t, 300), s: STATUS.indexOf(m.s) > -1 ? m.s : '', r: txt(m.r, 500), b: txt(m.b, 60), k: txt(m.k, 5000), x: !!m.x };
+      nt[k] = { t: txt(m.t, 300), s: STATUS.indexOf(m.s) > -1 ? m.s : '', r: txt(m.r, 500), b: txt(m.b, 60), k: txt(m.k, 5000), x: !!m.x }; if (txt(m.c, 60)) nt[k].c = txt(m.c, 60);
     });
     (Array.isArray(o.team) ? o.team : []).slice(0, 200).forEach(function (m) {
       if (!m || !txt(m.n, 60)) return;
@@ -1498,6 +1549,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   }
   var anchor = null, selKey = null, scope = 'break', view = 'home';
 
+  var OFFER = 'lpSetup', offer = null; // a company setup that was opened from a link and is waiting for an answer
   var answers = {}; // the manager's answer to each break, nothing is chosen for them
   var sharedView = false, sharedName = '', ownLeaves = {}, joined = '', joinedNew = null, part = false, teamDay = '', from = '', fromTeam = false; // fromTeam: a manager opened a saved answer from the Team page
   var SNAME = { '': 'Not applied yet', applied: 'Applied', ok: 'Approved', talk: 'Needs discussion', no: 'Not approved' };
@@ -2204,7 +2256,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     // plan = the block plus one workday before and the return day after (used by the exports)
     var plan = { start: best.start, end: best.end, len: best.len, back: back, leaves: inKeys, used: inKeys.length,
                  over: over, typeOf: typeOf, extra: inKeys.filter(function (k) { return !leaveSet[k] || status(parse(k)) !== 'leave'; }).length,
-                 byType: {}, tent: [], hols: [], days: [], note: metaOf(best).t };
+                 byType: {}, tent: [], hols: [], days: [], note: metaOf(best).t, cover: metaOf(best).c || '' };
     for (var oy = best.start.getFullYear(); oy <= best.end.getFullYear(); oy++) TYPES.forEach(function (t) {
       var r = remainingOf(t.id, oy);
       if (!sharedView && r < 0 && inKeys.some(function (k) { return +k.slice(0, 4) === oy && typeOf[k] === t.id; })) over.push(T('{t} {y} by {n}', { t: T(t.name), y: oy, n: -r }));
@@ -2275,7 +2327,8 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   function inDays(n) { return n <= 0 ? T('today') : (n === 1 ? T('tomorrow') : T('in {d}', { d: N(n, 'day') })); }
   function renderHome() {
     var setup = !S.setup && !sharedView;
-    $('setup').hidden = !setup; $('hero').hidden = setup; $('homeRows').hidden = setup;
+    renderOffer();
+    $('setup').hidden = !setup || !!offer; $('hero').hidden = setup; $('homeRows').hidden = setup;
     var ty = new Date().getFullYear(), next = null, left = remainingOf('annual', ty);
     allBreaks().forEach(function (b) { if (!next && daysTo(b.end) >= 0) next = b; });
     homeBreak = next;
@@ -2621,7 +2674,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   });
   $('brks').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.brk') : null;
-    if (b) { selKey = b.getAttribute('data-k'); renderSummary(); }
+    if (b) { selKey = b.getAttribute('data-k'); if (document.activeElement) document.activeElement.blur(); renderAll(); } // everything, because the reason and the request belong to one break
   });
   $('sugType').addEventListener('change', function () { S.active = $('sugType').value; save(); renderAll(); });
   function applyScope() {
@@ -2887,6 +2940,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     if (p.extra) t += T('Leave days that fall on holidays or weekends: {n}.', { n: p.extra }) + '\n';
     if (p.hols.length) t += T('Public holidays') + ': ' + p.hols.map(function (h) { return short(h.d) + ' ' + h.name + (h.tent ? ' (' + T('Tentative') + ')' : ''); }).join('; ') + '\n';
     if (p.note) t += T('Reason') + ': ' + p.note + '\n';
+    if (p.cover) t += T('Covered by') + ': ' + p.cover + '\n';
     t += T('Back at work') + ': ' + long(p.back);
     if (p.tent.length) t += '\n' + tentLine(p);
     if (p.over.length) t += '\n' + T('Over your leave balance: {x}.', { x: p.over.join(', ') });
@@ -3170,7 +3224,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       '<title>' + esc(titleText(p)) + '</title><style>' + css + '</style></head><body>' +
       '<h1>' + esc(titleText(p)) + '</h1><div class="wrap"><div class="row">' + cards + '</div></div>' +
       '<p class="head">' + esc(headline(p)) + '</p>' +
-      (p.note ? '<p class="head">' + T('Reason') + ': ' + esc(p.note) + '</p>' : '') +
+      (p.note ? '<p class="head">' + T('Reason') + ': ' + esc(p.note) + '</p>' : '') + (p.cover ? '<p class="head">' + T('Covered by') + ': ' + esc(p.cover) + '</p>' : '') +
       (p.tent.length ? '<p class="warn">' + esc(tentLine(p)) + '</p>' : '') +
       '<div class="legend">' + legend + '</div></body></html>';
   }
@@ -3338,6 +3392,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     if (Object.keys(S.off[S.country] || {}).length) o.x = Object.keys(S.off[S.country]).sort(); // company holidays, so that both sides count the same days
     if (Object.keys(S.own[S.country] || {}).length) o.z = S.own[S.country];
     Object.keys(S.notes).forEach(function (k) { if (S.notes[k].t && !(a && (k < a || k > b))) (o.n = o.n || {})[k.replace(/-/g, '').slice(2)] = S.notes[k].t; });
+    Object.keys(S.notes).forEach(function (k) { if (S.notes[k].c && !(a && (k < a || k > b))) (o.j = o.j || {})[day6(k)] = S.notes[k].c; });
     if (S.name) o.u = S.name;
     if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12) || 'a'; save(); }
     o.i = S.uid; // tells two people with the same name apart
@@ -3377,6 +3432,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       part = Array.isArray(o.q); // only a part of somebody's plan
       S.notes = {}; sharedName = txt(o.u, 60); ownLeaves = leaveSet;
       Object.keys(o.n && typeof o.n === 'object' ? o.n : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) S.notes[unKey(t)] = { t: txt(o.n[t], 300), s: '' }; });
+      Object.keys(plain(o.j) ? o.j : {}).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t)) && txt(o.j[t], 60)) (S.notes[unKey(t)] = S.notes[unKey(t)] || { t: '', s: '' }).c = txt(o.j[t], 60); });
       S.country = o.c; S.weekend = (o.w === 'sun' || o.w === 'fri-sat') ? o.w : 'sat-sun';
       S.offset = [-1, 0, 1, 2].indexOf(o.o) > -1 ? o.o : cur().offset;
       var yy = parseInt(o.y, 10), mm = parseInt(o.m, 10);
@@ -3591,7 +3647,9 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   if (wantPack) addLang(wantPack, true); // this device's own language, on the first visit
   else if (PACK && PACK.v !== PACK_V) getPack(S.lang, function (good) { if (good) { applyLang(); renderAll(); } });
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () {});
+  if (!sharedView) try { var kept = sessionStorage.getItem(OFFER); if (kept && !takeOffer(kept)) kept = null; } catch (e) {} // the page was reloaded before the person decided
   readIncoming();
+  if (offer) renderAll();
   getFix();
   document.addEventListener('visibilitychange', function () { if (!document.hidden) getFix(); });
   if (joined && joinedNew) toast(newDates(joinedNew), T('Undo'), function () { S.team = S.team.map(function (m) { return m === joinedNew.b ? joinedNew.a : m; }); save(); renderAll(); });
@@ -3610,7 +3668,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   /* ---------- Notes, tracker and reminders ---------- */
   function daysIn(b) { var s = key(b.start), e = key(b.end); return Object.keys(leaveSet).filter(function (k) { return k >= s && k <= e; }).sort(); }
   function metaKey(b) { var s = key(b.start), e = key(b.end); return Object.keys(S.notes).filter(function (k) { return k >= s && k <= e; }).sort()[0]; }
-  function metaOf(b) { return S.notes[metaKey(b)] || { t: '', s: '', r: '', b: '' }; }
+  function metaOf(b) { return S.notes[metaKey(b)] || { t: '', s: '', r: '', b: '', c: '' }; }
   function setMeta(b, patch) {
     var old = metaKey(b), m = { t: '', s: '', r: '', b: '', k: '', x: false }, x, ks = daysIn(b);
     if (!ks.length) return;
@@ -3625,7 +3683,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     if (Object.keys(S.notes).length) allBreaks().forEach(function (b) {
       var k = metaKey(b), m = S.notes[k]; if (!m) return;
       if (m.s && m.k !== daysIn(b).join()) { m.s = ''; m.x = true; }
-      if (m.t || m.s || m.r || m.x) keep[k] = m;
+      if (m.t || m.s || m.r || m.x || m.c) keep[k] = m;
     });
     S.notes = keep;
   }
@@ -3642,12 +3700,12 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     var bs = asks(), today = key(new Date());
     $('replyCard').hidden = !bs.length; $('rpTeam').hidden = !sharedName || fromTeam || from === 'bad';
     $('rpBreaks').innerHTML = bs.map(function (b, i) {
-      var p = buildPlan(b), t = metaOf(b).t;
+      var p = buildPlan(b), t = p.note, cv = p.cover;
       function stat(k, v) { return '<div class="stat"><div class="k">' + T(k) + '</div><div class="v">' + v + '</div></div>'; }
       return '<div class="rq"><b>' + span(b.start, b.end) + ' (' + b.end.getFullYear() + ')</b>' +
         '<div class="stats">' + stat('Leaves used', p.used) + stat('Days off', p.len) + stat('Back at work', short(p.back)) + '</div>' +
         (p.extra ? '<p class="line">' + T('Leave days that fall on holidays or weekends: {n}.', { n: p.extra }) + '</p>' : '') + '<div class="strip">' + chips(p) + '</div>' +
-        (t ? '<p class="quote">' + T('Reason') + ': ' + esc(t) + '</p>' : '') + (p.tent.length ? '<p class="warn">' + esc(tentText(p)) + '</p>' : '') +
+        (t ? '<p class="quote">' + T('Reason') + ': ' + esc(t) + '</p>' : '') + (cv ? '<p class="quote">' + T('Covered by') + ': ' + esc(cv) + '</p>' : '') + (p.tent.length ? '<p class="warn">' + esc(tentText(p)) + '</p>' : '') +
         '<p class="f" style="margin:16px 0 0;font-size:14px;font-weight:700">' + T('Your answer') + '</p><div class="ans" role="radiogroup" aria-label="' + T('Your answer') + ': ' + span(b.start, b.end) + '">' + ['ok', 'talk', 'no'].map(function (a) {
           return '<button type="button" role="radio" aria-checked="' + (answers[i] === a) + '" data-i="' + i + '" data-a="' + a + '">' + T(SNAME[a]) + '</button>';
         }).join('') + '</div></div>';
@@ -3667,19 +3725,29 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     });
     return out;
   }
+  function yearEnd() { // days that will be lost on 31 December, in words. Sick leave is left out on purpose: nobody should be told to use it up
+    var y = new Date().getFullYear(), end = new Date(y, 11, 31, 12);
+    return { d: end, l: ['annual', 'casual'].map(function (t) {
+      var p = partsOf(t, y, usedByYear(t)), n = Math.max(0, p.own - S.carry[t]);
+      return n ? T('{l} will be lost after {d}.', { l: N(n, 'leave day') + ' (' + T(TYPE[t].name) + ')', d: short(end) }) : '';
+    }).filter(Boolean) };
+  }
   function alerts() { // what the Android app shows as notifications: [{ k: key, at: time, end: time, h: title, t: text }]
     var out = [], now = Date.now();
     if (!S.rem) return out;
-    function add(k, d, h, t) {
+    function add(k, d, h, t, lead) { // lead: days before, when it is not the person's own number
       var end = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
       function when(y, m, x) { return new Date(y, m, x, Math.floor(S.remAt / 60), S.remAt % 60).getTime(); }
-      var at = when(d.getFullYear(), d.getMonth(), d.getDate() - S.rem), n = new Date();
+      var L = lead || S.rem, at = when(d.getFullYear(), d.getMonth(), d.getDate() - L), n = new Date();
+      if (lead && when(d.getFullYear(), d.getMonth(), d.getDate() - S.rem) <= now) return; // too late for the early one, the usual one follows
       if (at <= now) { at = when(n.getFullYear(), n.getMonth(), n.getDate()); if (at <= now) at = when(n.getFullYear(), n.getMonth(), n.getDate() + 1); } // the day has passed: the next time the clock shows the chosen time
-      if (at < end) out.push({ k: k + key(d) + '-' + S.rem + (S.remAt === 540 ? '' : '-' + S.remAt), at: at, end: end, h: h, t: t }); // the app shows each key once
+      if (at < end) out.push({ k: k + key(d) + '-' + L + (S.remAt === 540 ? '' : '-' + S.remAt), at: at, end: end, h: h, t: t }); // the app shows each key once
     }
     allBreaks().forEach(function (b) { if (!metaOf(b).s) add('b', b.start, T('Time to apply for leave'), span(b.start, b.end) + ' · ' + N(b.used, 'leave')); });
     S.wish.forEach(function (w) { add('w' + w.t + w.b, parse(w.a), T('Time to apply for leave'), span(parse(w.a), parse(w.b)) + ' · ' + LV(w.t)); });
     due().forEach(function (x, i) { add('d' + i, x.d, T('Reminders'), x.t); });
+    var ye = yearEnd(); // twice: early enough to plan something, and once more at the usual time
+    if (ye.l.length) { add('y', ye.d, T('Use your leave before it is lost'), ye.l.join(' ')); if (S.rem < 60) add('y', ye.d, T('Use your leave before it is lost'), ye.l.join(' '), 60); }
     return out.sort(function (a, b) { return a.at - b.at; });
   }
   function renderReminders() {
@@ -3697,7 +3765,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   window.lpNotify = function () { renderAll(); }; // the Android app: the permission may have changed
   Array.prototype.forEach.call(document.querySelectorAll('[data-allow]'), function (b) { b.addEventListener('click', function () { APP.askNotify(); }); });
   function reminders() {
-    var out = [], y = new Date().getFullYear(), end = new Date(y, 11, 31, 12);
+    var out = []; // texts, or { t: text } for days that expire, which open Ideas
     if (!S.rem) return out;
     allBreaks().forEach(function (b) {
       var n = daysTo(b.start);
@@ -3707,18 +3775,15 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       var a = parse(w.a), n = daysTo(a);
       if (n >= 0 && n <= S.rem) out.push(T('You are thinking about leave on {r}. It starts {w}.', { r: span(a, parse(w.b)), w: inDays(n) }));
     });
-    due().forEach(function (x) { if (daysTo(x.d) <= 60) out.push(x.t); });
-    if (daysTo(end) <= 60) ['annual', 'casual'].forEach(function (t) {
-      var p = partsOf(t, y, usedByYear(t)), n = Math.max(0, p.own - S.carry[t]);
-      if (n) out.push(T('{l} will be lost after {d}.', { l: N(n, 'leave day') + ' (' + T(TYPE[t].name) + ')', d: short(end) }));
-    });
+    due().forEach(function (x) { if (daysTo(x.d) <= 60) out.push({ t: x.t }); });
+    var ye = yearEnd(); if (daysTo(ye.d) <= 60) ye.l.forEach(function (t) { out.push({ t: t }); });
     return out;
   }
   function renderTracker() {
     var list = sharedView ? [] : reminders(), off = !S.setup || sharedView;
     var blocked = !sharedView && S.setup && renderReminders();
     $('remCard').hidden = off || !(list.length || blocked);
-    $('remList').innerHTML = list.map(function (x) { return '<a class="rem" href="#/tracker">' + esc(x) + '</a>'; }).join('');
+    $('remList').innerHTML = list.map(function (x) { return x.t ? '<a class="rem" href="#/ideas">' + esc(x.t) + ' <b>' + T('Show me ideas') + '</b></a>' : '<a class="rem" href="#/tracker">' + esc(x) + '</a>'; }).join('');
     $('hrTk').hidden = sharedView;
     var q = S.ask, cal = view === 'calendar';
     $('askCard').hidden = sharedView || !q || !(view === 'home' || (cal && S.setup));
@@ -3735,12 +3800,14 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     $('noteBox').hidden = !m;
     if (document.activeElement !== $('plName')) $('plName').value = S.name;
     if (m && document.activeElement !== $('noteIn')) $('noteIn').value = m.t;
+    if (m && document.activeElement !== $('coverIn')) $('coverIn').value = m.c || '';
+    renderAsk();
     if (sharedView) { renderRequest(); return; }
     if (view !== 'tracker') return;
     var bs = allBreaks();
     $('tkList').innerHTML = bs.length ? bs.map(function (b, i) {
       var m = metaOf(b);
-      return '<div class="tk"><b>' + span(b.start, b.end) + ' (' + b.end.getFullYear() + ')</b><small>' + offText(b.len) + ' · ' + N(b.used, 'leave') + (m.t ? ' · ' + esc(m.t) : '') + '</small>' +
+      return '<div class="tk"><b>' + span(b.start, b.end) + ' (' + b.end.getFullYear() + ')</b><small>' + offText(b.len) + ' · ' + N(b.used, 'leave') + (m.t ? ' · ' + esc(m.t) : '') + (m.c ? ' · ' + T('Covered by') + ': ' + esc(m.c) : '') + '</small>' +
         '<select data-i="' + i + '" aria-label="' + T('Status') + ': ' + span(b.start, b.end) + '">' + statusOpts(STATUS) + '</select>' +
         (m.x ? '<p class="warn">' + T('The dates changed after the last answer, so check it again.') + '</p>' : '') +
         (m.r ? '<p class="quote">' + esc((m.b ? m.b + ': ' : '') + m.r) + '</p>' : '') + '</div>';
@@ -3751,7 +3818,35 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     }).join('') : '';
   }
   function curBreak() { return pickBreak(allBreaks()); }
-  $('noteIn').addEventListener('input', function () { var b = curBreak(); if (b) { setMeta(b, { t: txt(this.value, 300) }); curPlan.note = txt(this.value, 300); save(); renderBackup(); } });
+  $('noteIn').addEventListener('input', function () { var b = curBreak(); if (b) { setMeta(b, { t: txt(this.value, 300) }); curPlan.note = txt(this.value, 300); save(); renderBackup(); renderAsk(); } });
+  $('coverIn').addEventListener('input', function () { var b = curBreak(); if (b) { setMeta(b, { c: txt(this.value, 60) }); curPlan.cover = txt(this.value, 60); save(); renderBackup(); renderAsk(); } });
+  /* A request in plain words, for an email or an HR portal. The person can edit it, and it is only written again when the plan itself changes. */
+  var AEN = 'leavePlannerAskEn', askEn = false; try { askEn = localStorage.getItem(AEN) === '1'; } catch (e) {}
+  function askText(p) {
+    var en = EN || askEn, ks = p.leaves.filter(function (k) { return leaveSet[k]; }), w = p.cover.trim(), f = new Intl.DateTimeFormat(en ? 'en-GB' : LOC, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    function say(k, v) { return en ? k.replace(/\{(\w+)\}/g, function (m, x) { return v && v[x] !== undefined ? v[x] : m; }) : T(k, v); }
+    function day(k) { return f.format(typeof k === 'string' ? parse(k) : k); }
+    if (!ks.length) return '';
+    var l = TYPES.filter(function (t) { return p.byType[t.id]; }).map(function (t) { var n = p.byType[t.id]; return (en ? n + ' leave day' + (n === 1 ? '' : 's') : N(n, 'leave day')) + ' (' + say(t.name) + ')'; }).join(', ');
+    return say('Request for leave') + '\n\n' + say('Hello,') + '\n\n' +
+      (ks.length === 1 ? say('I would like to request leave on {a}: {l}.', { a: day(ks[0]), l: l }) : say('I would like to request leave from {a} to {b}: {l}.', { a: day(ks[0]), b: day(ks[ks.length - 1]), l: l })) +
+      ' ' + say('I will be back at work on {d}.', { d: day(p.back) }) + '\n' +
+      (p.note.trim() ? say('Reason') + ': ' + p.note.trim() + '\n' : '') + (w ? say('{x} will cover for me while I am away.', { x: w }) + '\n' : '') +
+      '\n' + say('Please let me know if these dates work for you.') + '\n\n' + say('Thank you,') + (S.name.trim() ? '\n' + S.name.trim() : '');
+  }
+  var askSrc = null;
+  function renderAsk() {
+    var t = curPlan && !sharedView ? askText(curPlan) : '';
+    $('aqCard').hidden = !t; $('aqEnBox').hidden = EN; $('aqEn').checked = askEn;
+    if (t !== askSrc) { askSrc = t; $('aqText').value = t; }
+  }
+  if (askEn) renderAsk(); // the page was drawn before the choice was read
+  $('aqEn').addEventListener('change', function () { askEn = this.checked; try { localStorage.setItem(AEN, askEn ? '1' : '0'); } catch (e) {} renderAsk(); });
+  $('aqCopy').addEventListener('click', function () { copyText($('aqText').value, function () { toast(T('Text copied')); }); });
+  $('aqShare').addEventListener('click', function () {
+    var t = $('aqText').value;
+    if (APP) APP.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(function () {}); else copyText(t, function () { toast(T('Text copied')); });
+  });
   $('tkList').addEventListener('change', function (e) { var b = allBreaks()[+e.target.getAttribute('data-i')]; if (b) { setMeta(b, { s: e.target.value }); save(); renderAll(); } });
   $('remT').addEventListener('change', function () {
     var m = /^(\d{1,2}):(\d\d)/.exec(this.value);
@@ -3787,6 +3882,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   $('remCal').addEventListener('click', function () {
     var list = allBreaks().filter(function (b) { return daysTo(b.start) >= 0; }), ex = due();
     S.wish.forEach(function (w, i) { var d = parse(w.a); if (daysTo(d) >= 0) ex.push({ d: d, id: '-idea' + i, t: T('Time to apply for leave') + ': ' + span(d, parse(w.b)) }); });
+    var ye = yearEnd(); if (ye.l.length && daysTo(ye.d) > 0) ex.push({ d: ye.d, id: '-lost', t: ye.l.join(' ') });
     if (!list.length && !ex.length) { toast(T('Nothing to remind you about yet')); return; }
     saveBlob(new Blob([icsDoc(list, ex)], { type: 'text/calendar' }), 'leave-reminders.ics');
     if (!APP) toast(T('Open the downloaded file to add the reminders'));
@@ -3995,11 +4091,78 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
         '<button class="btn" data-del="' + j + '" aria-label="' + T('Remove') + ': ' + esc(m.n) + '">' + T('Remove') + '</button></div></div>';
     }).join('');
   }
+  /* ---------- Company setup link ----------
+     Sent as #q= with s: 1, because the Android app 1.3 only passes on the kinds of link it knows. Nothing is used before the person agrees. */
+  function countCode() { return TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''); }
+  function setupLink() {
+    var c = S.country, y = new Date().getFullYear(), o = { v: 1, s: 1, c: c, w: S.weekend, o: S.offset, r: countCode() }, n = plainText($('csName').value, 60), h = [[], []];
+    if (n) o.u = n;
+    if (S.off[c]) o.x = Object.keys(S.off[c]).sort();
+    if (S.own[c]) o.z = S.own[c];
+    Object.keys(S.hol).sort().forEach(function (k) { if (+k.slice(0, 4) >= y) h[S.hol[k] ? 0 : 1].push(day6(k)); });
+    if (h[0].length || h[1].length) o.h = h;
+    if ($('csInc').checked) {
+      o.b = {}; o.b[y] = {}; TYPES.forEach(function (t) { o.b[y][t.id] = balOf(t.id, y); });
+      Object.keys(S.bals).forEach(function (x) { if (+x > y) o.b[x] = S.bals[x]; });
+      o.f = S.carry; o.e = S.carryEnd;
+    }
+    return base() + '#q=' + b64e(JSON.stringify(o));
+  }
+  function cleanSetup(o) { // only well-formed values, or null
+    if (!o || o.s !== 1 || typeof o.c !== 'string' || !Object.prototype.hasOwnProperty.call(COUNTRIES, o.c)) return null;
+    var xx = {}, C = COUNTRIES[o.c], r = { u: plainText(o.u, 60), c: o.c, w: ['sat-sun', 'sun', 'fri-sat'].indexOf(o.w) > -1 ? o.w : C.weekend, o: [-1, 0, 1, 2].indexOf(o.o) > -1 ? o.o : C.offset, n: {}, h: {}, b: null };
+    (Array.isArray(o.x) ? o.x : []).forEach(function (n) { if (typeof n === 'string') xx[n] = 1; });
+    r.x = cleanOff(xx); r.z = cleanOwn(o.z);
+    TYPES.forEach(function (t, i) { r.n[t.id] = COUNTS[typeof o.r === 'string' ? o.r.charAt(i) : ''] || 'none'; });
+    [true, false].forEach(function (v, i) { ((Array.isArray(o.h) && Array.isArray(o.h[i]) && o.h[i]) || []).slice(0, 400).forEach(function (t) { if (/^\d{6}$/.test(t) && good(unKey(t))) r.h[unKey(t)] = v; }); });
+    var b = cleanBals(o.b); if (Object.keys(b).length) { r.b = b; r.f = cleanCarry(o.f); r.e = o.e >= 1 && o.e <= 12 ? Math.floor(o.e) : 0; }
+    return r;
+  }
+  function useSetup(o, limits) { // changes S only: nothing is saved here
+    function put(k, v) { var all = JSON.parse(JSON.stringify(S[k])); if (Object.keys(v).length) all[o.c] = v; else delete all[o.c]; S[k] = all; }
+    S.country = o.c; S.weekend = o.w; S.offset = o.o; S.hol = JSON.parse(JSON.stringify(o.h)); S.count = JSON.parse(JSON.stringify(o.n));
+    put('off', o.x); put('own', o.z); resetHolidayCache();
+    if (limits && o.b) { Object.keys(o.b).forEach(function (y) { S.bals[y] = o.b[y]; }); S.carry = o.f; S.carryEnd = o.e; }
+  }
+  function freedBy(o) { // how many marked leave days would become days off
+    var ks = ['country', 'weekend', 'offset', 'hol', 'count', 'off', 'own'], old = ks.map(function (k) { return S[k]; }), n = effectiveLeaves().length;
+    useSetup(o, false); n -= effectiveLeaves().length;
+    ks.forEach(function (k, i) { S[k] = old[i]; }); resetHolidayCache(); return n;
+  }
+  function takeOffer(t) { offer = cleanSetup(unpack(t)); try { if (offer) sessionStorage.setItem(OFFER, t); else sessionStorage.removeItem(OFFER); } catch (e) {} return !!offer; }
+  function renderOffer() {
+    $('csCard').hidden = sharedView; $('csOffer').hidden = !offer || sharedView || view !== 'home'; if ($('csOffer').hidden) return;
+    var o = offer, y = new Date().getFullYear(), h = '', lim = [], n = freedBy(o), ys;
+    function row(k, v, y) { if (v) h += '<li><span><b>' + T(k) + (y || '') + ':</b> ' + esc(v) + '</span></li>'; }
+    $('csTitle').textContent = o.u || T('Company setup');
+    row('Country', CN(o.c)); row('Weekend', selWeekend.querySelector('[value="' + o.w + '"]').textContent);
+    row('Holidays turned off', Object.keys(o.x).map(function (x) { return x === 'Cuti bersama' ? T('Collective leave') : HN(x); }).join(', '));
+    row('Added holidays', Object.keys(o.z).sort().map(function (md) { return o.z[md] + ' (' + short(parse('2028-' + md)) + ')'; }).join(', '));
+    if (o.b) {
+      ys = Object.keys(o.b).map(Number).sort(function (a, b) { return a - b; });
+      function text(z) { return TYPES.filter(function (t) { return o.b[z][t.id]; }).map(function (t) { return T(t.name) + ' ' + o.b[z][t.id]; }).join(', '); }
+      ys.forEach(function (z, i) { if (z >= y && z < y + 4 && (!i || text(z) !== text(ys[i - 1]))) lim.push([z, text(z)]); });
+      lim.forEach(function (x) { row('Leave limits', x[1], lim.length > 1 ? ' ' + x[0] : ''); });
+      row('Carry over to next year', TYPES.filter(function (t) { return o.f[t.id]; }).map(function (t) { return T(t.name) + ' ' + o.f[t.id]; }).join(', '));
+    }
+    $('csList').innerHTML = h; $('csLimBox').hidden = !o.b;
+    $('csWarn').hidden = n <= 0; if (n > 0) $('csWarn').textContent = T('{l} on your calendar will be given back, because they are days off in this setup.', { l: N(n, 'leave day') });
+  }
+  $('csGo').addEventListener('click', function () { shareLink(setupLink()); });
+  function closeOffer() { offer = null; try { sessionStorage.removeItem(OFFER); } catch (e) {} }
+  $('csNo').addEventListener('click', function () { closeOffer(); renderAll(); });
+  $('csUse').addEventListener('click', function () {
+    var o = offer, lim = !!o.b && $('csLim').checked, old = stored();
+    closeOffer(); useSetup(o, lim); if (lim) S.setup = true;
+    pruneLeaves(); applyCountryText(); $('suCountry').value = S.country; save(); renderAll();
+    toast(T('Company setup is in use'), T('Undo'), function () { try { if (old === null) localStorage.removeItem(STORE); else localStorage.setItem(STORE, old); } catch (e) {} location.reload(); });
+  });
   function readIncoming() { // a request (#q=) or a manager's reply (#r=) was opened
     var h = location.hash || '', q = tokens(h, 'q'), r = tokens(h, 'r');
     if (sharedView || !(q.length || r.length)) return;
     var to = 'home', n;
-    if (q.length) { var o = unpack(q[0]) || {}, c = {}; cleanExtra({ ask: { u: o.u, a: o.a, b: o.b, m: o.m } }, c); if (c.ask) { S.ask = c.ask; S.year = +c.ask.a.slice(0, 4); S.month = +c.ask.a.slice(5, 7) - 1; save(); } }
+    if (q.length && (unpack(q[0]) || {}).s === 1) takeOffer(q[0]);
+    else if (q.length) { var o = unpack(q[0]) || {}, c = {}; cleanExtra({ ask: { u: o.u, a: o.a, b: o.b, m: o.m } }, c); if (c.ask) { S.ask = c.ask; S.year = +c.ask.a.slice(0, 4); S.month = +c.ask.a.slice(5, 7) - 1; save(); } }
     else { n = addReply(h); to = 'tracker'; }
     try { history.replaceState(null, '', hashFor(to)); } catch (e) { location.hash = hashFor(to); }
     showView(to);

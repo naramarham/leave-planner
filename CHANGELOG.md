@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.16.0
+
+- **Company setup link.** Set up the holidays, weekend, counting rules and leave limits once, then send one link to your colleagues from Settings. They see everything it contains before they agree, and can undo it. Your own leave, notes, name and team are never in it
+- **Use your leave before it is lost.** The Android app now also warns you 60 days before unused annual or casual leave expires, and again at your usual reminder time. The warning on Home opens Ideas. Sick leave is left out on purpose
+- **Request in words.** My plan writes your leave request for an email or an HR portal. You can edit it, and write it in English while using the app in another language
+- **Who covers for you.** Add a name to each break. Your manager sees it, and it is part of the request
+- **Fixed:** choosing another break on My plan kept showing the reason of the first one
+
 ## 1.15.0
 
 - **Company holidays.** Settings now lists every holiday for your country with a switch. Turn off the ones your company doesn't give. One switch covers all days of an Eid, and it applies to every year
