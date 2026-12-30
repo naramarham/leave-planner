@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "اگر مرورگر دربارهٔ فایل هشدار داد، نگه داشتن یا دانلود در هر حال را انتخاب کنید. این هشدار برای هر برنامه‌ای بیرون از Play Store می‌آید.",
   "Nothing happened? Try another way": "اتفاقی نیفتاد؟ راه دیگری را امتحان کنید",
   "Get it from GitHub": "دریافت از GitHub",
-  "That did not work. Check your connection, or get it from GitHub.": "نشد. اتصال خود را بررسی کنید یا از GitHub بگیرید."
+  "That did not work. Check your connection, or get it from GitHub.": "نشد. اتصال خود را بررسی کنید یا از GitHub بگیرید.",
+  "Says approved": "می‌گوید تأیید شده",
+  "{x} has new dates. Before: {a}. Now: {b}.": "تاریخ‌های {x} تغییر کرده است. قبلاً: {a}. اکنون: {b}.",
+  "Update dates": "به‌روزرسانی تاریخ‌ها",
+  "The government can still change this date": "دولت هنوز می‌تواند این تاریخ را تغییر دهد",
+  "Expected date, until the official calendar is published": "تاریخ احتمالی، تا انتشار تقویم رسمی",
+  "Holiday dates updated: {d}": "تاریخ تعطیلات به‌روز شد: {d}"
  },
  "units": {
   "day": "{n} روز",

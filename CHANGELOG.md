@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.14.0
+
+- **Holiday dates can be corrected without a new version.** They now also come from [`holidays.json`](holidays.json), a small file you can edit on GitHub. See [Update the holidays](docs/HOLIDAYS.md)
+- **Team shows what you approved.** Breaks you approved say "Approved". If only the other person's link says so, it now says "Says approved". Answers you sent before this version aren't recorded, so those also show "Says approved"
+- **Old and new dates.** When someone already in your team changes or drops dates, you see both before you update them. If the dates are added automatically, you can undo it
+- **Fixed:** national days in Egypt and Deepavali in Malaysia blamed the moon for a possible change. Türkiye's published Eid dates are no longer shown as tentative
+- Notes added about Saudi bank holidays, and about the 2027 lists that aren't published yet
+
 ## 1.13.0
 
 - **Ideas only suggests days after today.** Past months are skipped, and when this month has nothing left, Ideas opens on the next month that has something

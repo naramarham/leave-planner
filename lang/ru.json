@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Если браузер предупреждает о файле, выберите «Сохранить» или «Всё равно скачать». Так бывает со всеми приложениями не из Play Маркета.",
   "Nothing happened? Try another way": "Ничего не произошло? Другой способ",
   "Get it from GitHub": "Скачать с GitHub",
-  "That did not work. Check your connection, or get it from GitHub.": "Не получилось. Проверьте подключение или скачайте с GitHub."
+  "That did not work. Check your connection, or get it from GitHub.": "Не получилось. Проверьте подключение или скачайте с GitHub.",
+  "Says approved": "Со слов сотрудника, одобрено",
+  "{x} has new dates. Before: {a}. Now: {b}.": "У {x} новые даты. Было: {a}. Стало: {b}.",
+  "Update dates": "Обновить даты",
+  "The government can still change this date": "Правительство ещё может изменить эту дату",
+  "Expected date, until the official calendar is published": "Ожидаемая дата, до публикации официального календаря",
+  "Holiday dates updated: {d}": "Даты праздников обновлены: {d}"
  },
  "units": {
   "day": {

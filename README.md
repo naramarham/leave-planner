@@ -125,7 +125,7 @@ The app starts in your browser's language when it is available. Translations wer
 | Bangladesh | Fri–Sat | Malaysia | Sat–Sun |
 
 > [!IMPORTANT]
-> Holiday lists were last checked on **27 December 2026**. For 2027, Bangladesh, Indonesia and Malaysia use their official lists, and Türkiye's dates match its published calendar. The other countries show expected dates for 2027 until their governments announce them. Always check your office calendar before you book.
+> Holiday lists were last checked on **30 December 2026**. For 2027, Bangladesh, Indonesia and Malaysia use their official lists, and Türkiye's dates match its published calendar. The other countries show expected dates for 2027 until their governments announce them. Always check your office calendar before you book.
 
 <details>
 <summary><b>How the holiday dates work</b></summary>
@@ -134,13 +134,14 @@ The app starts in your browser's language when it is available. Translations wer
 - **Fixed holidays** repeat on the same date every year.
 - **Islamic holidays** are calculated from the Umm al-Qura calendar, adjusted for each country, and marked as tentative. They can move by a day or two, and you can confirm or remove them in the app.
 - **Holidays that can't be calculated**, such as Chinese New Year, Nyepi, Coptic Easter, collective leave and moved days, are listed only for the years that have a published calendar. The app tells you when a year is missing them.
+- **Corrections** go in [`holidays.json`](holidays.json) and reach everyone without a new version. See [Update the holidays](docs/HOLIDAYS.md).
 - **Not included:** most provincial, state and optional holidays, and extra days announced at short notice.
 
 </details>
 
 ## Quick start
 
-**Latest version:** 1.13.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
+**Latest version:** 1.14.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 

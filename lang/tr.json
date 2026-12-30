@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Tarayıcı dosya hakkında uyarırsa Sakla veya Yine de indir’i seçin. Play Store dışındaki her uygulamada bu uyarı çıkar.",
   "Nothing happened? Try another way": "Bir şey olmadı mı? Başka yol deneyin",
   "Get it from GitHub": "GitHub’dan alın",
-  "That did not work. Check your connection, or get it from GitHub.": "Olmadı. Bağlantınızı kontrol edin veya GitHub’dan alın."
+  "That did not work. Check your connection, or get it from GitHub.": "Olmadı. Bağlantınızı kontrol edin veya GitHub’dan alın.",
+  "Says approved": "Onaylandığını söylüyor",
+  "{x} has new dates. Before: {a}. Now: {b}.": "{x} için yeni tarihler var. Önce: {a}. Şimdi: {b}.",
+  "Update dates": "Tarihleri güncelle",
+  "The government can still change this date": "Hükümet bu tarihi hâlâ değiştirebilir",
+  "Expected date, until the official calendar is published": "Resmî takvim yayımlanana kadar beklenen tarih",
+  "Holiday dates updated: {d}": "Tatil tarihleri güncellendi: {d}"
  },
  "units": {
   "day": "{n} gün",

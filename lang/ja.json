@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "ファイルについて警告が出たら、「保存」または「ダウンロードを続行」を選んでください。Playストア以外のアプリでは必ず表示されます。",
   "Nothing happened? Try another way": "何も起きない場合は別の方法を試す",
   "Get it from GitHub": "GitHubから入手",
-  "That did not work. Check your connection, or get it from GitHub.": "うまくいきませんでした。接続を確認するか、GitHubから入手してください。"
+  "That did not work. Check your connection, or get it from GitHub.": "うまくいきませんでした。接続を確認するか、GitHubから入手してください。",
+  "Says approved": "本人によると承認済み",
+  "{x} has new dates. Before: {a}. Now: {b}.": "{x}さんの日付が変わりました。変更前：{a}。変更後：{b}。",
+  "Update dates": "日付を更新",
+  "The government can still change this date": "政府がこの日付を変更する可能性があります",
+  "Expected date, until the official calendar is published": "公式カレンダー発表までの予定日",
+  "Holiday dates updated: {d}": "祝日データの更新日：{d}"
  },
  "units": {
   "day": "{n}日",

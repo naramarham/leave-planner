@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Si le navigateur vous met en garde, choisissez Conserver ou Télécharger quand même. Il le fait pour toute application hors du Play Store.",
   "Nothing happened? Try another way": "Rien ne se passe ? Essayer autrement",
   "Get it from GitHub": "L’obtenir sur GitHub",
-  "That did not work. Check your connection, or get it from GitHub.": "Cela n’a pas marché. Vérifiez votre connexion ou obtenez-la sur GitHub."
+  "That did not work. Check your connection, or get it from GitHub.": "Cela n’a pas marché. Vérifiez votre connexion ou obtenez-la sur GitHub.",
+  "Says approved": "Se dit approuvé",
+  "{x} has new dates. Before: {a}. Now: {b}.": "{x} a de nouvelles dates. Avant : {a}. Maintenant : {b}.",
+  "Update dates": "Mettre à jour les dates",
+  "The government can still change this date": "Le gouvernement peut encore changer cette date",
+  "Expected date, until the official calendar is published": "Date prévue, jusqu’à la publication du calendrier officiel",
+  "Holiday dates updated: {d}": "Jours fériés mis à jour : {d}"
  },
  "units": {
   "day": {

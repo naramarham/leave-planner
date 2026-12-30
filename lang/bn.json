@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "ব্রাউজার ফাইলটি নিয়ে সতর্ক করলে Keep বা Download anyway বেছে নিন। Play Store-এর বাইরের সব অ্যাপেই এই সতর্কতা আসে।",
   "Nothing happened? Try another way": "কিছু হয়নি? অন্যভাবে চেষ্টা করুন",
   "Get it from GitHub": "GitHub থেকে নিন",
-  "That did not work. Check your connection, or get it from GitHub.": "কাজ হয়নি। সংযোগ দেখুন, বা GitHub থেকে নিন।"
+  "That did not work. Check your connection, or get it from GitHub.": "কাজ হয়নি। সংযোগ দেখুন, বা GitHub থেকে নিন।",
+  "Says approved": "তাঁর মতে অনুমোদিত",
+  "{x} has new dates. Before: {a}. Now: {b}.": "{x}-এর তারিখ বদলেছে। আগে: {a}। এখন: {b}।",
+  "Update dates": "তারিখ আপডেট করুন",
+  "The government can still change this date": "সরকার এই তারিখ এখনও বদলাতে পারে",
+  "Expected date, until the official calendar is published": "সম্ভাব্য তারিখ, সরকারি ক্যালেন্ডার প্রকাশ না হওয়া পর্যন্ত",
+  "Holiday dates updated: {d}": "ছুটির তারিখ আপডেট হয়েছে: {d}"
  },
  "units": {
   "day": "{n} দিন",

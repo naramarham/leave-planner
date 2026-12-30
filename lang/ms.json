@@ -481,7 +481,13 @@
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Jika pelayar memberi amaran tentang fail ini, pilih Simpan atau Muat turun juga. Amaran ini muncul untuk semua aplikasi di luar Play Store.",
   "Nothing happened? Try another way": "Tiada apa-apa berlaku? Cuba cara lain",
   "Get it from GitHub": "Dapatkan daripada GitHub",
-  "That did not work. Check your connection, or get it from GitHub.": "Tidak berjaya. Semak sambungan anda, atau dapatkan daripada GitHub."
+  "That did not work. Check your connection, or get it from GitHub.": "Tidak berjaya. Semak sambungan anda, atau dapatkan daripada GitHub.",
+  "Says approved": "Katanya diluluskan",
+  "{x} has new dates. Before: {a}. Now: {b}.": "Tarikh {x} berubah. Sebelum: {a}. Sekarang: {b}.",
+  "Update dates": "Kemas kini tarikh",
+  "The government can still change this date": "Kerajaan masih boleh mengubah tarikh ini",
+  "Expected date, until the official calendar is published": "Tarikh jangkaan, sehingga kalendar rasmi diterbitkan",
+  "Holiday dates updated: {d}": "Tarikh cuti dikemas kini: {d}"
  },
  "units": {
   "day": "{n} hari",

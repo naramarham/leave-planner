@@ -12,7 +12,7 @@ Hide anything private, such as real leave plans, before you post a screenshot.
 
 ## Good first contributions
 
-- Check one country's official 2027 holiday list and correct the dates
+- Check one country's official 2027 holiday list and correct the dates in [`holidays.json`](holidays.json) ([how to](docs/HOLIDAYS.md))
 - Add a country that is missing
 - Test the app on your phone and report what looks wrong
 
