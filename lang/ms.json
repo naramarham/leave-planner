@@ -487,7 +487,15 @@
   "Update dates": "Kemas kini tarikh",
   "The government can still change this date": "Kerajaan masih boleh mengubah tarikh ini",
   "Expected date, until the official calendar is published": "Tarikh jangkaan, sehingga kalendar rasmi diterbitkan",
-  "Holiday dates updated: {d}": "Tarikh cuti dikemas kini: {d}"
+  "Holiday dates updated: {d}": "Tarikh cuti dikemas kini: {d}",
+  "Company holidays": "Cuti syarikat",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "Setiap syarikat berbeza. Matikan cuti yang tidak diberikan oleh syarikat anda. Ini terpakai setiap tahun.",
+  "Add a company holiday": "Tambah cuti syarikat",
+  "Holiday name": "Nama cuti",
+  "Date (repeats every year)": "Tarikh (berulang setiap tahun)",
+  "Add holiday": "Tambah cuti",
+  "Enter a name and a date.": "Masukkan nama dan tarikh.",
+  "{x} added. It repeats every year.": "{x} ditambah. Berulang setiap tahun."
  },
  "units": {
   "day": "{n} hari",

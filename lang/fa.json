@@ -487,7 +487,15 @@
   "Update dates": "به‌روزرسانی تاریخ‌ها",
   "The government can still change this date": "دولت هنوز می‌تواند این تاریخ را تغییر دهد",
   "Expected date, until the official calendar is published": "تاریخ احتمالی، تا انتشار تقویم رسمی",
-  "Holiday dates updated: {d}": "تاریخ تعطیلات به‌روز شد: {d}"
+  "Holiday dates updated: {d}": "تاریخ تعطیلات به‌روز شد: {d}",
+  "Company holidays": "تعطیلات شرکت",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "هر شرکتی متفاوت است. تعطیلاتی را که شرکت شما نمی‌دهد خاموش کنید. این برای همهٔ سال‌ها اعمال می‌شود.",
+  "Add a company holiday": "افزودن تعطیلی شرکت",
+  "Holiday name": "نام تعطیلی",
+  "Date (repeats every year)": "تاریخ (هر سال تکرار می‌شود)",
+  "Add holiday": "افزودن تعطیلی",
+  "Enter a name and a date.": "نام و تاریخ را وارد کنید.",
+  "{x} added. It repeats every year.": "{x} اضافه شد. هر سال تکرار می‌شود."
  },
  "units": {
   "day": "{n} روز",

@@ -327,6 +327,12 @@
   .tgrid .o { opacity:.5; } .tgrid .n1 { background:var(--fill); color:var(--on); opacity:1; } .tgrid .n2 { background:var(--danger); color:#fff; opacity:1; } .tgrid small { font-size:10px; font-weight:700; }
   .links a { display:block; padding:10px 0; color:var(--blue); font-weight:700; font-size:13px; }
   .links a[hidden] { display:none; }
+  #coCard { scroll-margin-top:12px; }
+  .sw { display:flex; align-items:center; gap:12px; min-height:52px; padding:8px 0; border-top:1px solid var(--border); cursor:pointer; } .sw:first-child { border-top:0; }
+  .sw > span { flex:1; min-width:0; font-size:14px; font-weight:600; overflow-wrap:anywhere; } .sw small { display:block; color:var(--muted); font-size:12px; font-weight:400; margin-top:2px; }
+  .sw input { appearance:none; -webkit-appearance:none; flex:none; width:44px; height:26px; margin:0; border-radius:13px; border:1.5px solid var(--muted); background:var(--field); position:relative; cursor:pointer; }
+  .sw input::after { content:''; position:absolute; top:3px; inset-inline-start:3px; width:17px; height:17px; border-radius:50%; background:var(--muted); }
+  .sw input:checked { background:var(--fill); border-color:var(--fill); } .sw input:checked::after { inset-inline-start:21px; background:var(--on); }
   .packs { display:flex; flex-wrap:wrap; gap:8px; }
   .packs .btn { font-weight:600; } .packs .btn[disabled] { opacity:.5; }
 
@@ -449,6 +455,7 @@
           <h2>Holidays this month</h2>
           <ul class="hols" id="hols" style="margin-top:0"></ul>
           <p class="warn" id="yrNote" hidden></p>
+          <div class="actions" id="coGoBox"><button class="btn" id="coGo">Company holidays</button></div>
         </div>
         <div class="actions" style="margin-top:0">
           <button class="btn" id="bToday">Go to today</button>
@@ -664,7 +671,15 @@
           <option value="-1">−1 day</option>
         </select>
       </div>
-      <button class="btn" id="bResetHol" style="margin-top:12px">Reset custom holidays</button>
+    </div>
+    <div class="card" id="coCard">
+      <h2>Company holidays</h2>
+      <p class="hint" style="margin:0 0 6px">Companies differ. Turn off the holidays your company does not give. This applies to every year.</p>
+      <div id="coList"></div>
+      <h3 style="margin:18px 0 0;font-size:14px">Add a company holiday</h3>
+      <div class="field"><label class="f" for="coName">Holiday name</label><input class="fi" id="coName" maxlength="60"></div>
+      <div class="field"><label class="f" for="coDate">Date (repeats every year)</label><input class="fi" type="date" id="coDate"></div>
+      <div class="actions"><button class="btn primary" id="coAdd">Add holiday</button><button class="btn" id="bResetHol">Reset custom holidays</button></div>
     </div>
     <div class="card" id="backup">
       <h2>Backup and restore</h2>
@@ -748,11 +763,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.14.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.15.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 17, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 18, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1165,6 +1180,14 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "The government can still change this date": ["حکومت یہ تاریخ اب بھی بدل سکتی ہے","ما زال بإمكان الحكومة تغيير هذا التاريخ","政府仍可能更改此日期","सरकार यह तारीख अब भी बदल सकती है","El gobierno aún puede cambiar esta fecha"],
     "Expected date, until the official calendar is published": ["متوقع تاریخ، سرکاری کیلنڈر شائع ہونے تک","تاريخ متوقع إلى حين نشر التقويم الرسمي","预计日期，以官方日历公布为准","अनुमानित तारीख, आधिकारिक कैलेंडर आने तक","Fecha prevista, hasta que se publique el calendario oficial"],
     "Holiday dates updated: {d}": ["چھٹیوں کی تاریخیں اپ ڈیٹ ہوئیں: {d}","آخر تحديث لتواريخ العطل: {d}","假期日期更新于：{d}","छुट्टियों की तारीखें अपडेट हुईं: {d}","Fechas de festivos actualizadas: {d}"],
+    "Company holidays": ["کمپنی کی چھٹیاں","عطل الشركة","公司假日","कंपनी की छुट्टियाँ","Festivos de la empresa"],
+    "Companies differ. Turn off the holidays your company does not give. This applies to every year.": ["ہر کمپنی کا طریقہ مختلف ہے۔ جو چھٹیاں آپ کی کمپنی نہیں دیتی، انہیں بند کریں۔ یہ ہر سال پر لاگو ہوگا۔","تختلف الشركات. أوقف العطل التي لا تمنحها شركتك. ينطبق هذا على كل السنوات.","各公司规定不同。请关闭贵公司不放的假日。此设置适用于每一年。","हर कंपनी अलग होती है। जो छुट्टियाँ आपकी कंपनी नहीं देती, उन्हें बंद करें। यह हर साल लागू होगा।","Cada empresa es distinta. Desactiva los festivos que tu empresa no da. Se aplica a todos los años."],
+    "Add a company holiday": ["کمپنی کی چھٹی شامل کریں","إضافة عطلة للشركة","添加公司假日","कंपनी की छुट्टी जोड़ें","Añadir un festivo de la empresa"],
+    "Holiday name": ["چھٹی کا نام","اسم العطلة","假日名称","छुट्टी का नाम","Nombre del festivo"],
+    "Date (repeats every year)": ["تاریخ (ہر سال دہرائی جائے گی)","التاريخ (يتكرر كل سنة)","日期（每年重复）","तारीख (हर साल दोहराई जाएगी)","Fecha (se repite cada año)"],
+    "Add holiday": ["چھٹی شامل کریں","إضافة عطلة","添加假日","छुट्टी जोड़ें","Añadir festivo"],
+    "Enter a name and a date.": ["نام اور تاریخ درج کریں۔","أدخل اسمًا وتاريخًا.","请输入名称和日期。","नाम और तारीख भरें।","Escribe un nombre y una fecha."],
+    "{x} added. It repeats every year.": ["{x} شامل ہو گئی۔ یہ ہر سال دہرائی جائے گی۔","تمت إضافة {x}. تتكرر كل سنة.","已添加{x}。每年重复。","{x} जोड़ी गई। यह हर साल दोहराई जाएगी।","{x} añadido. Se repite cada año."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1373,12 +1396,12 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     bals: {}, carry: {}, count: null, active: 'annual', maxDays: 7, setup: false,
     weekend: 'sat-sun', offset: 1, mode: 'tap', country: null,
     leaves: {}, hol: {}, theme: null, lang: null,
-    notes: {}, wish: [], carryEnd: 0, rem: 14, remAt: 540, name: '', ask: null, team: [], asked: null, uid: '', tint: null, said: {}
+    notes: {}, wish: [], carryEnd: 0, rem: 14, remAt: 540, name: '', ask: null, team: [], asked: null, uid: '', tint: null, said: {}, off: {}, own: {}
   };
   try {
     var saved = JSON.parse(localStorage.getItem(STORE) || 'null');
     if (saved) {
-      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','remAt','name','ask','team','asked','uid','tint','said'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
+      ['bals','carry','count','active','maxDays','setup','weekend','offset','leaves','hol','theme','country','lang','notes','wish','carryEnd','rem','remAt','name','ask','team','asked','uid','tint','said','off','own'].forEach(function (k) { if (saved[k] !== undefined) S[k] = saved[k]; });
       // older saves had a single annual count
       if (saved.setup === undefined) S.setup = true; // used the app before the setup step existed
       if (!saved.bals) S.bals = oneYear(saved.bal || { annual: typeof saved.budget === 'number' ? saved.budget : 4 }); // one balance for all years
@@ -1395,6 +1418,9 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   var STATUS = ['', 'applied', 'ok', 'talk', 'no'];
   /* notes: { firstDay: { t: why, s: status, r: manager's comment, b: manager's name, k: the leave days the status is for, x: dates changed } }
      wish:  [{ a, b, t: type, n: note }]      said: { person: { day: my answer } }      team: [{ n: name, i: id, l: { day: type }, g: { firstDay: status }, p: the link, k: key of the phone it came from }]      ask: { u: who asks, a, b, m: message } */
+  function plainText(v, n) { return txt(v, n).replace(/[<>"]/g, '').trim(); }
+  function cleanOff(x) { var r = {}; Object.keys(plain(x) ? x : {}).slice(0, 60).forEach(function (n) { if (n && plainText(n, 90) === n) r[n] = 1; }); return r; }
+  function cleanOwn(x) { var r = {}; Object.keys(plain(x) ? x : {}).slice(0, 40).forEach(function (k) { var n = plainText(x[k], 60); if (/^\d\d-\d\d$/.test(k) && good('2028-' + k) && n) r[k] = n; }); return r; }
   function cleanExtra(o, r) { // copies the newer fields from o to r, keeping only well-formed values
     var nt = {}, tm = [], q = o.ask, w = o.asked;
     Object.keys(o.notes && typeof o.notes === 'object' ? o.notes : {}).forEach(function (k) {
@@ -1416,6 +1442,10 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       if (Object.keys(d).length) sd[p] = d;
     });
     r.said = sd;
+    var of_ = {}, ow = {}; // off: { country: { holiday: 1 } } what the company does not give. own: { country: { 'month-day': name } } what it gives every year
+    Object.keys(plain(o.off) ? o.off : {}).forEach(function (c) { var x = cleanOff(o.off[c]); if (/^[A-Z]{2}$/.test(c) && Object.keys(x).length) of_[c] = x; });
+    Object.keys(plain(o.own) ? o.own : {}).forEach(function (c) { var x = cleanOwn(o.own[c]); if (/^[A-Z]{2}$/.test(c) && Object.keys(x).length) ow[c] = x; });
+    r.off = of_; r.own = ow;
     r.carryEnd = o.carryEnd >= 1 && o.carryEnd <= 12 ? Math.floor(o.carryEnd) : 0;
     r.rem = typeof o.rem === 'number' && o.rem >= 0 && o.rem <= 365 ? Math.round(o.rem) : 14; // days before a leave, 0 is off
     r.remAt = typeof o.remAt === 'number' && o.remAt >= 0 && o.remAt < 1440 ? Math.floor(o.remAt) : 540; // minutes after midnight, 540 is 9:00
@@ -1476,7 +1506,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   function dump() {
     return {
         bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, setup: S.setup, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
-        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, remAt: S.remAt, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint, said: S.said
+        notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, remAt: S.remAt, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint, said: S.said, off: S.off, own: S.own
       };
   }
   function stored() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
@@ -1589,7 +1619,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
         [2, 8, 'Eid ul Fitr (Day 1)', '', true], [2, 9, 'Eid ul Fitr (Day 2)', '', true], [2, 10, 'Eid ul Fitr (Day 3)', '', true], [2, 11, 'Eid ul Fitr (Day 4)', '', true],
         [2, 12, 'Eid ul Fitr (Day 5)', '', true], [2, 26, 'Independence Day'], [3, 14, 'Pohela Boishakh'], [4, 1, 'May Day'],
         [4, 15, 'Eid ul Adha (Day 1)', '', true], [4, 16, 'Eid ul Adha (Day 2)', '', true], [4, 17, 'Eid ul Adha (Day 3)', '', true], [4, 18, 'Eid ul Adha (Day 4)', '', true],
-        [4, 19, 'Eid ul Adha (Day 5)', '', true], [4, 20, 'Buddha Purnima / Eid ul Adha (Day 6)'], [5, 16, 'Ashura', '', true], [7, 5, 'Mass Uprising Day'],
+        [4, 19, 'Eid ul Adha (Day 5)', '', true], [4, 20, 'Buddha Purnima'], [4, 20, 'Eid ul Adha (Day 6)', '', true], [5, 16, 'Ashura', '', true], [7, 5, 'Mass Uprising Day'],
         [7, 15, 'Eid-e-Miladunnabi', '', true], [7, 25, 'Janmashtami'], [9, 9, 'Durga Puja (Day 1)'], [9, 10, 'Durga Puja (Day 2)'],
         [10, 7, 'National Revolution and Solidarity Day'], [11, 16, 'Victory Day'], [11, 25, 'Christmas Day'] ] } }
   };
@@ -1707,7 +1737,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       resetHolidayCache(); applyCountryText(); renderAll();
     }).catch(function () {});
   }
-  var H = {}, genYears = {}, hijriFmt = null, hijriOK = false;
+  var H = {}, HG = {}, HO = {}, genYears = {}, hijriFmt = null, hijriOK = false;
   try {
     hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
     hijriOK = hijriFmt.resolvedOptions().calendar === 'islamic-umalqura';
@@ -1721,6 +1751,18 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     }
     return m + '-' + dd;
   }
+  /* Company holidays. A holiday is known by its name without the day number, so one switch covers all days of an Eid and every year.
+     HG: { id: { l: name to show, k: its days } } has every holiday, also those switched off. HO: the days that are switched off. */
+  function groupName(n) { return n.replace(/^(Ashura) \(.*\)$/, '$1').replace(/^(Cuti bersama): .*$/, '$1').replace(/, moved\)$/, ')').replace(/ \((Day \d+|moved)\)$/, ''); }
+  function groupId(n) { return groupName(n).replace(/ holiday$/, ''); }
+  function gone(k, name, note, approx) { // notes the holiday, and says whether the company does not give it
+    var id = groupId(name), g = HG[id] || (HG[id] = { l: groupName(name), k: [] });
+    if (g.k.indexOf(k) < 0) g.k.push(k);
+    if (!(S.off[S.country] || {})[id]) return false;
+    if (!HO[k]) HO[k] = { name: name, approx: approx, note: note };
+    return true;
+  }
+  function forget(k) { delete H[k]; delete HO[k]; Object.keys(HG).forEach(function (id) { HG[id].k = HG[id].k.filter(function (x) { return x !== k; }); }); }
   function ensureYear(y) {
     if (genYears[y]) return;
     genYears[y] = true;
@@ -1732,11 +1774,13 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
         fd = 1 + ((fd.dow - first + 7) % 7) + 7 * (fd.nth - 1);
       }
       var k = key(new Date(y, f[0], fd, 12));
+      if (gone(k, f[2], f[3] || '', false)) return;
       if (H[k] && !H[k].approx) H[k].name += ' / ' + f[2]; // two fixed holidays on one day
       else H[k] = { name: f[2], approx: false, note: f[3] || '' };
     });
     ((C.years && C.years[y]) || []).forEach(function (f) { // holidays that cannot be calculated, listed per year
       var k = key(new Date(y, f[0], f[1], 12)), name = f[2];
+      if (gone(k, name, f[3] || '', !!f[4])) return;
       if (H[k] && H[k].name.indexOf(name) < 0) H[k].name += ' / ' + name;
       else if (!H[k]) H[k] = { name: name, approx: !!f[4], note: f[3] || '' };
     });
@@ -1753,10 +1797,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
             if (C.moved && (C.moved[y] || []).indexOf(ev.a + '@' + (day.getMonth() + 1)) > -1) continue; // the government gave it another date, listed in years
             var n = r - ev.from + 1;
             var name = ev.labels ? ev.labels[n - 1] : (ev.to > ev.from ? ev.name + ' (Day ' + n + ')' : ev.name);
-            var hk = key(day);
+            var hk = key(day), moon = !(C.sure && C.sure[y] && S.offset === C.offset), why = ev.note || (C.sure && !C.sure[y] ? C.guess : ''); // sure: a published calendar that does not wait for the moon
+            if (gone(hk, name, why, moon)) continue;
             if (H[hk] && !H[hk].approx) H[hk].name += ' / ' + name;
             else if (H[hk] && H[hk].approx && H[hk].name.indexOf(name) < 0) H[hk].name += ' / ' + name;
-            else if (!H[hk]) H[hk] = { name: name, approx: !(C.sure && C.sure[y] && S.offset === C.offset), note: ev.note || (C.sure && !C.sure[y] ? C.guess : '') }; // sure: a published calendar that does not wait for the moon
+            else if (!H[hk]) H[hk] = { name: name, approx: moon, note: why };
           }
         });
         d = addDays(d, 1);
@@ -1766,18 +1811,31 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     Object.keys(fx).forEach(function (k) {
       if (+k.slice(0, 4) !== y) return;
       var v = fx[k], w = v.toLowerCase();
-      if (w === 'no') delete H[k];
-      else if (w === 'yes') H[k] = { name: H[k] ? H[k].name : 'Public holiday', approx: false, note: '' };
-      else H[k] = { name: v.replace(/\s*\?$/, ''), approx: /\?$/.test(v), note: /\?$/.test(v) ? 'The government can still change this date' : '' };
+      if (w === 'no') forget(k);
+      else if (w === 'yes') {
+        if (HO[k]) HO[k].approx = false;
+        if (HO[k] && !H[k]) return; // switched off by the user
+        if (!H[k] && gone(k, 'Public holiday', '', false)) return;
+        H[k] = { name: H[k] ? H[k].name : 'Public holiday', approx: false, note: '' };
+      } else {
+        var nm = v.replace(/\s*\?$/, ''), maybe = /\?$/.test(v), nt = maybe ? 'The government can still change this date' : '';
+        forget(k); if (!gone(k, nm, nt, maybe)) H[k] = { name: nm, approx: maybe, note: nt };
+      }
+    });
+    var own = S.own[S.country] || {}; // the company's own days: certain, and every year
+    Object.keys(own).forEach(function (md) {
+      var k = y + '-' + md, n = own[md]; if (!good(k)) return;
+      if (!H[k]) H[k] = { name: n, approx: false, note: '' };
+      else { if (H[k].name.split(' / ').indexOf(n) < 0) H[k].name += ' / ' + n; H[k].approx = false; H[k].note = ''; }
     });
   }
-  function resetHolidayCache() { H = {}; genYears = {}; }
+  function resetHolidayCache() { H = {}; HG = {}; HO = {}; genYears = {}; }
   function holidayInfo(d) {
     ensureYear(d.getFullYear());
     var k = key(d), o = S.hol[k], b = H[k];
     if (o === false) return null;
     // true = added by the user, or a tentative lunar holiday the user has confirmed
-    if (o === true) return { name: b ? b.name : 'Custom holiday', approx: false, note: b ? b.note : '', confirmed: !!(b && b.approx) };
+    if (o === true) return { name: b ? b.name : (HO[k] ? HO[k].name : 'Custom holiday'), approx: false, note: b ? b.note : '', confirmed: !!(b && b.approx) };
     return b || null;
   }
   function isTent(d) { var i = holidayInfo(d); return !!(i && i.approx); }
@@ -1964,10 +2022,10 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   }
   // take a copy of the plan, and get back a function that restores it
   function undoer() {
-    var c = JSON.stringify({ l: leaveSet, h: S.hol, c: S.country, w: S.weekend, o: S.offset, r: S.count, n: S.notes, i: S.wish });
+    var c = JSON.stringify({ l: leaveSet, h: S.hol, c: S.country, w: S.weekend, o: S.offset, r: S.count, n: S.notes, i: S.wish, x: S.off, z: S.own });
     return function () {
       var o = JSON.parse(c);
-      leaveSet = o.l; S.hol = o.h; S.country = o.c; S.weekend = o.w; S.offset = o.o; S.count = o.r; S.notes = o.n; S.wish = o.i;
+      leaveSet = o.l; S.hol = o.h; S.country = o.c; S.weekend = o.w; S.offset = o.o; S.count = o.r; S.notes = o.n; S.wish = o.i; S.off = o.x; S.own = o.z;
       anchor = null; resetHolidayCache(); applyCountryText(); save(); renderAll();
     };
   }
@@ -2364,6 +2422,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     selOffset.value = String(S.offset);
     $('selExp').value = S.carryEnd; if (document.activeElement !== $('remN')) $('remN').value = S.rem; if (document.activeElement !== $('remT')) $('remT').value = pad(Math.floor(S.remAt / 60)) + ':' + pad(S.remAt % 60);
     TYPES.forEach(function (t) { $('ct-' + t.id).value = S.count[t.id]; });
+    renderCompany();
     renderBalances();
     renderTypeBar();
     renderLegend();
@@ -2651,7 +2710,60 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   });
 
   $('bClear').addEventListener('click', function () { var u = undoer(); leaveSet = {}; anchor = null; save(); renderAll(); toast(T('All leaves cleared'), T('Undo'), u); });
-  $('bResetHol').addEventListener('click', function () { var u = undoer(); S.hol = {}; pruneLeaves(); save(); renderAll(); toast(T('Custom holidays reset'), T('Undo'), u); });
+  /* ---------- Company holidays ---------- */
+  function renderCompany() {
+    $('coCard').hidden = $('coGoBox').hidden = sharedView; if (sharedView) return;
+    var t = key(new Date()), y = +t.slice(0, 4), off = S.off[S.country] || {}, own = S.own[S.country] || {}, rows = [], h = '';
+    ensureYear(y); ensureYear(y + 1);
+    function day(k) { return fmt('ymd', { year: 'numeric', month: 'short', day: 'numeric' }).format(parse(k)); }
+    Object.keys(HG).forEach(function (id) {
+      var ks = HG[id].k.filter(function (k) { return k >= t; }).sort(); if (!ks.length) { if (off[id]) rows.push({ id: id, l: HG[id].l, k: '9', d: '' }); return; }
+      var lim = key(addDays(parse(ks[0]), 14)), e = ks.filter(function (k) { return k <= lim; }).pop(), i = HO[ks[0]] || H[ks[0]] || {};
+      rows.push({ id: id, l: HG[id].l, k: ks[0], d: (e === ks[0] ? day(e) : short(parse(ks[0])) + ' – ' + day(e)) + (i.approx && S.hol[ks[0]] !== true ? ' · ' + T('Tentative') : '') });
+    });
+    Object.keys(off).forEach(function (id) { if (!HG[id]) rows.push({ id: id, l: id, k: '9', d: '' }); }); // not in the calendar at the moment, but it can still be switched on again
+    rows.sort(function (a, b) { return a.k < b.k ? -1 : (a.k > b.k ? 1 : 0); });
+    Object.keys(own).sort().forEach(function (md) { // my own days first
+      var k = (y + '-' + md >= t && good(y + '-' + md)) ? y + '-' + md : ''; for (var j = 1; !k && j < 9; j++) if (good((y + j) + '-' + md)) k = (y + j) + '-' + md;
+      h += '<div class="sw" style="cursor:auto"><span>' + esc(own[md]) + '<small>' + (k ? day(k) : '') + '</small></span><button class="btn" data-unown="' + md + '" aria-label="' + T('Remove') + ': ' + esc(own[md]) + '">' + T('Remove') + '</button></div>';
+    });
+    rows.forEach(function (r) {
+      h += '<label class="sw"><span>' + esc(r.id === 'Cuti bersama' ? T('Collective leave') : HN(r.l)) + (r.d ? '<small>' + r.d + '</small>' : '') + '</span><input type="checkbox" role="switch" data-off="' + esc(r.id) + '"' + (off[r.id] ? '' : ' checked') + '></label>';
+    });
+    var box = $('coList'); if (box.getAttribute('data-h') === h) { [].forEach.call(box.querySelectorAll('[data-off]'), function (c) { c.checked = !off[c.getAttribute('data-off')]; }); return; }
+    var f = document.activeElement, id = f && box.contains(f) ? f.getAttribute('data-off') : null;
+    box.innerHTML = h; box.setAttribute('data-h', h);
+    if (id) [].forEach.call(box.querySelectorAll('[data-off]'), function (c) { if (c.getAttribute('data-off') === id) c.focus({ preventScroll: true }); });
+  }
+  function changeCompany(kind, k, v) { // sets or removes one entry, and keeps empty lists out of the saved data
+    var c = S.country, m = S[kind][c] || {}; if (v === undefined) delete m[k]; else m[k] = v;
+    if (Object.keys(m).length) S[kind][c] = m; else delete S[kind][c];
+    resetHolidayCache(); pruneLeaves(); save(); renderAll();
+  }
+  function untap(test) { Object.keys(S.hol).forEach(function (k) { if (test(k)) delete S.hol[k]; }); } // days tapped in the calendar would otherwise win over the switch
+  $('coList').addEventListener('change', function (e) {
+    var id = e.target.getAttribute('data-off'), u, name; if (id === null) return;
+    u = undoer(); name = id === 'Cuti bersama' ? T('Collective leave') : HN(HG[id] ? HG[id].l : id);
+    untap(function (k) { ensureYear(+k.slice(0, 4)); return !!HG[id] && HG[id].k.indexOf(k) > -1; });
+    changeCompany('off', id, e.target.checked ? undefined : 1);
+    toast(T(S.off[S.country] && S.off[S.country][id] ? '{d} is no longer a holiday' : '{d} is a holiday again', { d: name }), T('Undo'), u);
+  });
+  $('coList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-unown]'), md, u, n; if (!b) return;
+    md = b.getAttribute('data-unown'); u = undoer(); n = S.own[S.country][md];
+    untap(function (k) { return k.slice(5) === md && S.hol[k] === false; });
+    changeCompany('own', md); toast(T('{d} is no longer a holiday', { d: n }), T('Undo'), u);
+  });
+  $('coAdd').addEventListener('click', function () {
+    var n = plainText($('coName').value, 60), md = $('coDate').value.slice(-5), u;
+    if (!n || !/^\d\d-\d\d$/.test(md) || !good('2028-' + md)) { toast(T('Enter a name and a date.')); $(n ? 'coDate' : 'coName').focus(); return; }
+    if (Object.keys(S.own[S.country] || {}).length >= 40) return;
+    u = undoer(); untap(function (k) { return k.slice(5) === md; });
+    $('coName').value = $('coDate').value = ''; this.focus();
+    changeCompany('own', md, n); toast(T('{x} added. It repeats every year.', { x: n }), T('Undo'), u);
+  });
+  $('coGo').addEventListener('click', function () { location.hash = '#/settings'; setTimeout(function () { $('coCard').scrollIntoView({ block: 'start' }); }, 80); });
+  $('bResetHol').addEventListener('click', function () { var u = undoer(); S.hol = {}; delete S.off[S.country]; delete S.own[S.country]; resetHolidayCache(); pruneLeaves(); save(); renderAll(); toast(T('Custom holidays reset'), T('Undo'), u); });
 
   // the last year whose holiday list was checked against a published one, unless the country has its own "checked"
   var CHECKED = 2026;
@@ -3121,7 +3233,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
 
   /* ---------- Backup and restore ---------- */
   var BK = 'leavePlannerBackup', SHELL = 4, IN_APK = /; wv\)/.test(navigator.userAgent); // SHELL: newest version of our Android app, see shell() in android/. // Android app shells often cannot save files
-  function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset, S.notes, S.wish, S.carryEnd, S.team]); }
+  function planHash() { return JSON.stringify([S.bals, S.carry, S.count, leaveSet, S.hol, S.country, S.weekend, S.offset, S.notes, S.wish, S.carryEnd, S.team].concat(Object.keys(S.off).length || Object.keys(S.own).length ? [S.off, S.own] : [])); } // only added when used, so older backups still count as up to date
   function lastBackup() { try { return JSON.parse(localStorage.getItem(BK) || 'null'); } catch (e) { return null; } }
   function markBackup() { try { localStorage.setItem(BK, JSON.stringify({ at: key(new Date()), h: planHash() })); } catch (e) {} renderBackup(); }
   function renderBackup() {
@@ -3132,7 +3244,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   }
   function backupJson() {
     return JSON.stringify({ app: 'leave-planner', v: 1, saved: key(new Date()), bals: S.bals, carry: S.carry, count: S.count, active: S.active, maxDays: S.maxDays, weekend: S.weekend, offset: S.offset, leaves: leaveSet, hol: S.hol, theme: S.theme, country: S.country, lang: S.lang,
-      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, remAt: S.remAt, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint, said: S.said });
+      notes: S.notes, wish: S.wish, carryEnd: S.carryEnd, rem: S.rem, remAt: S.remAt, name: S.name, ask: S.ask, team: S.team, asked: S.asked, uid: S.uid, tint: S.tint, said: S.said, off: S.off, own: S.own });
   }
   function readBackup(text) { // returns clean data, or null if it is not one of our backups
     try {
@@ -3223,6 +3335,8 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     var o = { v: 1, c: S.country, w: S.weekend, o: S.offset, y: S.year, m: S.month, r: TYPES.map(function (t) { return COUNTS.indexOf(S.count[t.id]); }).join(''), l: {}, h: [[], []] };
     Object.keys(leaveSet).sort().forEach(function (k) { if (a && (k < a || k > b)) return; var c = TCODE[leaveSet[k]]; (o.l[c] = o.l[c] || []).push(k.replace(/-/g, '').slice(2)); });
     Object.keys(S.hol).sort().forEach(function (k) { o.h[S.hol[k] ? 0 : 1].push(k.replace(/-/g, '').slice(2)); });
+    if (Object.keys(S.off[S.country] || {}).length) o.x = Object.keys(S.off[S.country]).sort(); // company holidays, so that both sides count the same days
+    if (Object.keys(S.own[S.country] || {}).length) o.z = S.own[S.country];
     Object.keys(S.notes).forEach(function (k) { if (S.notes[k].t && !(a && (k < a || k > b))) (o.n = o.n || {})[k.replace(/-/g, '').slice(2)] = S.notes[k].t; });
     if (S.name) o.u = S.name;
     if (!S.uid) { S.uid = Math.random().toString(36).slice(2, 12) || 'a'; save(); }
@@ -3270,6 +3384,9 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       S.count = {}; // one digit per type; links from version 1.0 hold a single number for all types
       TYPES.forEach(function (t, i) { S.count[t.id] = COUNTS[typeof o.r === 'string' ? o.r.charAt(i) : o.r] || 'none'; });
       leaveSet = readLeaves(o.l); S.hol = {};
+      var xx = {}; (Array.isArray(o.x) ? o.x : []).forEach(function (n) { if (typeof n === 'string') xx[n] = 1; }); // the sender's company holidays, never mine
+      S.off[o.c] = cleanOff(xx); S.own[o.c] = cleanOwn(o.z);
+      if (!Object.keys(S.off[o.c]).length) delete S.off[o.c]; if (!Object.keys(S.own[o.c]).length) delete S.own[o.c];
       ((o.h && o.h[0]) || []).forEach(function (t) { if (/^\d{6}$/.test(t)) S.hol[unKey(t)] = true; });
       ((o.h && o.h[1]) || []).forEach(function (t) { if (/^\d{6}$/.test(t)) S.hol[unKey(t)] = false; });
       sharedView = true; sharedToken = m[1];

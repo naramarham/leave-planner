@@ -487,7 +487,15 @@
   "Update dates": "তারিখ আপডেট করুন",
   "The government can still change this date": "সরকার এই তারিখ এখনও বদলাতে পারে",
   "Expected date, until the official calendar is published": "সম্ভাব্য তারিখ, সরকারি ক্যালেন্ডার প্রকাশ না হওয়া পর্যন্ত",
-  "Holiday dates updated: {d}": "ছুটির তারিখ আপডেট হয়েছে: {d}"
+  "Holiday dates updated: {d}": "ছুটির তারিখ আপডেট হয়েছে: {d}",
+  "Company holidays": "কোম্পানির ছুটি",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "প্রতিটি কোম্পানি আলাদা। আপনার কোম্পানি যে ছুটি দেয় না, তা বন্ধ করুন। এটি প্রতি বছর প্রযোজ্য।",
+  "Add a company holiday": "কোম্পানির ছুটি যোগ করুন",
+  "Holiday name": "ছুটির নাম",
+  "Date (repeats every year)": "তারিখ (প্রতি বছর পুনরাবৃত্তি হবে)",
+  "Add holiday": "ছুটি যোগ করুন",
+  "Enter a name and a date.": "নাম ও তারিখ লিখুন।",
+  "{x} added. It repeats every year.": "{x} যোগ হয়েছে। এটি প্রতি বছর পুনরাবৃত্তি হবে।"
  },
  "units": {
   "day": "{n} দিন",

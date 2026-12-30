@@ -487,7 +487,15 @@
   "Update dates": "Perbarui tanggal",
   "The government can still change this date": "Pemerintah masih dapat mengubah tanggal ini",
   "Expected date, until the official calendar is published": "Tanggal perkiraan, sampai kalender resmi terbit",
-  "Holiday dates updated: {d}": "Tanggal libur diperbarui: {d}"
+  "Holiday dates updated: {d}": "Tanggal libur diperbarui: {d}",
+  "Company holidays": "Libur perusahaan",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "Setiap perusahaan berbeda. Matikan hari libur yang tidak diberikan perusahaan Anda. Ini berlaku setiap tahun.",
+  "Add a company holiday": "Tambah libur perusahaan",
+  "Holiday name": "Nama hari libur",
+  "Date (repeats every year)": "Tanggal (berulang setiap tahun)",
+  "Add holiday": "Tambah hari libur",
+  "Enter a name and a date.": "Isi nama dan tanggal.",
+  "{x} added. It repeats every year.": "{x} ditambahkan. Berulang setiap tahun."
  },
  "units": {
   "day": "{n} hari",

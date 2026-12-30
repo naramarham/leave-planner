@@ -487,7 +487,15 @@
   "Update dates": "日付を更新",
   "The government can still change this date": "政府がこの日付を変更する可能性があります",
   "Expected date, until the official calendar is published": "公式カレンダー発表までの予定日",
-  "Holiday dates updated: {d}": "祝日データの更新日：{d}"
+  "Holiday dates updated: {d}": "祝日データの更新日：{d}",
+  "Company holidays": "会社の休日",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "会社によって異なります。会社が休みにしない祝日をオフにしてください。毎年適用されます。",
+  "Add a company holiday": "会社の休日を追加",
+  "Holiday name": "休日の名前",
+  "Date (repeats every year)": "日付（毎年繰り返し）",
+  "Add holiday": "休日を追加",
+  "Enter a name and a date.": "名前と日付を入力してください。",
+  "{x} added. It repeats every year.": "{x}を追加しました。毎年繰り返します。"
  },
  "units": {
   "day": "{n}日",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.15.0
+
+- **Company holidays.** Settings now lists every holiday for your country with a switch. Turn off the ones your company doesn't give. One switch covers all days of an Eid, and it applies to every year
+- **Add your own yearly holiday** with a name, such as New Year's Day or a founder's day
+- Links carry the sender's company holidays, so you and your manager count the same days. They are also part of your backup
+- Your choices are kept separately for each country, and can be undone
+- A new button under the calendar opens the list
+
 ## 1.14.0
 
 - **Holiday dates can be corrected without a new version.** They now also come from [`holidays.json`](holidays.json), a small file you can edit on GitHub. See [Update the holidays](docs/HOLIDAYS.md)

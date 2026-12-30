@@ -487,7 +487,15 @@
   "Update dates": "Обновить даты",
   "The government can still change this date": "Правительство ещё может изменить эту дату",
   "Expected date, until the official calendar is published": "Ожидаемая дата, до публикации официального календаря",
-  "Holiday dates updated: {d}": "Даты праздников обновлены: {d}"
+  "Holiday dates updated: {d}": "Даты праздников обновлены: {d}",
+  "Company holidays": "Праздники компании",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "В каждой компании свои правила. Отключите праздники, которые ваша компания не даёт. Это действует для всех лет.",
+  "Add a company holiday": "Добавить праздник компании",
+  "Holiday name": "Название праздника",
+  "Date (repeats every year)": "Дата (повторяется каждый год)",
+  "Add holiday": "Добавить праздник",
+  "Enter a name and a date.": "Введите название и дату.",
+  "{x} added. It repeats every year.": "{x}: добавлено. Повторяется каждый год."
  },
  "units": {
   "day": {

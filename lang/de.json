@@ -487,7 +487,15 @@
   "Update dates": "Daten aktualisieren",
   "The government can still change this date": "Die Regierung kann dieses Datum noch ändern",
   "Expected date, until the official calendar is published": "Voraussichtliches Datum, bis der offizielle Kalender erscheint",
-  "Holiday dates updated: {d}": "Feiertage aktualisiert: {d}"
+  "Holiday dates updated: {d}": "Feiertage aktualisiert: {d}",
+  "Company holidays": "Betriebliche Feiertage",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "Jede Firma ist anders. Schalten Sie die Feiertage aus, die Ihre Firma nicht gewährt. Das gilt für jedes Jahr.",
+  "Add a company holiday": "Betrieblichen Feiertag hinzufügen",
+  "Holiday name": "Name des Feiertags",
+  "Date (repeats every year)": "Datum (jedes Jahr)",
+  "Add holiday": "Feiertag hinzufügen",
+  "Enter a name and a date.": "Geben Sie einen Namen und ein Datum ein.",
+  "{x} added. It repeats every year.": "{x} hinzugefügt. Wiederholt sich jedes Jahr."
  },
  "units": {
   "day": {

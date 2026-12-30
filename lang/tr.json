@@ -487,7 +487,15 @@
   "Update dates": "Tarihleri güncelle",
   "The government can still change this date": "Hükümet bu tarihi hâlâ değiştirebilir",
   "Expected date, until the official calendar is published": "Resmî takvim yayımlanana kadar beklenen tarih",
-  "Holiday dates updated: {d}": "Tatil tarihleri güncellendi: {d}"
+  "Holiday dates updated: {d}": "Tatil tarihleri güncellendi: {d}",
+  "Company holidays": "Şirket tatilleri",
+  "Companies differ. Turn off the holidays your company does not give. This applies to every year.": "Her şirket farklıdır. Şirketinizin vermediği tatilleri kapatın. Bu, her yıl için geçerlidir.",
+  "Add a company holiday": "Şirket tatili ekle",
+  "Holiday name": "Tatilin adı",
+  "Date (repeats every year)": "Tarih (her yıl tekrarlanır)",
+  "Add holiday": "Tatil ekle",
+  "Enter a name and a date.": "Bir ad ve tarih girin.",
+  "{x} added. It repeats every year.": "{x} eklendi. Her yıl tekrarlanır."
  },
  "units": {
   "day": "{n} gün",
