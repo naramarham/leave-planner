@@ -466,17 +466,6 @@
   "Not the phone {x} used before. Check with {x} before you answer.": "Это не тот телефон, которым раньше пользовался отправитель ({x}). Уточните лично ({x}), прежде чем отвечать.",
   "This link was changed after it was created. Ask for a new one.": "Эту ссылку изменили после создания. Попросите новую.",
   "Same name as another person in your team, but from a different phone or browser. Check who sent it.": "Такое же имя есть у другого человека в команде, но это другой телефон или браузер. Проверьте, кто отправил.",
-  "Update for testers": "Обновление для тестировщиков",
-  "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": "Всем привет, спасибо, что тестируете Leave Planner. Большая часть нового в версии {v} появилась благодаря вашим отзывам.",
-  "How to update:": "Как обновить:",
-  "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": "Приложение: откройте Настройки и нажмите «Проверить обновления». Если версия APK ниже 1.3, установите новый APK по ссылке в Настройках. Ваш отпуск сохранится.",
-  "Website: close all open Leave Planner tabs, then open it again.": "Сайт: закройте все вкладки Leave Planner и откройте его снова.",
-  "Settings should then show version {v}.": "После этого в Настройках должна быть версия {v}.",
-  "What's new:": "Что нового:",
-  "Managers see a clear leave request page when they open your link": "Открыв вашу ссылку, руководитель видит понятную страницу с запросом на отпуск",
-  "\"This break\" sends only that break, not your whole plan": "«Этот период» отправляет только этот период, а не весь план",
-  "The Team page keeps everyone you add, and tapping a day shows who is away": "На странице «Команда» остаются все добавленные люди, а нажатие на день показывает, кто отсутствует",
-  "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": "Присылайте всё, что вас хоть на миг запутало, со снимком экрана и моделью телефона. Я соберу всё и исправлю вместе.",
   "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": "Загрузка началась. Откройте leave-planner.apk в загрузках браузера и нажмите «Установить».",
   "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": "Если браузер предупреждает о файле, выберите «Сохранить» или «Всё равно скачать». Так бывает со всеми приложениями не из Play Маркета.",
   "Nothing happened? Try another way": "Ничего не произошло? Другой способ",
@@ -523,7 +512,13 @@
   "Leave limits": "Лимиты отпусков",
   "{l} on your calendar will be given back, because they are days off in this setup.": "Из вашего календаря вернётся: {l}, потому что в этих настройках это нерабочие дни.",
   "Company setup is in use": "Настройки компании применены",
-  "Request for leave": "Заявление на отпуск"
+  "Request for leave": "Заявление на отпуск",
+  "What's new": "Что нового",
+  "New": "Новое",
+  "Fixed": "Исправлено",
+  "See all updates": "Все обновления",
+  "Older updates (in English)": "Прошлые обновления (на английском)",
+  "Could not load the updates. Check your connection and try again.": "Не удалось загрузить обновления. Проверьте соединение и попробуйте снова."
  },
  "units": {
   "day": {

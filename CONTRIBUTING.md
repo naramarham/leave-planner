@@ -44,6 +44,19 @@ For a small fix, you can skip the download: open the file on GitHub, press the p
 - Leave `VERSION` alone in a pull request. The maintainer raises it for each release.
 - If you change the list of files in `sw.js`, also change the `CACHE` name.
 
+## Release a new version
+
+People see a **What's new** message after every update. It is shown automatically, but the text has to be written. For every version:
+
+1. Raise `VERSION` in `index.html`.
+2. Add the version at the top of [`whatsnew.json`](whatsnew.json), with `new` and `fixed` texts in every language. One short sentence each, about something a user will notice. For a version nobody will notice, write `"none": true` instead, and no message appears.
+3. Add the same changes to [`CHANGELOG.md`](CHANGELOG.md), and the version number to the README.
+4. Run `node tools/check-release.js`. It fails when a text or a language is missing, or when a text has private or technical details in it.
+
+To run the check automatically before every push: `git config core.hooksPath tools/hooks`.
+
+**Never write in these texts:** names, contact details, passwords or keys, how something works inside, or how a security problem could be used.
+
 ## Add a country
 
 All holiday data is in the `COUNTRIES` object in `index.html`.

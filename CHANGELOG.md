@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.17.0
+
+- **What's new.** After every update, the app shows once what changed since the version you had, on the website and in the Android app. It never interrupts a leave request you opened or something you are typing
+- **All updates** can be opened at any time in Settings, in your language
+
 ## 1.16.0
 
 - **Company setup link.** Set up the holidays, weekend, counting rules and leave limits once, then send one link to your colleagues from Settings. They see everything it contains before they agree, and can undo it. Your own leave, notes, name and team are never in it
@@ -18,7 +23,7 @@
 
 ## 1.14.0
 
-- **Holiday dates can be corrected without a new version.** They now also come from [`holidays.json`](holidays.json), a small file you can edit on GitHub. See [Update the holidays](docs/HOLIDAYS.md)
+- **Holiday dates can be corrected without a new version.** New or changed dates now reach everyone at once
 - **Team shows what you approved.** Breaks you approved say "Approved". If only the other person's link says so, it now says "Says approved". Answers you sent before this version aren't recorded, so those also show "Says approved"
 - **Old and new dates.** When someone already in your team changes or drops dates, you see both before you update them. If the dates are added automatically, you can undo it
 - **Fixed:** national days in Egypt and Deepavali in Malaysia blamed the moon for a possible change. Türkiye's published Eid dates are no longer shown as tentative
@@ -32,7 +37,6 @@
 ## 1.12.1
 
 - The Android app is now also a [GitHub release](https://github.com/naramarham/leave-planner/releases/latest), and the app links to it
-- The update message shows the version you have, not the one it was written for
 
 ## 1.12.0
 
@@ -41,7 +45,7 @@
 
 ## 1.11.0
 
-- **Links are tied to the phone they come from.** Each phone or browser signs its links with its own secret key. Nobody can change somebody else's link, or replace their leave on the Team page by using their name
+- **Links are tied to the phone they come from.** Nobody can change somebody else's link, or replace their leave on the Team page by using their name
 - The request page says when a link comes from a phone the person used before, from a different one, or was changed
 - The Team page warns when two people have the same name
 - A one-time message tells people who already use the app what is new
@@ -55,7 +59,7 @@
 
 ## 1.9.0
 
-- **Team keeps everyone.** With the app open in several tabs, an older tab could save over a person added in a newer one, so only the latest showed. Tabs now combine their changes. This also protects leave, balances and settings
+- **Team keeps everyone.** With the app open in several tabs, only the person added last could show. Everyone you add now stays
 - Two people with the same name are kept apart
 - **Add people from links** is always visible on the Team page, and takes several pasted messages at once
 - Answers to two requests about different periods add up, the second no longer replaces the first

@@ -1,0 +1,298 @@
+{
+ "versions": [
+  {
+   "v": "1.17.0",
+   "d": "2026-12-30",
+   "new": [
+    {
+     "en": "After every update, a message like this shows what changed. You can also open it in Settings",
+     "ur": "ہر اپ ڈیٹ کے بعد ایسا پیغام بتاتا ہے کہ کیا بدلا۔ آپ اسے سیٹنگز میں بھی کھول سکتے ہیں",
+     "ar": "بعد كل تحديث تظهر رسالة كهذه بما تغيّر. يمكنك فتحها أيضًا من الإعدادات",
+     "zh": "每次更新后都会显示这样的消息，说明有哪些变化。也可以在设置中打开",
+     "hi": "हर अपडेट के बाद ऐसा संदेश बताता है कि क्या बदला। इसे सेटिंग्स में भी खोल सकते हैं",
+     "es": "Tras cada actualización, un mensaje como este muestra los cambios. También puedes abrirlo en Ajustes",
+     "id": "Setelah setiap pembaruan, pesan seperti ini menampilkan apa yang berubah. Anda juga dapat membukanya di Pengaturan",
+     "ms": "Selepas setiap kemas kini, mesej seperti ini menunjukkan perubahan. Anda juga boleh membukanya dalam Tetapan",
+     "bn": "প্রতিটি আপডেটের পরে এমন একটি বার্তা জানায় কী বদলেছে। এটি সেটিংসেও খুলতে পারেন",
+     "de": "Nach jedem Update zeigt eine Nachricht wie diese, was sich geändert hat. Sie finden sie auch in den Einstellungen",
+     "fr": "Après chaque mise à jour, un message comme celui-ci montre ce qui a changé. Vous le retrouvez aussi dans les Paramètres",
+     "pt": "Após cada atualização, uma mensagem como esta mostra o que mudou. Você também pode abri-la em Configurações",
+     "ru": "После каждого обновления такое сообщение показывает, что изменилось. Его можно открыть и в настройках",
+     "tr": "Her güncellemeden sonra böyle bir mesaj nelerin değiştiğini gösterir. Ayarlar’dan da açabilirsiniz",
+     "fa": "پس از هر به‌روزرسانی، پیامی مانند این تغییرات را نشان می‌دهد. آن را در تنظیمات هم می‌توانید باز کنید",
+     "ja": "更新のたびに、変更点をこのようなメッセージでお知らせします。設定からも開けます"
+    }
+   ]
+  },
+  {
+   "v": "1.16.0",
+   "d": "2026-12-30",
+   "new": [
+    {
+     "en": "Company setup link: set your holidays, weekend and leave limits once, then share them with colleagues",
+     "ur": "کمپنی سیٹ اپ لنک: تعطیلات، ویک اینڈ اور چھٹیوں کی حد ایک بار سیٹ کریں، پھر ساتھیوں کے ساتھ شیئر کریں",
+     "ar": "رابط إعداد الشركة: اضبط العطل وعطلة نهاية الأسبوع وحدود الإجازات مرة واحدة ثم شاركها مع زملائك",
+     "zh": "公司设置链接：一次设置假日、周末和休假额度，然后分享给同事",
+     "hi": "कंपनी सेटअप लिंक: छुट्टियाँ, सप्ताहांत और छुट्टी की सीमा एक बार सेट करें, फिर साथियों से शेयर करें",
+     "es": "Enlace de configuración de la empresa: ajusta festivos, fin de semana y límites una vez y compártelos con tus compañeros",
+     "id": "Tautan pengaturan perusahaan: atur hari libur, akhir pekan, dan batas cuti sekali, lalu bagikan ke rekan kerja",
+     "ms": "Pautan tetapan syarikat: tetapkan cuti umum, hujung minggu dan had cuti sekali, kemudian kongsi dengan rakan sekerja",
+     "bn": "কোম্পানি সেটআপ লিঙ্ক: ছুটির দিন, সপ্তাহান্ত ও ছুটির সীমা একবার ঠিক করে সহকর্মীদের সঙ্গে শেয়ার করুন",
+     "de": "Link für Firmeneinstellungen: Feiertage, Wochenende und Urlaubskontingente einmal einstellen und mit Kollegen teilen",
+     "fr": "Lien de réglages de l’entreprise : réglez une fois jours fériés, week-end et quotas, puis partagez-les avec vos collègues",
+     "pt": "Link de configuração da empresa: defina feriados, fim de semana e limites uma vez e compartilhe com os colegas",
+     "ru": "Ссылка с настройками компании: один раз задайте праздники, выходные и лимиты и поделитесь с коллегами",
+     "tr": "Şirket ayarı bağlantısı: tatilleri, hafta sonunu ve izin sınırlarını bir kez ayarlayıp iş arkadaşlarınızla paylaşın",
+     "fa": "پیوند تنظیمات شرکت: تعطیلات، آخر هفته و سقف مرخصی را یک بار تنظیم کنید و با همکاران به اشتراک بگذارید",
+     "ja": "会社の設定リンク：休日、週末、休暇日数を一度設定して同僚と共有できます"
+    },
+    {
+     "en": "A warning before unused annual or casual leave is lost",
+     "ur": "غیر استعمال شدہ سالانہ یا اتفاقی چھٹیاں ضائع ہونے سے پہلے انتباہ",
+     "ar": "تنبيه قبل ضياع الإجازة السنوية أو العارضة غير المستخدمة",
+     "zh": "未使用的年假或事假作废前会提醒您",
+     "hi": "बची हुई सालाना या आकस्मिक छुट्टी खत्म होने से पहले चेतावनी",
+     "es": "Un aviso antes de perder días anuales o personales sin usar",
+     "id": "Peringatan sebelum cuti tahunan atau cuti pribadi yang belum dipakai hangus",
+     "ms": "Amaran sebelum cuti tahunan atau cuti peribadi yang belum digunakan luput",
+     "bn": "অব্যবহৃত বার্ষিক বা নৈমিত্তিক ছুটি নষ্ট হওয়ার আগে সতর্কতা",
+     "de": "Eine Warnung, bevor ungenutzter Jahres- oder Sonderurlaub verfällt",
+     "fr": "Une alerte avant la perte de congés annuels ou ponctuels non utilisés",
+     "pt": "Um aviso antes de perder licença anual ou eventual não usada",
+     "ru": "Предупреждение, прежде чем сгорит неиспользованный отпуск",
+     "tr": "Kullanılmayan yıllık veya mazeret izni yanmadan önce uyarı",
+     "fa": "هشدار پیش از سوختن مرخصی سالانه یا اتفاقی استفاده‌نشده",
+     "ja": "未使用の年次休暇や臨時休暇が失効する前にお知らせします"
+    },
+    {
+     "en": "My plan writes a leave request you can paste into an email, also in English",
+     "ur": "میرا پلان چھٹی کی درخواست لکھ دیتا ہے جسے آپ ای میل میں پیسٹ کر سکتے ہیں، انگریزی میں بھی",
+     "ar": "تكتب صفحة خطتي طلب إجازة يمكنك لصقه في رسالة بريد، وبالإنجليزية أيضًا",
+     "zh": "“我的计划”会写好休假申请，可粘贴到邮件中，也可用英文",
+     "hi": "मेरी योजना छुट्टी का अनुरोध लिख देती है, जिसे ईमेल में पेस्ट कर सकते हैं, अंग्रेज़ी में भी",
+     "es": "Mi plan redacta una solicitud de permiso para pegar en un correo, también en inglés",
+     "id": "Rencana menulis permohonan cuti yang dapat ditempel ke email, juga dalam bahasa Inggris",
+     "ms": "Pelan saya menulis permohonan cuti untuk ditampal ke e-mel, juga dalam bahasa Inggeris",
+     "bn": "আমার প্ল্যান একটি ছুটির আবেদন লিখে দেয়, যা ইমেলে পেস্ট করা যায়, ইংরেজিতেও",
+     "de": "Mein Plan schreibt einen Urlaubsantrag für Ihre E-Mail, auch auf Englisch",
+     "fr": "Mon plan rédige une demande de congé à coller dans un e-mail, aussi en anglais",
+     "pt": "Meu plano escreve um pedido de licença para colar em um e-mail, também em inglês",
+     "ru": "«Мой план» составляет заявление на отпуск для письма, в том числе на английском",
+     "tr": "Planım, e-postaya yapıştırabileceğiniz bir izin talebi yazar; İngilizce de olabilir",
+     "fa": "برنامه من درخواست مرخصی را برای چسباندن در ایمیل می‌نویسد، به انگلیسی هم",
+     "ja": "マイプランが休暇申請の文章を作成します。メールに貼り付けられ、英語にも対応"
+    },
+    {
+     "en": "Add who covers for you while you are away. Your manager sees the name",
+     "ur": "بتائیں کہ آپ کی غیر موجودگی میں کون کام کرے گا۔ آپ کا مینیجر یہ نام دیکھتا ہے",
+     "ar": "أضف من ينوب عنك أثناء غيابك. يرى مديرك الاسم",
+     "zh": "可填写您休假期间由谁代班，经理会看到这个名字",
+     "hi": "बताएँ कि आपकी अनुपस्थिति में कौन काम देखेगा। आपका मैनेजर यह नाम देखता है",
+     "es": "Indica quién te cubre mientras estás fuera. Tu responsable ve el nombre",
+     "id": "Tambahkan siapa yang menggantikan Anda. Manajer Anda melihat namanya",
+     "ms": "Tambah siapa yang menggantikan anda. Pengurus anda melihat namanya",
+     "bn": "আপনার অনুপস্থিতিতে কে কাজ দেখবেন তা যোগ করুন। ম্যানেজার নামটি দেখতে পান",
+     "de": "Geben Sie an, wer Sie vertritt. Ihre Führungskraft sieht den Namen",
+     "fr": "Indiquez qui vous remplace pendant votre absence. Votre responsable voit le nom",
+     "pt": "Indique quem substitui você na sua ausência. Seu gestor vê o nome",
+     "ru": "Укажите, кто вас заменит. Руководитель увидит имя",
+     "tr": "Yokluğunuzda yerinize kimin bakacağını ekleyin. Yöneticiniz adı görür",
+     "fa": "بنویسید در نبود شما چه کسی جایگزین است. مدیر شما نام را می‌بیند",
+     "ja": "不在中に代わりに担当する人を追加できます。上司にも名前が表示されます"
+    }
+   ],
+   "fixed": [
+    {
+     "en": "Each break now shows its own reason in My plan",
+     "ur": "میرا پلان میں اب ہر چھٹی کی اپنی وجہ نظر آتی ہے",
+     "ar": "تعرض صفحة خطتي الآن سبب كل إجازة على حدة",
+     "zh": "“我的计划”中每次休假现在显示各自的原因",
+     "hi": "मेरी योजना में अब हर छुट्टी का अपना कारण दिखता है",
+     "es": "Cada descanso muestra ahora su propio motivo en Mi plan",
+     "id": "Setiap liburan kini menampilkan alasannya sendiri di Rencana",
+     "ms": "Setiap cuti kini menunjukkan sebabnya sendiri dalam Pelan saya",
+     "bn": "আমার প্ল্যানে এখন প্রতিটি ছুটির নিজের কারণ দেখা যায়",
+     "de": "Jede Auszeit zeigt jetzt ihren eigenen Grund in Mein Plan",
+     "fr": "Chaque pause affiche désormais son propre motif dans Mon plan",
+     "pt": "Cada pausa agora mostra seu próprio motivo em Meu plano",
+     "ru": "В «Моём плане» у каждого отпуска теперь своя причина",
+     "tr": "Planım’da her izin artık kendi nedenini gösterir",
+     "fa": "اکنون در برنامه من هر مرخصی دلیل خودش را نشان می‌دهد",
+     "ja": "マイプランで、休暇ごとの理由が正しく表示されるようになりました"
+    }
+   ]
+  },
+  {
+   "v": "1.15.0",
+   "d": "2026-12-30",
+   "new": [
+    {
+     "en": "Company holidays: in Settings, turn off the holidays your company does not give",
+     "ur": "کمپنی کی چھٹیاں: سیٹنگز میں وہ تعطیلات بند کریں جو آپ کی کمپنی نہیں دیتی",
+     "ar": "عطل الشركة: أوقف من الإعدادات العطل التي لا تمنحها شركتك",
+     "zh": "公司假日：在设置中关闭贵公司不放的假日",
+     "hi": "कंपनी की छुट्टियाँ: सेटिंग्स में वे छुट्टियाँ बंद करें जो आपकी कंपनी नहीं देती",
+     "es": "Festivos de la empresa: desactiva en Ajustes los que tu empresa no da",
+     "id": "Libur perusahaan: matikan di Pengaturan hari libur yang tidak diberikan perusahaan Anda",
+     "ms": "Cuti syarikat: matikan dalam Tetapan cuti yang tidak diberikan oleh syarikat anda",
+     "bn": "কোম্পানির ছুটি: যে ছুটি আপনার কোম্পানি দেয় না, সেটিংসে তা বন্ধ করুন",
+     "de": "Betriebliche Feiertage: Schalten Sie in den Einstellungen aus, was Ihre Firma nicht gewährt",
+     "fr": "Jours fériés de l’entreprise : désactivez dans les Paramètres ceux que votre entreprise n’accorde pas",
+     "pt": "Feriados da empresa: desative em Configurações os que sua empresa não dá",
+     "ru": "Праздники компании: отключите в настройках те, которые ваша компания не даёт",
+     "tr": "Şirket tatilleri: şirketinizin vermediği tatilleri Ayarlar’dan kapatın",
+     "fa": "تعطیلات شرکت: تعطیلاتی را که شرکت شما نمی‌دهد در تنظیمات خاموش کنید",
+     "ja": "会社の休日：会社が休みにしない祝日を設定でオフにできます"
+    },
+    {
+     "en": "Add your own yearly holidays, such as New Year's Day",
+     "ur": "اپنی سالانہ چھٹیاں شامل کریں، جیسے نئے سال کا دن",
+     "ar": "أضف عطلك السنوية الخاصة، مثل رأس السنة",
+     "zh": "可添加自己的年度假日，例如元旦",
+     "hi": "अपनी सालाना छुट्टियाँ जोड़ें, जैसे नव वर्ष दिवस",
+     "es": "Añade tus propios festivos anuales, como Año Nuevo",
+     "id": "Tambahkan hari libur tahunan sendiri, seperti Tahun Baru",
+     "ms": "Tambah cuti tahunan sendiri, seperti Tahun Baharu",
+     "bn": "নিজের বার্ষিক ছুটির দিন যোগ করুন, যেমন নববর্ষ",
+     "de": "Fügen Sie eigene jährliche Feiertage hinzu, etwa Neujahr",
+     "fr": "Ajoutez vos propres jours fériés annuels, comme le Nouvel An",
+     "pt": "Adicione seus próprios feriados anuais, como o Ano Novo",
+     "ru": "Добавляйте свои ежегодные праздники, например Новый год",
+     "tr": "Yılbaşı gibi kendi yıllık tatillerinizi ekleyin",
+     "fa": "تعطیلات سالانهٔ خودتان را اضافه کنید، مانند روز سال نو",
+     "ja": "元日など、毎年の休日を自分で追加できます"
+    }
+   ]
+  },
+  {
+   "v": "1.14.0",
+   "d": "2026-12-30",
+   "new": [
+    {
+     "en": "Team shows which leave you approved yourself",
+     "ur": "ٹیم میں نظر آتا ہے کہ کون سی چھٹی آپ نے خود منظور کی",
+     "ar": "تعرض صفحة الفريق الإجازات التي وافقت عليها بنفسك",
+     "zh": "团队页面会显示您亲自批准的休假",
+     "hi": "टीम में दिखता है कि कौन सी छुट्टी आपने खुद मंज़ूर की",
+     "es": "Equipo muestra qué permisos aprobaste tú",
+     "id": "Tim menampilkan cuti yang Anda setujui sendiri",
+     "ms": "Pasukan menunjukkan cuti yang anda luluskan sendiri",
+     "bn": "কোন ছুটি আপনি নিজে অনুমোদন করেছেন, দল পাতায় তা দেখা যায়",
+     "de": "Team zeigt, welchen Urlaub Sie selbst genehmigt haben",
+     "fr": "Équipe indique les congés que vous avez approuvés vous-même",
+     "pt": "Equipe mostra as licenças que você aprovou",
+     "ru": "В «Команде» видно, какие отпуска одобрили вы сами",
+     "tr": "Ekip, hangi izinleri sizin onayladığınızı gösterir",
+     "fa": "تیم نشان می‌دهد کدام مرخصی‌ها را خودتان تأیید کرده‌اید",
+     "ja": "チームに、自分が承認した休暇が表示されます"
+    },
+    {
+     "en": "You see the old and new dates when someone in your team changes their leave",
+     "ur": "جب آپ کی ٹیم میں کوئی چھٹی بدلے تو پرانی اور نئی تاریخیں نظر آتی ہیں",
+     "ar": "ترى التواريخ القديمة والجديدة عندما يغيّر أحد أعضاء فريقك إجازته",
+     "zh": "团队成员更改休假时，您会看到新旧日期",
+     "hi": "टीम में कोई छुट्टी बदले तो पुरानी और नई तारीखें दिखती हैं",
+     "es": "Ves las fechas antiguas y nuevas cuando alguien del equipo cambia su permiso",
+     "id": "Anda melihat tanggal lama dan baru saat anggota tim mengubah cutinya",
+     "ms": "Anda melihat tarikh lama dan baharu apabila ahli pasukan mengubah cuti",
+     "bn": "দলের কেউ ছুটি বদলালে পুরোনো ও নতুন তারিখ দেখতে পান",
+     "de": "Sie sehen alte und neue Termine, wenn jemand im Team seinen Urlaub ändert",
+     "fr": "Vous voyez les anciennes et nouvelles dates quand un membre de l’équipe change ses congés",
+     "pt": "Você vê as datas antigas e novas quando alguém da equipe altera a licença",
+     "ru": "Видны старые и новые даты, если кто-то в команде меняет отпуск",
+     "tr": "Ekipten biri iznini değiştirince eski ve yeni tarihleri görürsünüz",
+     "fa": "وقتی کسی در تیم مرخصی‌اش را تغییر دهد، تاریخ قدیم و جدید را می‌بینید",
+     "ja": "チームの誰かが休暇を変更すると、変更前と変更後の日付が表示されます"
+    }
+   ],
+   "fixed": [
+    {
+     "en": "Clearer notes for holidays in Egypt, Malaysia and Türkiye",
+     "ur": "مصر، ملائیشیا اور ترکیہ کی تعطیلات کے نوٹ واضح کیے گئے",
+     "ar": "ملاحظات أوضح لعطل مصر وماليزيا وتركيا",
+     "zh": "埃及、马来西亚和土耳其的假日说明更清楚",
+     "hi": "मिस्र, मलेशिया और तुर्किये की छुट्टियों के नोट ज़्यादा साफ़",
+     "es": "Notas más claras para los festivos de Egipto, Malasia y Turquía",
+     "id": "Catatan hari libur Mesir, Malaysia, dan Turki lebih jelas",
+     "ms": "Nota cuti Mesir, Malaysia dan Türkiye lebih jelas",
+     "bn": "মিশর, মালয়েশিয়া ও তুরস্কের ছুটির নোট আরও স্পষ্ট",
+     "de": "Klarere Hinweise zu Feiertagen in Ägypten, Malaysia und der Türkei",
+     "fr": "Notes plus claires pour les jours fériés en Égypte, en Malaisie et en Turquie",
+     "pt": "Notas mais claras para feriados do Egito, Malásia e Turquia",
+     "ru": "Более понятные пояснения к праздникам Египта, Малайзии и Турции",
+     "tr": "Mısır, Malezya ve Türkiye tatilleri için daha açık notlar",
+     "fa": "توضیح روشن‌تر برای تعطیلات مصر، مالزی و ترکیه",
+     "ja": "エジプト、マレーシア、トルコの祝日の説明が分かりやすくなりました"
+    }
+   ]
+  },
+  {
+   "v": "1.13.0",
+   "d": "2026-12-30",
+   "new": [
+    {
+     "en": "Ideas only suggests days that are still ahead",
+     "ur": "تجاویز میں صرف آنے والے دن دکھائے جاتے ہیں",
+     "ar": "تقترح صفحة الاقتراحات الأيام القادمة فقط",
+     "zh": "“建议”只推荐尚未到来的日期",
+     "hi": "सुझाव केवल आने वाले दिन दिखाते हैं",
+     "es": "Ideas solo sugiere días que aún no han pasado",
+     "id": "Ide hanya menyarankan hari yang akan datang",
+     "ms": "Idea hanya mencadangkan hari yang akan datang",
+     "bn": "পরামর্শ শুধু সামনের দিনগুলো প্রস্তাব করে",
+     "de": "Ideen schlägt nur noch kommende Tage vor",
+     "fr": "Idées ne propose que des jours à venir",
+     "pt": "Ideias só sugere dias que ainda estão para vir",
+     "ru": "«Идеи» предлагают только предстоящие дни",
+     "tr": "Öneriler yalnızca gelecek günleri önerir",
+     "fa": "پیشنهادها فقط روزهای پیش رو را نشان می‌دهد",
+     "ja": "「おすすめ」は、これからの日付だけを提案します"
+    }
+   ],
+   "fixed": [
+    {
+     "en": "Using an idea no longer changes leave you have already taken",
+     "ur": "تجویز استعمال کرنے سے پہلے لی گئی چھٹیاں اب نہیں بدلتیں",
+     "ar": "لم يعد استخدام اقتراح يغيّر إجازة أخذتها بالفعل",
+     "zh": "采用建议不会再更改您已休的假",
+     "hi": "सुझाव इस्तेमाल करने पर ली जा चुकी छुट्टियाँ अब नहीं बदलतीं",
+     "es": "Usar una idea ya no cambia permisos que ya has disfrutado",
+     "id": "Memakai ide tidak lagi mengubah cuti yang sudah diambil",
+     "ms": "Menggunakan idea tidak lagi mengubah cuti yang telah diambil",
+     "bn": "পরামর্শ ব্যবহার করলে আগে নেওয়া ছুটি আর বদলায় না",
+     "de": "Eine Idee zu übernehmen ändert bereits genommenen Urlaub nicht mehr",
+     "fr": "Appliquer une idée ne modifie plus les congés déjà pris",
+     "pt": "Usar uma ideia não altera mais licenças já usadas",
+     "ru": "Выбор идеи больше не меняет уже использованный отпуск",
+     "tr": "Bir öneriyi kullanmak artık kullandığınız izinleri değiştirmez",
+     "fa": "استفاده از یک پیشنهاد دیگر مرخصی‌های گرفته‌شده را تغییر نمی‌دهد",
+     "ja": "おすすめを使っても、取得済みの休暇は変わらなくなりました"
+    }
+   ]
+  },
+  {
+   "v": "1.12.0",
+   "d": "2026-12-29",
+   "fixed": [
+    {
+     "en": "The Android app download no longer gets stuck in some browsers",
+     "ur": "کچھ براؤزرز میں اینڈرائیڈ ایپ کا ڈاؤن لوڈ اب نہیں رکتا",
+     "ar": "لم يعد تنزيل تطبيق أندرويد يتوقف في بعض المتصفحات",
+     "zh": "在部分浏览器中下载安卓应用不再卡住",
+     "hi": "कुछ ब्राउज़रों में एंड्रॉइड ऐप का डाउनलोड अब नहीं अटकता",
+     "es": "La descarga de la app de Android ya no se queda bloqueada en algunos navegadores",
+     "id": "Unduhan aplikasi Android tidak lagi macet di beberapa browser",
+     "ms": "Muat turun aplikasi Android tidak lagi tersekat dalam sesetengah pelayar",
+     "bn": "কিছু ব্রাউজারে অ্যান্ড্রয়েড অ্যাপ ডাউনলোড আর আটকে যায় না",
+     "de": "Der Download der Android-App bleibt in manchen Browsern nicht mehr hängen",
+     "fr": "Le téléchargement de l’appli Android ne reste plus bloqué dans certains navigateurs",
+     "pt": "O download do app Android não trava mais em alguns navegadores",
+     "ru": "Загрузка приложения для Android больше не зависает в некоторых браузерах",
+     "tr": "Android uygulamasının indirilmesi bazı tarayıcılarda artık takılmıyor",
+     "fa": "بارگیری برنامهٔ اندروید در برخی مرورگرها دیگر متوقف نمی‌شود",
+     "ja": "一部のブラウザーでAndroidアプリのダウンロードが止まる問題を直しました"
+    }
+   ]
+  }
+ ]
+}

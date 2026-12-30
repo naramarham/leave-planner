@@ -260,7 +260,9 @@
   [dir="rtl"] .nhead { padding:14px 20px 10px 14px; }
   .nx { flex:none; width:44px; height:44px; border-radius:12px; background:var(--btn); color:var(--ink); font-size:26px; line-height:1; }
   .nbody { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:4px 20px 18px; font-size:14px; line-height:1.55; } .nbody p { margin:12px 0 0; } .nbody ul { margin:6px 0 0; padding:0; -webkit-padding-start:20px; padding-inline-start:20px; } .nbody li { margin:5px 0; }
-  .nbody a { color:var(--blue); font-weight:700; word-break:break-all; }
+  .nbody a { color:var(--blue); font-weight:700; } .nbody h3 { margin:16px 0 0; font-size:15px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; } .nbody h3:first-child { margin-top:10px; } .nbody h3 small { color:var(--muted); font-size:12px; font-weight:400; }
+  .nbody .nk { margin:8px 0 0; color:var(--muted); font-size:12px; font-weight:700; }
+  .nfoot { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; padding:12px 16px 14px; border-top:1px solid var(--border); }
   .sharebar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 0; padding:10px 12px; border-radius:12px; background:var(--soft); border-inline-start:3px solid var(--blue); font-size:13px; font-weight:600; }
   .sharebar[hidden] { display:none; }
   .sharebar .btn { height:32px; font-size:12.5px; }
@@ -740,7 +742,7 @@
       <h2>App version</h2>
       <p class="note" id="verNow" style="margin-top:0"></p>
       <p class="note" id="verApk" style="margin-top:4px" hidden></p>
-      <button class="btn" id="bUpd" style="margin-top:12px">Check for updates</button>
+      <div class="actions"><button class="btn" id="bUpd">Check for updates</button><button class="btn" id="bNews">What's new</button></div>
       <p class="hint" id="updSt" role="status"></p>
       <div class="links">
         <a id="ghLink" target="_blank" rel="noopener">View this project on GitHub</a>
@@ -786,11 +788,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.16.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.17.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 19, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 20, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1181,17 +1183,6 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "Not the phone {x} used before. Check with {x} before you answer.": ["یہ وہ فون نہیں جو {x} نے پہلے استعمال کیا تھا۔ جواب دینے سے پہلے {x} سے تصدیق کریں۔","هذا ليس الهاتف الذي استخدمه {x} من قبل. تأكد من {x} قبل الرد.","这不是 {x} 之前使用的手机。答复前请先向 {x} 确认。","यह वह फ़ोन नहीं है जो {x} ने पहले इस्तेमाल किया था। जवाब देने से पहले {x} से पुष्टि करें।","No es el teléfono que {x} usó antes. Confírmalo con {x} antes de responder."],
     "This link was changed after it was created. Ask for a new one.": ["یہ لنک بننے کے بعد بدلا گیا ہے۔ نیا لنک منگوائیں۔","تم تغيير هذا الرابط بعد إنشائه. اطلب رابطًا جديدًا.","此链接在创建后被更改过。请索取新的链接。","यह लिंक बनने के बाद बदला गया है। नया लिंक मँगवाएँ।","Este enlace se modificó después de crearse. Pide uno nuevo."],
     "Same name as another person in your team, but from a different phone or browser. Check who sent it.": ["ٹیم میں اسی نام کا ایک اور فرد ہے، لیکن یہ کسی دوسرے فون یا براؤزر سے ہے۔ دیکھ لیں کہ کس نے بھیجا۔","يوجد شخص آخر بالاسم نفسه في فريقك، لكن هذا من هاتف أو متصفح مختلف. تأكد من المرسل.","与团队中另一人同名，但来自不同的手机或浏览器。请确认发送者。","टीम में इसी नाम का एक और व्यक्ति है, लेकिन यह दूसरे फ़ोन या ब्राउज़र से है। देखें कि किसने भेजा।","Mismo nombre que otra persona de tu equipo, pero desde otro teléfono o navegador. Comprueba quién lo envió."],
-    "Update for testers": ["ٹیسٹرز کے لیے اپ ڈیٹ","تحديث للمختبرين","致测试者的更新","टेस्टर्स के लिए अपडेट","Novedades para quienes prueban la app"],
-    "Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.": ["سب کو سلام، لیو پلانر آزمانے کا شکریہ۔ ورژن {v} کی زیادہ تر نئی چیزیں آپ کی رائے سے بنی ہیں۔","مرحبًا بالجميع، شكرًا لتجربة مخطط الإجازات. معظم الجديد في الإصدار {v} جاء من ملاحظاتكم.","大家好，感谢测试休假计划。{v} 版的大部分新内容都来自您的反馈。","सभी को नमस्ते, लीव प्लानर आज़माने के लिए धन्यवाद। संस्करण {v} की ज़्यादातर नई चीज़ें आपके सुझावों से बनी हैं।","Hola a todos, gracias por probar Leave Planner. La mayoría de las novedades de la versión {v} salieron de vuestros comentarios."],
-    "How to update:": ["اپ ڈیٹ کرنے کا طریقہ:","طريقة التحديث:","如何更新：","अपडेट कैसे करें:","Cómo actualizar:"],
-    "App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.": ["ایپ: سیٹنگز کھولیں اور «اپ ڈیٹ چیک کریں» پر ٹیپ کریں۔ اگر APK ورژن 1.3 سے کم ہو تو سیٹنگز کے لنک سے نئی APK انسٹال کریں۔ آپ کی چھٹیاں محفوظ رہیں گی۔","التطبيق: افتح الإعدادات واضغط على «التحقق من التحديثات». إذا كان إصدار APK أقل من 1.3، فثبّت ملف APK الجديد من الرابط في الإعدادات. ستبقى إجازاتك.","应用：打开“设置”，点按“检查更新”。如果显示的 APK 版本低于 1.3，请通过“设置”中的链接安装新的 APK。您的休假会保留。","ऐप: सेटिंग्स खोलें और «अपडेट देखें» पर टैप करें। अगर APK संस्करण 1.3 से कम है, तो सेटिंग्स के लिंक से नया APK इंस्टॉल करें। आपकी छुट्टियाँ बनी रहेंगी।","App: abre Ajustes y toca Buscar actualizaciones. Si muestra una versión del APK inferior a la 1.3, instala el nuevo APK desde el enlace de Ajustes. Tus ausencias se conservan."],
-    "Website: close all open Leave Planner tabs, then open it again.": ["ویب سائٹ: لیو پلانر کے تمام کھلے ٹیب بند کریں، پھر اسے دوبارہ کھولیں۔","الموقع: أغلق كل علامات تبويب مخطط الإجازات، ثم افتحه من جديد.","网站：关闭所有已打开的休假计划标签页，然后重新打开。","वेबसाइट: लीव प्लानर के सभी खुले टैब बंद करें, फिर इसे दोबारा खोलें।","Web: cierra todas las pestañas de Leave Planner y vuelve a abrirla."],
-    "Settings should then show version {v}.": ["اس کے بعد سیٹنگز میں ورژن {v} نظر آنا چاہیے۔","يجب أن تعرض الإعدادات بعدها الإصدار {v}.","之后“设置”中应显示版本 {v}。","इसके बाद सेटिंग्स में संस्करण {v} दिखना चाहिए।","Ajustes debería mostrar entonces la versión {v}."],
-    "What's new:": ["نیا کیا ہے:","الجديد:","新内容：","नया क्या है:","Novedades:"],
-    "Managers see a clear leave request page when they open your link": ["لنک کھولنے پر مینیجر کو چھٹی کی درخواست کا واضح صفحہ نظر آتا ہے","يرى المديرون صفحة واضحة لطلب الإجازة عند فتح رابطك","主管打开您的链接时，会看到清晰的休假申请页面","आपका लिंक खोलने पर मैनेजर को छुट्टी के अनुरोध का साफ़ पेज दिखता है","Los responsables ven una página clara con la solicitud al abrir tu enlace"],
-    "\"This break\" sends only that break, not your whole plan": ["«یہ چھٹی» صرف وہی چھٹی بھیجتا ہے، پورا پلان نہیں","خيار «هذه الفترة» يرسل تلك الفترة فقط، وليس خطتك كاملة","“本次休假”只发送该次休假，而不是整个计划","«यह छुट्टी» केवल वही छुट्टी भेजता है, पूरा प्लान नहीं","«Este descanso» envía solo ese descanso, no todo tu plan"],
-    "The Team page keeps everyone you add, and tapping a day shows who is away": ["ٹیم کے صفحے پر شامل کیے گئے سب لوگ رہتے ہیں، اور دن پر ٹیپ کرنے سے پتا چلتا ہے کہ کون چھٹی پر ہے","تحتفظ صفحة الفريق بكل من تضيفه، والضغط على يوم يعرض الغائبين","团队页面会保留您添加的每个人，点按日期可查看谁在休假","टीम पेज पर जोड़े गए सभी लोग बने रहते हैं, और दिन पर टैप करने से पता चलता है कि कौन छुट्टी पर है","La página Equipo conserva a todas las personas que añades, y al tocar un día se ve quién está ausente"],
-    "Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.": ["جو بات بھی آپ کو ایک لمحے کے لیے الجھائے، مجھے اسکرین شاٹ اور فون کے ماڈل کے ساتھ بھیجیں۔ میں سب جمع کر کے ایک ساتھ ٹھیک کروں گا۔","أرسلوا لي أي شيء أربككم ولو للحظة، مع لقطة شاشة وطراز الهاتف. سأجمع كل شيء وأصلحه معًا.","如果有任何让您困惑的地方，哪怕只是一瞬间，请连同截图和手机型号发给我。我会汇总后一起修复。","जो भी बात आपको एक पल के लिए भी उलझाए, उसे स्क्रीनशॉट और फ़ोन के मॉडल के साथ मुझे भेजें। मैं सब इकट्ठा करके एक साथ ठीक करूँगा।","Enviadme cualquier cosa que os haya confundido, aunque fuera un momento, con una captura y el modelo del teléfono. Lo reuniré todo y lo arreglaré de una vez."],
     "Download started. Open leave-planner.apk from your browser's downloads, then tap Install.": ["ڈاؤن لوڈ شروع ہو گیا۔ براؤزر کے ڈاؤن لوڈز سے leave-planner.apk کھولیں، پھر انسٹال پر ٹیپ کریں۔","بدأ التنزيل. افتح leave-planner.apk من تنزيلات المتصفح، ثم اضغط على تثبيت.","下载已开始。请在浏览器的下载列表中打开 leave-planner.apk，然后点按“安装”。","डाउनलोड शुरू हो गया। ब्राउज़र के डाउनलोड से leave-planner.apk खोलें, फिर इंस्टॉल पर टैप करें।","Descarga iniciada. Abre leave-planner.apk desde las descargas del navegador y toca Instalar."],
     "If your browser warns about the file, choose Keep or Download anyway. It warns about every app from outside the Play Store.": ["اگر براؤزر فائل کے بارے میں خبردار کرے تو Keep یا Download anyway چنیں۔ پلے اسٹور سے باہر کی ہر ایپ پر یہ انتباہ آتا ہے۔","إذا حذّرك المتصفح من الملف، فاختر الاحتفاظ به أو التنزيل على أي حال. يظهر التحذير لكل تطبيق من خارج متجر Play.","如果浏览器提示文件有风险，请选择“保留”或“仍要下载”。所有非 Play 商店的应用都会出现此提示。","अगर ब्राउज़र फ़ाइल के बारे में चेतावनी दे, तो Keep या Download anyway चुनें। Play Store से बाहर के हर ऐप पर यह चेतावनी आती है।","Si el navegador avisa sobre el archivo, elige Conservar o Descargar de todos modos. Avisa con cualquier app de fuera de Play Store."],
     "Nothing happened? Try another way": ["کچھ نہیں ہوا؟ دوسرا طریقہ آزمائیں","لم يحدث شيء؟ جرّب طريقة أخرى","没有反应？试试其他方式","कुछ नहीं हुआ? दूसरा तरीका आज़माएँ","¿No pasó nada? Prueba de otra forma"],
@@ -1239,6 +1230,12 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "{l} on your calendar will be given back, because they are days off in this setup.": ["آپ کے کیلنڈر سے واپس مل جائیں گی: {l}، کیونکہ اس سیٹ اپ میں یہ چھٹی کے دن ہیں۔","ستُعاد إليك من تقويمك: {l}، لأنها أيام عطلة في هذا الإعداد.","日历上的{l}将退还给您，因为在此设置中这些是休息日。","आपके कैलेंडर से वापस मिलेंगी: {l}, क्योंकि इस सेटअप में ये छुट्टी के दिन हैं।","Recuperarás de tu calendario: {l}, porque son días libres en esta configuración."],
     "Company setup is in use": ["کمپنی کا سیٹ اپ لاگو ہو گیا","إعداد الشركة قيد الاستخدام","公司设置已启用","कंपनी सेटअप लागू है","Configuración de la empresa en uso"],
     "Request for leave": ["چھٹی کی درخواست","طلب إجازة","休假申请","छुट्टी का अनुरोध","Solicitud de permiso"],
+    "What's new": ["نیا کیا ہے","الجديد","新内容","नया क्या है","Novedades"],
+    "New": ["نیا","جديد","新增","नया","Nuevo"],
+    "Fixed": ["ٹھیک کیا گیا","تم إصلاحه","已修复","ठीक किया गया","Corregido"],
+    "See all updates": ["تمام اپ ڈیٹس دیکھیں","عرض كل التحديثات","查看所有更新","सभी अपडेट देखें","Ver todas"],
+    "Older updates (in English)": ["پرانی اپ ڈیٹس (انگریزی میں)","تحديثات أقدم (بالإنجليزية)","更早的更新（英文）","पुराने अपडेट (अंग्रेज़ी में)","Novedades anteriores (en inglés)"],
+    "Could not load the updates. Check your connection and try again.": ["اپ ڈیٹس لوڈ نہیں ہو سکیں۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔","تعذر تحميل التحديثات. تحقق من الاتصال وحاول مرة أخرى.","无法加载更新内容。请检查网络后重试。","अपडेट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।","No se pudieron cargar las novedades. Comprueba tu conexión e inténtalo de nuevo."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -3522,35 +3519,53 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   function showApk() { if (/&get\b/.test(location.hash) && view === 'settings') setTimeout(function () { $('appVer').scrollIntoView({ block: 'center' }); $('apkLink').focus(); }, 80); }
   window.addEventListener('hashchange', showApk);
 
-  /* ---------- News ----------
-     Shown once to people who already use the app. To announce something new, change NEWS and the text below. */
-  var NEWS = '1.11.0', NEWSKEY = 'leavePlannerNews', byLink = /[#&][pqr]=/.test(location.hash);
+  /* ---------- What is new ----------
+     After an update, people who already use the app see once what changed since the version they had. The texts are in
+     whatsnew.json, so a new version needs nothing here. tools/check-release.js makes sure that no version goes out without them. */
+  var NEWSKEY = 'leavePlannerNews', byLink = /[#&][pqr]=/.test(location.hash);
+  function newsList() { // [{ v, d, add: [texts], fix: [texts] }], newest first, in the language of the app
+    return fetch((/^https?:$/.test(location.protocol) ? '' : SITE) + 'whatsnew.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (o) {
+      function texts(l) { return (Array.isArray(l) ? l : []).map(function (x) { return txt(x && (x[S.lang] || x.en), 300); }).filter(Boolean); }
+      return o.versions.filter(function (x) { return x && /^\d+\.\d+\.\d+$/.test(x.v) && !newer(x.v, VERSION); }).map(function (x) { return { v: x.v, d: good(x.d) ? x.d : '', add: texts(x.new), fix: texts(x.fixed) }; })
+        .sort(function (a, b) { return newer(a.v, b.v) ? -1 : 1; });
+    });
+  }
   function news() {
-    var seen; try { seen = localStorage.getItem(NEWSKEY); } catch (e) { return; }
-    function done() { try { localStorage.setItem(NEWSKEY, NEWS); } catch (e) {} }
-    if (seen === NEWS || sharedView || byLink) return; // somebody's request comes first, the news waits for the next visit
-    if (!S.setup) { done(); return; } // new here: nothing to update
-    var v = { v: VERSION }, box = document.createElement('div'), back = document.activeElement;
-    function li(a) { return '<ul>' + a.map(function (x) { return '<li>' + T(x, v) + '</li>'; }).join('') + '</ul>'; }
+    var seen; try { seen = localStorage.getItem(NEWSKEY) || ''; } catch (e) { return; } // no storage: it would come back every time
+    if (seen === VERSION || sharedView || byLink || offer) return; // somebody's request comes first, the news waits for the next visit
+    if (!S.setup) { newsSeen(); return; } // new here: nothing has changed for them
+    newsList().then(function (l) {
+      if (!l.length || l[0].v !== VERSION) return; // the texts of this version have not arrived yet: next time
+      l = l.filter(function (x) { return (!/^\d+\.\d+\.\d+$/.test(seen) || newer(x.v, seen)) && x.add.length + x.fix.length; });
+      if (!l.length) { newsSeen(); return; }
+      var e = document.activeElement; if (document.querySelector('.news') || (e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))) return; // never while somebody is typing
+      showNews(l.slice(0, 3), true);
+    }).catch(function () {});
+  }
+  function newsSeen() { try { localStorage.setItem(NEWSKEY, VERSION); } catch (e) {} }
+  function showNews(list, more) { // more: only the latest versions are listed, so offer the rest
+    var box = document.createElement('div'), back = document.activeElement, day = new Intl.DateTimeFormat(LOC, { year: 'numeric', month: 'short', day: 'numeric' });
+    function part(k, a) { return a.length ? '<p class="nk">' + T(k) + '</p><ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
+    function body(l) { return l.map(function (x) { return x.add.length + x.fix.length ? '<h3>' + T('Version {v}', { v: x.v }) + (x.d ? '<small>' + day.format(parse(x.d)) + '</small>' : '') + '</h3>' + part('New', x.add) + part('Fixed', x.fix) : ''; }).join(''); }
+    var old = '<p><a href="https://github.com/' + REPO + '/blob/main/CHANGELOG.md" target="_blank" rel="noopener">' + T('Older updates (in English)') + '</a></p>';
     box.className = 'news';
-    box.innerHTML = '<div class="nbox" role="dialog" aria-modal="true" aria-labelledby="nTitle"><div class="nhead"><h2 id="nTitle">' + T('Update for testers') + '</h2><button type="button" class="nx" aria-label="' + T('Close') + '">×</button></div><div class="nbody" tabindex="0">' +
-      '<p>' + T("Hi everyone, thanks for testing Leave Planner. Your feedback led to most of what's new in version {v}.", v) + '</p>' +
-      '<p><b>' + T('How to update:') + '</b></p>' + li(['App: open Settings and tap Check for updates. If it shows an APK version below 1.3, install the new APK from the link in Settings. Your leaves stay.', 'Website: close all open Leave Planner tabs, then open it again.']) +
-      '<p>' + T('Settings should then show version {v}.', v) + '</p>' +
-      '<p><b>' + T("What's new:") + '</b></p>' + li(['Managers see a clear leave request page when they open your link', '"This break" sends only that break, not your whole plan', 'The Team page keeps everyone you add, and tapping a day shows who is away']) +
-      '<p>' + T("Please send me anything that confused you, even for a moment, with a screenshot and your phone model. I'll collect everything and fix it together.") + '</p>' +
-      '<p><a href="' + SITE + '" dir="ltr">' + SITE + '</a></p></div></div>';
+    box.innerHTML = '<div class="nbox" role="dialog" aria-modal="true" aria-labelledby="nTitle"><div class="nhead"><h2 id="nTitle">' + T("What's new") + '</h2><button type="button" class="nx" aria-label="' + T('Close') + '">×</button></div>' +
+      '<div class="nbody" tabindex="0">' + body(list) + (more ? '' : old) + '</div><div class="nfoot">' + (more ? '<button type="button" class="btn" data-all>' + T('See all updates') + '</button>' : '') + '<button type="button" class="btn primary" data-ok>' + T('Close') + '</button></div></div>';
     document.body.appendChild(box); document.documentElement.style.overflow = 'hidden';
-    var x = box.querySelector('.nx'), a = box.querySelector('a'); x.focus();
-    function close() { done(); document.documentElement.style.overflow = ''; if (box.parentNode) box.parentNode.removeChild(box); document.removeEventListener('keydown', keys); try { back.focus(); } catch (e) {} }
+    var x = box.querySelector('.nx'), ok = box.querySelector('[data-ok]'), all = box.querySelector('[data-all]'); x.focus();
+    function close() { newsSeen(); document.documentElement.style.overflow = ''; if (box.parentNode) box.parentNode.removeChild(box); document.removeEventListener('keydown', keys); try { back.focus(); } catch (e) {} }
     function keys(e) {
       if (e.key === 'Escape') close();
       if (e.key === 'Tab') { // stay inside the message
-        if (e.shiftKey && document.activeElement === x) { e.preventDefault(); a.focus(); } else if (!e.shiftKey && document.activeElement === a) { e.preventDefault(); x.focus(); }
+        if (e.shiftKey && document.activeElement === x) { e.preventDefault(); ok.focus(); } else if (!e.shiftKey && document.activeElement === ok) { e.preventDefault(); x.focus(); }
       }
     }
-    x.addEventListener('click', close); a.addEventListener('click', done); document.addEventListener('keydown', keys);
+    if (all) all.addEventListener('click', function () {
+      newsList().then(function (l) { var b = box.querySelector('.nbody'); b.innerHTML = body(l) + old; b.scrollTop = 0; b.focus(); all.parentNode.removeChild(all); }).catch(function () { toast(T('Could not load the updates. Check your connection and try again.')); });
+    });
+    x.addEventListener('click', close); ok.addEventListener('click', close); document.addEventListener('keydown', keys);
   }
+  $('bNews').addEventListener('click', function () { newsList().then(function (l) { if (!document.querySelector('.news')) showNews(l, false); }).catch(function () { toast(T('Could not load the updates. Check your connection and try again.')); }); });
 
   /* ---------- Init ---------- */
   if (loadShared()) {

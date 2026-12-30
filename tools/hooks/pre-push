@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stops a push when the release check fails. Turn it on once with: git config core.hooksPath tools/hooks
+exec node "$(git rev-parse --show-toplevel)/tools/check-release.js"

@@ -53,6 +53,7 @@ No account setup required.
 | **16 languages** | Six built in and ten more to download, with full right-to-left layouts |
 | **Ten countries** | National and Islamic holidays, with each country's usual weekend |
 | **Five leave types** | Annual, casual, sick, maternity and paternity, with a separate balance for each year |
+| **What's new** | After each update, a short message shows what changed, in your language |
 | **Company holidays** | Turn off the holidays your company doesn't give, and add your own yearly ones |
 | **Company setup link** | One person sets the holidays, weekend and limits, and colleagues use them with one tap |
 | **Request in words** | A ready-to-paste leave request, with the reason and who covers for you |
@@ -145,7 +146,7 @@ The app starts in your browser's language when it is available. Translations wer
 
 ## Quick start
 
-**Latest version:** 1.16.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
+**Latest version:** 1.17.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 
