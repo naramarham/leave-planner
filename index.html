@@ -432,6 +432,7 @@
       <a href="#/settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span><b>Leave balances and country</b><small id="hrSet"></small></span></a>
       <a href="#/tracker" id="hrTk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span><b>Tracker</b><small>Follow each leave from idea to approval.</small></span></a>
       <a href="#/settings" id="hrIn" data-inst hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11.500l3 3 3-3"/></svg><span><b>Install app</b><small>Opens from your Home screen like any app, and works offline.</small></span></a>
+      <a href="#/settings" id="hrRe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 21l1.800-5.500A8 8 0 1 1 21 12zM12 8v4M12 15.500v.1"/></svg><span><b>Report a problem or idea</b></span></a>
       <a href="#/settings" id="hrBk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span><b>Back up your plan</b><small id="hrBkS"></small></span></a>
     </div>
   </section>
@@ -555,7 +556,7 @@
       <div id="rpBreaks"></div>
       <div class="actions" style="margin:18px 0 4px"><button class="btn" id="rqCal">See it on the calendar</button></div>
       <div class="field"><label class="f" for="rpN">Comment (optional)</label><textarea class="fi" id="rpN" rows="2" maxlength="500"></textarea></div>
-      <div class="field"><label class="f" for="rpU">Your name</label><input class="fi" id="rpU" maxlength="60"></div>
+      <div class="field"><label class="f" for="rpU">Your name (manager)</label><input class="fi" id="rpU" maxlength="60"></div>
       <div class="actions"><button class="btn primary" id="rpGo">Send reply</button><button class="btn" id="rpTeam">Add to team</button></div>
       <p class="warn" id="rpNew" role="status" hidden></p>
       <p class="hint">Your reply is a link. Send it back to the person who shared this plan.</p>
@@ -611,7 +612,7 @@
     <div class="card" id="tmAsk">
       <h2>Ask your team</h2>
       <p class="note" id="tAsked" style="margin:0 0 12px" hidden></p>
-      <label class="f" for="qName">Your name</label><input class="fi" id="qName" maxlength="60">
+      <label class="f" for="qName">Your name (manager)</label><input class="fi" id="qName" maxlength="60">
       <p style="margin:16px 0 2px;font-size:14px;font-weight:700">Which dates do you want to know about?</p>
       <p class="note" style="margin:0 0 10px">Your team will be asked which leave they plan between these two dates.</p>
       <div class="two2"><div><label class="f" for="qA">From</label><input class="fi" type="date" id="qA"></div><div><label class="f" for="qB">To</label><input class="fi" type="date" id="qB"></div></div>
@@ -733,6 +734,17 @@
       <p class="note" id="holNote" style="margin-top:0"></p>
       <p class="note" id="reportP" style="margin-top:10px" hidden><a id="reportLink" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Report a wrong or missing holiday</a></p>
     </div>
+    <div class="card" id="repCard" hidden>
+      <h2>Report a problem or idea</h2>
+      <label class="f" for="reK">What is it about?</label>
+      <select id="reK"><option value="bug">Something is not working</option><option value="holiday">Wrong or missing holiday</option><option value="idea">Idea or improvement</option><option value="other">Something else</option></select>
+      <div class="field"><label class="f" for="reM">Your message</label><textarea class="fi" id="reM" rows="4" maxlength="1000"></textarea></div>
+      <div class="field"><label class="f" for="reR">Your email, if you want a reply (optional)</label><input class="fi" id="reR" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="100"></div>
+      <input id="reW" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <div class="actions"><button class="btn primary" id="reGo">Send message</button></div>
+      <p class="note" id="reSt" role="status" style="margin:12px 0 0;font-weight:700" hidden></p>
+      <p class="hint">This goes to the developer together with the app version, your country, your language and the type of device. Your name and your leave are not included.</p>
+    </div>
     <div class="card" id="instCard" hidden>
       <h2>Install app</h2>
       <p class="note" style="margin-top:0">Opens from your Home screen like any app, and works offline.</p>
@@ -791,11 +803,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.17.2'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.18.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 20, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 21, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1239,6 +1251,24 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "See all updates": ["تمام اپ ڈیٹس دیکھیں","عرض كل التحديثات","查看所有更新","सभी अपडेट देखें","Ver todas"],
     "Older updates (in English)": ["پرانی اپ ڈیٹس (انگریزی میں)","تحديثات أقدم (بالإنجليزية)","更早的更新（英文）","पुराने अपडेट (अंग्रेज़ी में)","Novedades anteriores (en inglés)"],
     "Could not load the updates. Check your connection and try again.": ["اپ ڈیٹس لوڈ نہیں ہو سکیں۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔","تعذر تحميل التحديثات. تحقق من الاتصال وحاول مرة أخرى.","无法加载更新内容。请检查网络后重试。","अपडेट लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर कोशिश करें।","No se pudieron cargar las novedades. Comprueba tu conexión e inténtalo de nuevo."],
+    "Your name (manager)": ["آپ کا نام (مینیجر)","اسمك (المدير)","您的姓名（主管）","आपका नाम (मैनेजर)","Tu nombre (responsable)"],
+    "Report a problem or idea": ["مسئلہ یا تجویز بھیجیں","أبلغ عن مشكلة أو فكرة","反馈问题或建议","समस्या या सुझाव भेजें","Avisar de un problema o una idea"],
+    "What is it about?": ["یہ کس بارے میں ہے؟","ما الموضوع؟","关于什么？","यह किस बारे में है?","¿De qué se trata?"],
+    "Something is not working": ["کچھ ٹھیک کام نہیں کر رہا","شيء لا يعمل","某项功能不正常","कुछ काम नहीं कर रहा","Algo no funciona"],
+    "Wrong or missing holiday": ["غلط یا رہ جانے والی تعطیل","عطلة خاطئة أو ناقصة","假日错误或遗漏","गलत या छूटा हुआ अवकाश","Festivo erróneo o que falta"],
+    "Idea or improvement": ["تجویز یا بہتری","فكرة أو تحسين","想法或改进","सुझाव या सुधार","Idea o mejora"],
+    "Something else": ["کچھ اور","شيء آخر","其他","कुछ और","Otra cosa"],
+    "Your message": ["آپ کا پیغام","رسالتك","您的留言","आपका संदेश","Tu mensaje"],
+    "Your email, if you want a reply (optional)": ["آپ کی ای میل، اگر جواب چاہیے (اختیاری)","بريدك الإلكتروني إن أردت ردًا (اختياري)","您的邮箱，如需回复（可选）","आपका ईमेल, अगर जवाब चाहिए (वैकल्पिक)","Tu correo, si quieres respuesta (opcional)"],
+    "Send message": ["پیغام بھیجیں","إرسال الرسالة","发送留言","संदेश भेजें","Enviar mensaje"],
+    "This goes to the developer together with the app version, your country, your language and the type of device. Your name and your leave are not included.": ["یہ پیغام ایپ کے ورژن، آپ کے ملک، زبان اور آلے کی قسم کے ساتھ ڈویلپر کو جاتا ہے۔ آپ کا نام اور چھٹیاں اس میں شامل نہیں ہوتیں۔","تصل هذه الرسالة إلى المطوّر مع إصدار التطبيق وبلدك ولغتك ونوع جهازك. لا تتضمن اسمك ولا إجازاتك.","留言会连同应用版本、您的国家、语言和设备类型一起发送给开发者，不包含您的姓名和休假信息。","यह संदेश ऐप के संस्करण, आपके देश, भाषा और डिवाइस के प्रकार के साथ डेवलपर को जाता है। इसमें आपका नाम और छुट्टियाँ शामिल नहीं होतीं।","El mensaje llega al desarrollador junto con la versión de la app, tu país, tu idioma y el tipo de dispositivo. No incluye tu nombre ni tus vacaciones."],
+    "Write your message first": ["پہلے اپنا پیغام لکھیں","اكتب رسالتك أولًا","请先填写留言","पहले अपना संदेश लिखें","Escribe primero tu mensaje"],
+    "Check the email address": ["ای میل کا پتہ چیک کریں","تحقق من عنوان البريد الإلكتروني","请检查邮箱地址","ईमेल पता जाँचें","Revisa la dirección de correo"],
+    "Sending…": ["بھیجا جا رہا ہے…","جارٍ الإرسال…","正在发送…","भेजा जा रहा है…","Enviando…"],
+    "Sent. Thank you!": ["بھیج دیا گیا۔ شکریہ!","تم الإرسال. شكرًا لك!","已发送，谢谢！","भेज दिया गया। धन्यवाद!","Enviado. ¡Gracias!"],
+    "Could not send. Your text is still here, so please try again in a few minutes.": ["پیغام نہیں جا سکا۔ آپ کی تحریر یہیں موجود ہے، چند منٹ بعد دوبارہ کوشش کریں۔","تعذّر الإرسال. ما زال نصك هنا، فحاول مرة أخرى بعد بضع دقائق.","发送失败。您填写的内容仍在，请几分钟后重试。","संदेश नहीं भेजा जा सका। आपका लिखा हुआ यहीं है, कुछ मिनट बाद फिर कोशिश करें।","No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo en unos minutos."],
+    "You just sent a message. Please wait a minute before the next one.": ["آپ نے ابھی پیغام بھیجا ہے۔ اگلے پیغام سے پہلے ایک منٹ انتظار کریں۔","لقد أرسلت رسالة للتو. انتظر دقيقة قبل الرسالة التالية.","您刚刚发送过留言，请等一分钟再发下一条。","आपने अभी संदेश भेजा है। अगले से पहले एक मिनट रुकें।","Acabas de enviar un mensaje. Espera un minuto antes del siguiente."],
+    "Too many messages today. Please try again tomorrow.": ["آج بہت زیادہ پیغامات بھیجے جا چکے ہیں۔ کل دوبارہ کوشش کریں۔","رسائل كثيرة اليوم. حاول مرة أخرى غدًا.","今天的留言过多，请明天再试。","आज बहुत ज़्यादा संदेश हो गए। कल फिर कोशिश करें।","Demasiados mensajes hoy. Inténtalo de nuevo mañana."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -2841,9 +2871,41 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   var APKFILE = 'leave-planner.apk';
   function apkFile() { return (LIVE ? SITE : new URL('.', location.href).href) + 'download/' + APKFILE; }
   function apkPage() { return SITE.replace(/\/$/, '') + '#/settings&get'; } // for use inside the Android app: without the last slash the app hands it to the browser
+  /* Messages to the developer, sent by the form in Settings. The address is a small script that emails them, see tools/reports.
+     Leave it empty to hide the form: the app then links to GitHub instead. */
+  var REPORTS = 'https://script.google.com/macros/s/AKfycbzvt01_MGhcVQI59bs8AIZCNlwvMbo_aRkObvh1wsuTSAZpYFO1qnBHB2q6JfV61scH/exec', REPKEY = 'leavePlannerSent', repBusy = false;
+  function repSent() { var o = {}; try { o = JSON.parse(localStorage.getItem(REPKEY)) || {}; } catch (e) {} return o.d === key(new Date()) ? { d: o.d, n: +o.n || 0, t: +o.t || 0 } : { d: key(new Date()), n: 0, t: 0 }; }
+  function repSay(m, bad) { $('reSt').textContent = m; $('reSt').hidden = !m; $('reSt').style.color = bad ? 'var(--danger)' : ''; }
+  function openReport(k) { $('reK').value = k; repSay(''); if (view !== 'settings') open('settings'); setTimeout(function () { $('repCard').scrollIntoView({ block: 'start' }); $('reM').focus({ preventScroll: true }); }, 80); }
+  function sendReport() {
+    var m = $('reM').value.trim(), r = $('reR').value.trim(), was = repSent(), wait = Date.now() - was.t;
+    if (repBusy) return;
+    if (m.length < 3) { repSay(T('Write your message first'), true); $('reM').focus(); return; }
+    if (r && !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(r)) { repSay(T('Check the email address'), true); $('reR').focus(); return; }
+    if (was.n >= 5) { repSay(T('Too many messages today. Please try again tomorrow.'), true); return; }
+    if (wait >= 0 && wait < 60000) { repSay(T('You just sent a message. Please wait a minute before the next one.'), true); return; }
+    var stop = window.AbortController ? new AbortController() : null, late = setTimeout(function () { if (stop) stop.abort(); }, 30000);
+    var shell = APP && APP.shell ? ', Android app ' + APP.shell() : '';
+    repBusy = true; $('reGo').disabled = true; repSay(T('Sending…'));
+    fetch(REPORTS, { method: 'POST', credentials: 'omit', signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // plain text, so no extra permission request goes first
+      body: JSON.stringify({ k: $('reK').value, m: m, r: r, w: $('reW').value, v: VERSION + shell, c: S.country, l: S.lang, y: $('reK').value === 'holiday' ? S.year : '', d: navigator.userAgent + ' ' + innerWidth + 'x' + innerHeight }) })
+      .then(function (x) { return x.json(); }).then(function (o) {
+        if (!o || !o.ok) { repSay(o && o.e === 'day' ? T('Too many messages today. Please try again tomorrow.') : T('Could not send. Your text is still here, so please try again in a few minutes.'), true); return; }
+        try { localStorage.setItem(REPKEY, JSON.stringify({ d: was.d, n: was.n + 1, t: Date.now() })); } catch (e) {}
+        if ($('reM').value.trim() === m) $('reM').value = '';
+        repSay(T('Sent. Thank you!'));
+      }).catch(function () { repSay(T('Could not send. Your text is still here, so please try again in a few minutes.'), true); })
+      .then(function () { clearTimeout(late); repBusy = false; $('reGo').disabled = false; });
+  }
+  $('reGo').addEventListener('click', sendReport);
+  $('hrRe').addEventListener('click', function (e) { e.preventDefault(); openReport('bug'); }); $('hrRe').hidden = !REPORTS;
+  $('reM').addEventListener('input', function () { if (!repBusy) repSay(''); });
+  $('reportLink').addEventListener('click', function (e) { if (REPORTS) { e.preventDefault(); openReport('holiday'); } });
   function updateReportLink() {
+    $('repCard').hidden = !REPORTS;
     var ok = REPO.indexOf('YOUR-USERNAME') < 0;
-    $('reportP').hidden = !ok;
+    $('reportP').hidden = !ok && !REPORTS;
+    if (REPORTS) { $('reportLink').href = '#/settings'; $('reportLink').removeAttribute('target'); }
     $('ghLink').hidden = !ok; $('apkLink').hidden = !ok || IOS || (IN_APK && !(APP && !(APP.shell && APP.shell() >= SHELL))); // inside the app: only when a newer APK exists
     if (!ok) return;
     $('ghLink').href = 'https://github.com/' + REPO; 
@@ -2851,7 +2913,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     if (web) { l.href = apkFile(); l.setAttribute('download', APKFILE); l.removeAttribute('target'); } else { l.href = apkPage(); l.target = '_blank'; l.rel = 'noopener'; }
     $('apkGh').href = 'https://github.com/' + REPO + '/releases/latest';
     var body = 'Country: ' + cur().name + '\nYear viewed: ' + S.year + '\nDate(s) affected: \nWhat is wrong (wrong date, missing, should not be a holiday): \nOfficial source link (please): \n';
-    $('reportLink').href = 'https://github.com/' + REPO + '/issues/new?labels=holiday-data&title=' + encodeURIComponent('Holiday data: ' + cur().name + ' ' + S.year) + '&body=' + encodeURIComponent(body);
+    if (!REPORTS) $('reportLink').href = 'https://github.com/' + REPO + '/issues/new?labels=holiday-data&title=' + encodeURIComponent('Holiday data: ' + cur().name + ' ' + S.year) + '&body=' + encodeURIComponent(body);
   }
   function applyCountryText() {
     var tz = userTZ(), city = tz.indexOf('/') > -1 ? tz.split('/').pop().replace(/_/g, ' ') : '';

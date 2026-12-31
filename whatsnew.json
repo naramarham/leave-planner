@@ -1,6 +1,48 @@
 {
  "versions": [
   {
+   "v": "1.18.0",
+   "d": "2026-12-31",
+   "new": [
+    {
+     "en": "Report a problem, a wrong holiday or an idea right in the app, from Home or Settings. No account needed",
+     "ur": "مسئلہ، غلط تعطیل یا تجویز سیدھا ایپ سے بھیجیں، ہوم یا سیٹنگز سے۔ اکاؤنٹ کی ضرورت نہیں",
+     "ar": "أبلغ عن مشكلة أو عطلة خاطئة أو فكرة من داخل التطبيق، من الرئيسية أو الإعدادات. لا حاجة إلى حساب",
+     "zh": "可在首页或设置中直接反馈问题、错误假日或建议，无需账号",
+     "hi": "समस्या, गलत अवकाश या सुझाव सीधे ऐप से भेजें, होम या सेटिंग्स से। खाते की ज़रूरत नहीं",
+     "es": "Avisa de un problema, un festivo erróneo o una idea desde la app, en Inicio o Ajustes. Sin cuenta",
+     "id": "Laporkan masalah, hari libur yang salah, atau ide langsung dari aplikasi, di Beranda atau Pengaturan. Tanpa akun",
+     "ms": "Laporkan masalah, cuti umum yang salah atau idea terus dari aplikasi, di Laman Utama atau Tetapan. Tanpa akaun",
+     "bn": "হোম বা সেটিংস থেকে সরাসরি অ্যাপেই সমস্যা, ভুল ছুটি বা পরামর্শ জানান। কোনো অ্যাকাউন্ট লাগবে না",
+     "de": "Melden Sie Probleme, falsche Feiertage oder Ideen direkt in der App, über Start oder Einstellungen. Ohne Konto",
+     "fr": "Signalez un problème, un jour férié erroné ou une idée depuis l'appli, dans Accueil ou Paramètres. Sans compte",
+     "pt": "Informe um problema, um feriado errado ou uma ideia direto no app, em Início ou Configurações. Sem conta",
+     "ru": "Сообщайте о проблемах, ошибках в праздниках и идеях прямо в приложении: на главной или в настройках. Без регистрации",
+     "tr": "Sorunları, yanlış tatilleri veya fikirleri doğrudan uygulamadan bildirin: Ana sayfa veya Ayarlar. Hesap gerekmez",
+     "fa": "مشکل، تعطیلی اشتباه یا ایده را مستقیم از برنامه بفرستید، از خانه یا تنظیمات. بدون حساب کاربری",
+     "ja": "問題、祝日の誤り、アイデアをホームや設定からアプリ内で直接送れます。アカウントは不要です"
+    },
+    {
+     "en": "Managers now see clearly which box is for their own name",
+     "ur": "مینیجرز کو اب صاف نظر آتا ہے کہ کون سا خانہ ان کے اپنے نام کے لیے ہے",
+     "ar": "يرى المديرون الآن بوضوح الخانة المخصصة لاسمهم",
+     "zh": "主管现在能清楚看到哪个输入框用于填写自己的姓名",
+     "hi": "मैनेजरों को अब साफ़ दिखता है कि कौन सा बॉक्स उनके अपने नाम के लिए है",
+     "es": "Los responsables ahora ven claramente qué casilla es para su propio nombre",
+     "id": "Manajer kini melihat dengan jelas kotak mana untuk nama mereka sendiri",
+     "ms": "Pengurus kini nampak dengan jelas kotak mana untuk nama mereka sendiri",
+     "bn": "ম্যানেজাররা এখন স্পষ্ট দেখতে পান কোন ঘরটি তাঁদের নিজের নামের জন্য",
+     "de": "Führungskräfte sehen jetzt deutlich, welches Feld für ihren eigenen Namen ist",
+     "fr": "Les responsables voient maintenant clairement quelle case est pour leur propre nom",
+     "pt": "Gestores agora veem com clareza qual campo é para o próprio nome",
+     "ru": "Руководители теперь ясно видят, в каком поле указать своё имя",
+     "tr": "Yöneticiler artık hangi kutunun kendi adları için olduğunu açıkça görüyor",
+     "fa": "مدیران اکنون به‌روشنی می‌بینند کدام کادر برای نام خودشان است",
+     "ja": "管理者ご自身の名前を入れる欄が、わかりやすくなりました"
+    }
+   ]
+  },
+  {
    "v": "1.17.2",
    "d": "2026-12-30",
    "fixed": [

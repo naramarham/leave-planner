@@ -518,7 +518,25 @@
   "Fixed": "Исправлено",
   "See all updates": "Все обновления",
   "Older updates (in English)": "Прошлые обновления (на английском)",
-  "Could not load the updates. Check your connection and try again.": "Не удалось загрузить обновления. Проверьте соединение и попробуйте снова."
+  "Could not load the updates. Check your connection and try again.": "Не удалось загрузить обновления. Проверьте соединение и попробуйте снова.",
+  "Your name (manager)": "Ваше имя (руководитель)",
+  "Report a problem or idea": "Сообщить о проблеме или идее",
+  "What is it about?": "О чём речь?",
+  "Something is not working": "Что-то не работает",
+  "Wrong or missing holiday": "Ошибка в празднике или его нет",
+  "Idea or improvement": "Идея или улучшение",
+  "Something else": "Другое",
+  "Your message": "Ваше сообщение",
+  "Your email, if you want a reply (optional)": "Ваша почта, если нужен ответ (необязательно)",
+  "Send message": "Отправить",
+  "This goes to the developer together with the app version, your country, your language and the type of device. Your name and your leave are not included.": "Сообщение уходит разработчику вместе с версией приложения, вашей страной, языком и типом устройства. Ваше имя и отпуск не передаются.",
+  "Write your message first": "Сначала напишите сообщение",
+  "Check the email address": "Проверьте адрес почты",
+  "Sending…": "Отправка…",
+  "Sent. Thank you!": "Отправлено. Спасибо!",
+  "Could not send. Your text is still here, so please try again in a few minutes.": "Не удалось отправить. Ваш текст сохранён, попробуйте ещё раз через несколько минут.",
+  "You just sent a message. Please wait a minute before the next one.": "Вы только что отправили сообщение. Подождите минуту перед следующим.",
+  "Too many messages today. Please try again tomorrow.": "Сегодня слишком много сообщений. Попробуйте завтра."
  },
  "units": {
   "day": {

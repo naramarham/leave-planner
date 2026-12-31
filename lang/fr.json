@@ -518,7 +518,25 @@
   "Fixed": "Corrigé",
   "See all updates": "Tout voir",
   "Older updates (in English)": "Mises à jour précédentes (en anglais)",
-  "Could not load the updates. Check your connection and try again.": "Impossible de charger les nouveautés. Vérifiez votre connexion et réessayez."
+  "Could not load the updates. Check your connection and try again.": "Impossible de charger les nouveautés. Vérifiez votre connexion et réessayez.",
+  "Your name (manager)": "Votre nom (responsable)",
+  "Report a problem or idea": "Signaler un problème ou une idée",
+  "What is it about?": "De quoi s'agit-il ?",
+  "Something is not working": "Quelque chose ne marche pas",
+  "Wrong or missing holiday": "Jour férié erroné ou manquant",
+  "Idea or improvement": "Idée ou amélioration",
+  "Something else": "Autre chose",
+  "Your message": "Votre message",
+  "Your email, if you want a reply (optional)": "Votre e-mail, si vous voulez une réponse (facultatif)",
+  "Send message": "Envoyer le message",
+  "This goes to the developer together with the app version, your country, your language and the type of device. Your name and your leave are not included.": "Le message est envoyé au développeur avec la version de l'appli, votre pays, votre langue et le type d'appareil. Votre nom et vos congés n'y figurent pas.",
+  "Write your message first": "Écrivez d'abord votre message",
+  "Check the email address": "Vérifiez l'adresse e-mail",
+  "Sending…": "Envoi en cours…",
+  "Sent. Thank you!": "Envoyé. Merci !",
+  "Could not send. Your text is still here, so please try again in a few minutes.": "Envoi impossible. Votre texte est toujours là, réessayez dans quelques minutes.",
+  "You just sent a message. Please wait a minute before the next one.": "Vous venez d'envoyer un message. Attendez une minute avant le suivant.",
+  "Too many messages today. Please try again tomorrow.": "Trop de messages aujourd'hui. Réessayez demain."
  },
  "units": {
   "day": {

@@ -146,7 +146,7 @@ The app starts in your browser's language when it is available. Translations wer
 
 ## Quick start
 
-**Latest version:** 1.17.2 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
+**Latest version:** 1.18.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 
@@ -215,6 +215,7 @@ Leave Planner is open source, and help is welcome. You don't need to be a progra
 
 | You can | Where to start |
 |---|---|
+| **Report anything without a GitHub account** | In the app: **Settings > Report a problem or idea** |
 | **Correct a holiday** | [Report a wrong or missing holiday](https://github.com/naramarham/leave-planner/issues/new?template=wrong-holiday.md) |
 | **Report a problem** | [Open a bug report](https://github.com/naramarham/leave-planner/issues/new?template=bug-report.md) |
 | **Suggest an idea** | [Open a feature request](https://github.com/naramarham/leave-planner/issues/new?template=feature-request.md) |

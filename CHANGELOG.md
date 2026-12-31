@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.18.0
+
+- **Report a problem or idea.** Settings and Home now have a short form for problems, wrong holidays and ideas. It goes straight to the developer. Nobody needs a GitHub account any more. Your name and your leave are never included
+- To prevent spam, each device can send one message a minute and five a day
+- On the Team and approval pages, the name box for managers now says "Your name (manager)"
+
 ## 1.17.2
 
 - **Fixed:** Quick setup and Settings could show different numbers of annual leave days, and finishing Quick setup could replace the number set in Settings. Both now always show the same days and country

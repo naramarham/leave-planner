@@ -518,7 +518,25 @@
   "Fixed": "Behoben",
   "See all updates": "Alle Updates",
   "Older updates (in English)": "Ältere Updates (auf Englisch)",
-  "Could not load the updates. Check your connection and try again.": "Die Updates konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  "Could not load the updates. Check your connection and try again.": "Die Updates konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+  "Your name (manager)": "Ihr Name (Führungskraft)",
+  "Report a problem or idea": "Problem oder Idee melden",
+  "What is it about?": "Worum geht es?",
+  "Something is not working": "Etwas funktioniert nicht",
+  "Wrong or missing holiday": "Falscher oder fehlender Feiertag",
+  "Idea or improvement": "Idee oder Verbesserung",
+  "Something else": "Etwas anderes",
+  "Your message": "Ihre Nachricht",
+  "Your email, if you want a reply (optional)": "Ihre E-Mail, wenn Sie eine Antwort möchten (optional)",
+  "Send message": "Nachricht senden",
+  "This goes to the developer together with the app version, your country, your language and the type of device. Your name and your leave are not included.": "Die Nachricht geht zusammen mit der App-Version, Ihrem Land, Ihrer Sprache und der Art des Geräts an den Entwickler. Ihr Name und Ihr Urlaub sind nicht enthalten.",
+  "Write your message first": "Schreiben Sie zuerst Ihre Nachricht",
+  "Check the email address": "Prüfen Sie die E-Mail-Adresse",
+  "Sending…": "Wird gesendet…",
+  "Sent. Thank you!": "Gesendet. Vielen Dank!",
+  "Could not send. Your text is still here, so please try again in a few minutes.": "Senden nicht möglich. Ihr Text ist noch da, bitte versuchen Sie es in einigen Minuten erneut.",
+  "You just sent a message. Please wait a minute before the next one.": "Sie haben gerade eine Nachricht gesendet. Bitte warten Sie eine Minute bis zur nächsten.",
+  "Too many messages today. Please try again tomorrow.": "Heute wurden zu viele Nachrichten gesendet. Bitte versuchen Sie es morgen erneut."
  },
  "units": {
   "day": {
