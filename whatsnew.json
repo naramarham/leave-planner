@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "v": "1.20.1",
+   "d": "2027-01-01",
+   "new": [
+    {
+     "en": "Carry over is clearer: it shows how many days to use this year so none are lost. Carried days are part of that year's leave, not extra",
+     "ur": "کیری اوور اب واضح ہے: اس سال کتنے دن استعمال کرنے ہیں تاکہ کچھ ضائع نہ ہو۔ یہ دن اسی سال کی چھٹی کا حصہ ہیں",
+     "ar": "الترحيل أوضح الآن: كم يومًا تستخدم هذه السنة كي لا يضيع شيء. الأيام المرحّلة من إجازة السنة نفسها",
+     "zh": "结转说明更清楚：显示今年需用几天才不会作废。结转天数属于当年假期，并非额外",
+     "hi": "कैरी ओवर अब साफ़ है: इस साल कितने दिन लें कि कुछ न डूबे। ये दिन उसी साल की छुट्टी का हिस्सा हैं",
+     "es": "El traspaso es más claro: cuántos días usar este año para no perder ninguno. Son parte de los de ese año, no extra",
+     "id": "Carry over lebih jelas: berapa hari perlu dipakai tahun ini agar tidak hangus. Itu bagian cuti tahun ini",
+     "ms": "Bawa ke depan lebih jelas: berapa hari perlu diguna tahun ini supaya tidak luput. Ia sebahagian cuti tahun ini",
+     "bn": "ক্যারি ওভার এখন স্পষ্ট: কিছু নষ্ট না করতে এ বছর কত দিন নিতে হবে। এগুলো এ বছরের ছুটিরই অংশ",
+     "de": "Übertrag jetzt klarer: wie viele Tage du dieses Jahr nehmen musst, damit keiner verfällt. Sie gehören zum Jahresurlaub",
+     "fr": "Report plus clair : combien de jours prendre cette année pour ne rien perdre. Ils font partie des congés de l’année",
+     "pt": "Transferência mais clara: quantos dias usar neste ano para não perder nenhum. Eles fazem parte das folgas do ano",
+     "ru": "Перенос стал понятнее: сколько дней использовать в этом году, чтобы не сгорели. Это часть отпуска этого года",
+     "tr": "Devir artık daha net: hiçbiri yanmasın diye bu yıl kaç gün kullanmalı. Bunlar o yılın izninin parçasıdır",
+     "fa": "انتقال مرخصی روشن‌تر شد: امسال چند روز استفاده کنید تا نسوزد. این روزها جزو مرخصی همان سال‌اند",
+     "ja": "繰り越し表示を改善。失効させないために今年使う日数がわかります。繰り越し分はその年の休暇の一部です"
+    }
+   ]
+  },
+  {
    "v": "1.20.0",
    "d": "2027-01-01",
    "new": [

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.1
+
+- **Carry over explained.** Settings now shows how many days to use this year so none are lost. Carried days are part of that year's leave, not extra
+
 ## 1.20.0
 
 - **United Kingdom added**, with bank holidays for England and Wales, Scotland and Northern Ireland, checked against GOV.UK for 2026 to 2028

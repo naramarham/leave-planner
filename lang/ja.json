@@ -570,7 +570,10 @@
   "World Cup bank holiday": "ワールドカップの祝日",
   "Substitute day, because the holiday falls on a weekend.": "祝日が週末に当たるための振替休日。",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "祝日を除いた休暇日数を入力してください（祝日はカレンダーで休みとして扱います）。28日に祝日が含まれる場合は、先に差し引いてください。",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "カレンダーは端末の日付とタイムゾーンに従います。予約前に勤務先のカレンダーを確認してください。"
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "カレンダーは端末の日付とタイムゾーンに従います。予約前に勤務先のカレンダーを確認してください。",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "翌年に繰り越せる未使用日数の上限です。今年の休暇の一部で、追加分ではありません。30日で上限5なら、失効させないために25日以上使ってください。未使用分が失効する場合は0のままにします。",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "{t}日のうち{c}日を{y}年に繰り越せます。失効させないために、{d}までにあと{n}日以上使ってください。",
+  "Unused days moving to {y}: {c}. None are lost.": "{y}年に繰り越す未使用日数：{c}。失効はありません。"
  },
  "units": {
   "day": "{n}日",

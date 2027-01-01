@@ -570,7 +570,10 @@
   "World Cup bank holiday": "Jour férié de la Coupe du monde",
   "Substitute day, because the holiday falls on a weekend.": "Jour de remplacement, car le férié tombe un week-end.",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Saisissez vos congés sans les jours fériés, déjà comptés comme repos. Si vos 28 jours les incluent, retirez-les d’abord.",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Le calendrier suit la date et le fuseau de votre appareil. Vérifiez le calendrier de l’entreprise avant de réserver."
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Le calendrier suit la date et le fuseau de votre appareil. Vérifiez le calendrier de l’entreprise avant de réserver.",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "Le maximum de jours non pris reportables sur l’année suivante. Ils font partie des congés de cette année, sans s’y ajouter : avec 30 jours et une limite de 5, prenez-en au moins 25 pour ne rien perdre. Laissez 0 si les jours non pris sont perdus.",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "{c} de vos {t} jours peuvent passer en {y}. Prenez-en au moins {n} de plus avant le {d} pour ne rien perdre.",
+  "Unused days moving to {y}: {c}. None are lost.": "Jours non pris reportés sur {y} : {c}. Aucun n’est perdu."
  },
  "units": {
   "day": {

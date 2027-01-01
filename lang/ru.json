@@ -570,7 +570,10 @@
   "World Cup bank holiday": "Выходной в честь чемпионата мира",
   "Substitute day, because the holiday falls on a weekend.": "Перенос: праздник выпадает на выходные.",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Укажите дни отпуска без праздников: календарь уже считает их выходными. Если они входят в ваши 28 дней, сначала вычтите их.",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Календарь использует дату и часовой пояс устройства. Перед бронированием сверьтесь с календарём компании."
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Календарь использует дату и часовой пояс устройства. Перед бронированием сверьтесь с календарём компании.",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "Максимум неиспользованных дней, которые можно перенести на следующий год. Это часть отпуска этого года, а не добавка: при 30 днях и лимите 5 используйте не менее 25, чтобы ничего не сгорело. Оставьте 0, если остаток сгорает.",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "Из ваших {t} дней на {y} можно перенести {c}. Используйте ещё не менее {n} до {d}, чтобы ничего не сгорело.",
+  "Unused days moving to {y}: {c}. None are lost.": "Неиспользованные дни, переносимые на {y}: {c}. Ничего не сгорает."
  },
  "units": {
   "day": {

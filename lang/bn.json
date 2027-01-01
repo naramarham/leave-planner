@@ -570,7 +570,10 @@
   "World Cup bank holiday": "বিশ্বকাপের ছুটি",
   "Substitute day, because the holiday falls on a weekend.": "ছুটিটি সপ্তাহান্তে পড়ায় বিকল্প দিন।",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "ব্যাংক হলিডে বাদ দিয়ে ছুটির সংখ্যা লিখুন, কারণ ক্যালেন্ডার সেগুলো আগেই ছুটি ধরে। আপনার ২৮ দিনে সেগুলো থাকলে আগে বাদ দিন।",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "ক্যালেন্ডার আপনার ডিভাইসের তারিখ ও টাইম জোন অনুসরণ করে। বুক করার আগে অফিসের ক্যালেন্ডার দেখে নিন।"
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "ক্যালেন্ডার আপনার ডিভাইসের তারিখ ও টাইম জোন অনুসরণ করে। বুক করার আগে অফিসের ক্যালেন্ডার দেখে নিন।",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "পরের বছরে নেওয়া যায় এমন সর্বোচ্চ অব্যবহৃত দিন। এগুলো এ বছরের ছুটিরই অংশ, বাড়তি নয়: ৩০ দিন আর সীমা ৫ হলে অন্তত ২৫ দিন ব্যবহার করুন, যাতে কিছু নষ্ট না হয়। অব্যবহৃত দিন বাতিল হলে ০ রাখুন।",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "আপনার {t} দিনের {c}টি {y}-এ যেতে পারে। কিছু নষ্ট না করতে {d}-এর মধ্যে অন্তত আরও {n} দিন ব্যবহার করুন।",
+  "Unused days moving to {y}: {c}. None are lost.": "{y}-এ যাচ্ছে অব্যবহৃত দিন: {c}। কিছুই নষ্ট হবে না।"
  },
  "units": {
   "day": "{n} দিন",

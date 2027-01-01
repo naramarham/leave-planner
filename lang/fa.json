@@ -570,7 +570,10 @@
   "World Cup bank holiday": "تعطیل جام جهانی",
   "Substitute day, because the holiday falls on a weekend.": "روز جایگزین، چون تعطیلی به آخر هفته افتاده است.",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "مرخصی را بدون تعطیلات رسمی وارد کنید، چون تقویم آن‌ها را تعطیل حساب می‌کند. اگر در ۲۸ روز شما هستند، اول کم کنید.",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "تقویم از تاریخ و منطقهٔ زمانی دستگاه پیروی می‌کند. پیش از رزرو، تقویم محل کار را بررسی کنید."
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "تقویم از تاریخ و منطقهٔ زمانی دستگاه پیروی می‌کند. پیش از رزرو، تقویم محل کار را بررسی کنید.",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "بیشترین روزهای استفاده‌نشده‌ای که می‌توانید به سال بعد ببرید. این‌ها بخشی از مرخصی امسال‌اند، نه اضافه: با ۳۰ روز و سقف ۵، دست‌کم ۲۵ روز استفاده کنید تا چیزی نسوزد. اگر روزهای استفاده‌نشده می‌سوزند، ۰ بگذارید.",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "از {t} روز شما {c} روز به {y} می‌رود. برای اینکه چیزی نسوزد، تا {d} دست‌کم {n} روز دیگر استفاده کنید.",
+  "Unused days moving to {y}: {c}. None are lost.": "روزهای استفاده‌نشده‌ای که به {y} می‌رود: {c}. چیزی نمی‌سوزد."
  },
  "units": {
   "day": "{n} روز",

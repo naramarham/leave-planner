@@ -711,7 +711,7 @@
     </div>
     <div class="card">
       <h2>Carry over to next year</h2>
-      <p class="hint" style="margin:0 0 12px">The most unused days your employer lets you take into the next year. Leave it at 0 if unused days are lost.</p>
+      <p class="hint" style="margin:0 0 12px">The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.</p>
       <div class="bal" id="carry"></div>
       <div class="field"><label class="f" for="selExp">Last day to use carried days</label><select id="selExp"></select></div>
     </div>
@@ -845,11 +845,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.20.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.20.1'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 23, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 24, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1345,6 +1345,9 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "Substitute day, because the holiday falls on a weekend.": ["تعطیل ویک اینڈ پر آنے کی وجہ سے متبادل دن۔","يوم بديل لأن العطلة توافق نهاية الأسبوع.","节日适逢周末，此为补假日。","छुट्टी सप्ताहांत पर पड़ने के कारण बदले का दिन।","Día sustitutivo, porque el festivo cae en fin de semana."],
     "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": ["بینک تعطیلات کے بغیر اپنی چھٹیاں لکھیں، کیونکہ کیلنڈر انہیں پہلے ہی چھٹی گنتا ہے۔ اگر آپ کے 28 دنوں میں بینک تعطیلات شامل ہیں تو پہلے انہیں منہا کریں۔","أدخل إجازتك دون العطلات الرسمية، لأن التقويم يحتسبها أيام راحة. إذا كانت أيامك الـ28 تشملها فاطرحها أولًا.","填写假期天数时请不含银行假日，日历已将其算作休息日。如果你的28天包含银行假日，请先扣除。","अपनी छुट्टियाँ बैंक अवकाश के बिना लिखें, क्योंकि कैलेंडर उन्हें पहले से छुट्टी गिनता है। अगर आपके 28 दिनों में वे शामिल हैं, तो पहले घटा दें।","Indica tus días sin los festivos, porque el calendario ya los cuenta como libres. Si tus 28 días los incluyen, réstalos antes."],
     "The calendar follows your device's date and time zone. Check your office calendar before you book.": ["کیلنڈر آپ کے آلے کی تاریخ اور ٹائم زون کے مطابق چلتا ہے۔ بکنگ سے پہلے اپنے دفتر کا کیلنڈر دیکھ لیں۔","يتبع التقويم تاريخ جهازك ومنطقته الزمنية. راجع تقويم عملك قبل الحجز.","日历以设备的日期和时区为准。订假前请核对公司日历。","कैलेंडर आपके डिवाइस की तारीख और टाइम ज़ोन पर चलता है। बुक करने से पहले अपने दफ़्तर का कैलेंडर देखें।","El calendario usa la fecha y la zona horaria de tu dispositivo. Consulta el calendario de tu empresa antes de reservar."],
+    "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": ["زیادہ سے زیادہ غیر استعمال شدہ دن جو آپ اگلے سال لے جا سکتے ہیں۔ یہ اسی سال کی چھٹی کا حصہ ہیں، اضافی نہیں: 30 دن اور 5 کی حد ہو تو کم از کم 25 استعمال کریں تاکہ کچھ ضائع نہ ہو۔ اگر غیر استعمال شدہ دن ضائع ہو جاتے ہیں تو 0 رہنے دیں۔","أقصى عدد من الأيام غير المستخدمة يمكنك ترحيله إلى السنة التالية. هي جزء من إجازة هذه السنة وليست إضافية: مع 30 يومًا وحد 5، استخدم 25 على الأقل كي لا يضيع شيء. اتركه 0 إذا كانت الأيام غير المستخدمة تسقط.","可结转到下一年的最多未用天数。它们属于今年的假期，不是额外的：有30天且上限为5时，至少用25天才不会作废。若未用天数作废，请保持0。","अगले साल ले जा सकने वाले अधिकतम बचे दिन। ये इसी साल की छुट्टी का हिस्सा हैं, अतिरिक्त नहीं: 30 दिन और 5 की सीमा हो तो कम से कम 25 इस्तेमाल करें ताकि कुछ न डूबे। अगर बचे दिन खत्म हो जाते हैं तो 0 रहने दें।","El máximo de días sin usar que puedes pasar al año siguiente. Forman parte de los de este año, no son extra: con 30 días y un límite de 5, usa al menos 25 para no perder ninguno. Deja 0 si los días sin usar se pierden."],
+    "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": ["آپ کے {t} میں سے {c} دن {y} میں جا سکتے ہیں۔ کوئی ضائع نہ ہو، اس کے لیے {d} تک کم از کم {n} مزید استعمال کریں۔","يمكن ترحيل {c} من أيامك الـ{t} إلى {y}. استخدم {n} على الأقل إضافية قبل {d} كي لا يضيع شيء.","你的{t}天中有{c}天可结转到{y}年。请在{d}前至少再用{n}天，以免作废。","आपके {t} में से {c} दिन {y} में जा सकते हैं। कुछ न डूबे, इसलिए {d} तक कम से कम {n} और इस्तेमाल करें।","De tus {t} días, {c} pueden pasar a {y}. Usa al menos {n} más antes del {d} para no perder ninguno."],
+    "Unused days moving to {y}: {c}. None are lost.": ["{y} میں جانے والے غیر استعمال شدہ دن: {c}۔ کوئی ضائع نہیں ہوگا۔","الأيام غير المستخدمة المرحّلة إلى {y}: {c}. لن يضيع شيء.","结转到{y}年的未用天数：{c}。没有作废。","{y} में जाने वाले बचे दिन: {c}। कोई नहीं डूबेगा।","Días sin usar que pasan a {y}: {c}. No se pierde ninguno."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -2602,7 +2605,8 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       var row = document.querySelector('.bal-row[data-t="' + t.id + '"]');
       var used = counts[t.id], own = balOf(t.id, S.year), total = totalOf(t.id, S.year), sm = $('bs-' + t.id), inp = $('bi-' + t.id);
       var pt = partsOf(t.id, S.year, usedByYear(t.id)), left = Math.max(0, total - used), go = Math.min(Math.max(0, pt.own), S.carry[t.id]), ci = $('ci-' + t.id);
-      $('cs-' + t.id).textContent = !S.carry[t.id] ? T('Nothing carried over') : T('{y} unused: {n}. Carried: {c}. Lost: {l}', { y: S.year, n: left, c: go, l: left - go });
+      var cap = S.carry[t.id], spare = Math.max(0, pt.own - cap), use = cap && t.id !== 'sick' && S.year >= new Date().getFullYear(); // what to do while the year is still open
+      $('cs-' + t.id).textContent = !S.carry[t.id] ? T('Nothing carried over') : use && spare ? T('{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.', { c: go, t: total, y: S.year + 1, n: spare, d: short(new Date(S.year, 11, 31, 12)) }) : use ? T('Unused days moving to {y}: {c}. None are lost.', { y: S.year + 1, c: go }) : T('{y} unused: {n}. Carried: {c}. Lost: {l}', { y: S.year, n: left, c: go, l: left - go });
       if (document.activeElement !== ci) ci.value = S.carry[t.id];
       row.classList.toggle('sel', S.active === t.id);
       row.setAttribute('aria-checked', S.active === t.id ? 'true' : 'false');

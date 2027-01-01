@@ -570,7 +570,10 @@
   "World Cup bank holiday": "Libur Piala Dunia",
   "Substitute day, because the holiday falls on a weekend.": "Hari pengganti karena libur jatuh pada akhir pekan.",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Isi cuti tanpa hari libur bank, karena kalender sudah menghitungnya sebagai libur. Jika 28 hari Anda sudah termasuk, kurangi dulu.",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Kalender mengikuti tanggal dan zona waktu perangkat. Periksa kalender kantor sebelum memesan."
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Kalender mengikuti tanggal dan zona waktu perangkat. Periksa kalender kantor sebelum memesan.",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "Jumlah maksimum sisa hari yang bisa dibawa ke tahun depan. Itu bagian dari cuti tahun ini, bukan tambahan: dengan 30 hari dan batas 5, pakai minimal 25 agar tidak ada yang hangus. Biarkan 0 jika sisa cuti hangus.",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "{c} dari {t} hari Anda bisa dibawa ke {y}. Pakai minimal {n} lagi sampai {d} agar tidak hangus.",
+  "Unused days moving to {y}: {c}. None are lost.": "Sisa hari yang dibawa ke {y}: {c}. Tidak ada yang hangus."
  },
  "units": {
   "day": "{n} hari",

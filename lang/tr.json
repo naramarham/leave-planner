@@ -570,7 +570,10 @@
   "World Cup bank holiday": "Dünya Kupası tatili",
   "Substitute day, because the holiday falls on a weekend.": "Tatil hafta sonuna denk geldiği için telafi günü.",
   "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "İzninizi resmî tatiller hariç girin; takvim onları zaten tatil sayıyor. 28 gününüze dahilse önce onları çıkarın.",
-  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Takvim cihazınızın tarih ve saat dilimini kullanır. Ayırtmadan önce iş yeri takvimine bakın."
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Takvim cihazınızın tarih ve saat dilimini kullanır. Ayırtmadan önce iş yeri takvimine bakın.",
+  "The most unused days you can take into the next year. They are part of this year's leave, not extra: with 30 days and a limit of 5, use at least 25 so none are lost. Leave it at 0 if unused days are lost.": "Gelecek yıla devredebileceğiniz en fazla kullanılmamış gün. Bunlar bu yılın izninin parçasıdır, ek değildir: 30 gün ve 5 sınırıyla, hiçbiri yanmasın diye en az 25 gün kullanın. Kullanılmayan günler yanıyorsa 0 bırakın.",
+  "{c} of your {t} can move to {y}. Use at least {n} more by {d} so none are lost.": "{t} gününüzün {c} tanesi {y} yılına devredebilir. Hiçbiri yanmasın diye {d} tarihine kadar en az {n} gün daha kullanın.",
+  "Unused days moving to {y}: {c}. None are lost.": "{y} yılına devreden kullanılmamış gün: {c}. Yanan yok."
  },
  "units": {
   "day": "{n} gün",
