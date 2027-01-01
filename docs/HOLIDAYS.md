@@ -5,7 +5,7 @@ You can correct holiday dates by editing one small file, [`holidays.json`](../ho
 ## Change a date
 
 1. Open [`holidays.json` in the GitHub editor](https://github.com/naramarham/leave-planner/edit/main/holidays.json) and sign in.
-2. Find the country code under `changes`: `PK` Pakistan, `SA` Saudi Arabia, `AE` United Arab Emirates, `TR` Türkiye, `BD` Bangladesh, `KW` Kuwait, `QA` Qatar, `EG` Egypt, `ID` Indonesia, `MY` Malaysia.
+2. Find the country code under `changes`: `PK` Pakistan, `SA` Saudi Arabia, `AE` United Arab Emirates, `TR` Türkiye, `BD` Bangladesh, `KW` Kuwait, `QA` Qatar, `EG` Egypt, `ID` Indonesia, `MY` Malaysia, `GB` England and Wales, `XS` Scotland, `XN` Northern Ireland.
 3. Add one line per date, written as year-month-day:
 
    | Write | What it does |
@@ -53,6 +53,7 @@ Open the app, go to **Settings** and scroll to the holiday notes. **Holiday date
 
 | Country | Official source |
 |---|---|
+| United Kingdom | [GOV.UK, UK bank holidays](https://www.gov.uk/bank-holidays) |
 | Pakistan | [Cabinet Division, Public Holidays](https://cabinet.gov.pk/Detail/OTE2ODBiYmItZmI0MS00NDAwLWE5NGUtYmE1MGVjYzllMzAz) |
 | Malaysia | [Prime Minister's Department, 2027 list](https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf) |
 | United Arab Emirates | [Federal Authority for Government Human Resources](https://www.fahr.gov.ae) |

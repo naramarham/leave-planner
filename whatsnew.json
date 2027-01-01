@@ -1,6 +1,48 @@
 {
  "versions": [
   {
+   "v": "1.20.0",
+   "d": "2027-01-01",
+   "new": [
+    {
+     "en": "United Kingdom added, with separate bank holidays for England and Wales, Scotland and Northern Ireland",
+     "ur": "برطانیہ شامل: انگلینڈ اور ویلز، اسکاٹ لینڈ اور شمالی آئرلینڈ کی الگ الگ تعطیلات",
+     "ar": "أُضيفت المملكة المتحدة بعطلات منفصلة لإنجلترا وويلز واسكتلندا وأيرلندا الشمالية",
+     "zh": "新增英国，英格兰和威尔士、苏格兰、北爱尔兰分别有各自的假日",
+     "hi": "यूके जोड़ा गया: इंग्लैंड और वेल्स, स्कॉटलैंड व उत्तरी आयरलैंड की अलग-अलग छुट्टियाँ",
+     "es": "Añadido el Reino Unido, con festivos propios de Inglaterra y Gales, Escocia e Irlanda del Norte",
+     "id": "Inggris Raya ditambahkan, dengan hari libur terpisah untuk Inggris dan Wales, Skotlandia, Irlandia Utara",
+     "ms": "UK ditambah, dengan cuti berasingan untuk England dan Wales, Scotland dan Ireland Utara",
+     "bn": "যুক্তরাজ্য যোগ হলো: ইংল্যান্ড ও ওয়েলস, স্কটল্যান্ড এবং উত্তর আয়ারল্যান্ডের আলাদা ছুটি",
+     "de": "Vereinigtes Königreich neu, mit eigenen Feiertagen für England und Wales, Schottland und Nordirland",
+     "fr": "Royaume-Uni ajouté, avec les fériés propres à l’Angleterre et Galles, l’Écosse et l’Irlande du Nord",
+     "pt": "Reino Unido adicionado, com feriados próprios da Inglaterra e Gales, Escócia e Irlanda do Norte",
+     "ru": "Добавлена Великобритания: свои праздники для Англии и Уэльса, Шотландии и Северной Ирландии",
+     "tr": "Birleşik Krallık eklendi: İngiltere ve Galler, İskoçya ile Kuzey İrlanda için ayrı tatiller",
+     "fa": "بریتانیا افزوده شد، با تعطیلات جدا برای انگلستان و ولز، اسکاتلند و ایرلند شمالی",
+     "ja": "イギリスを追加。イングランドとウェールズ、スコットランド、北アイルランド別の祝日に対応"
+    },
+    {
+     "en": "In the UK, enter your annual leave without bank holidays. The calendar counts them already",
+     "ur": "برطانیہ میں سالانہ چھٹیاں بینک تعطیلات کے بغیر لکھیں، کیلنڈر انہیں خود گنتا ہے",
+     "ar": "في المملكة المتحدة أدخل إجازتك السنوية دون العطلات الرسمية، فالتقويم يحتسبها",
+     "zh": "英国用户填写年假天数时请不含银行假日，日历已计入",
+     "hi": "यूके में सालाना छुट्टियाँ बैंक अवकाश के बिना लिखें, कैलेंडर उन्हें पहले से गिनता है",
+     "es": "En el Reino Unido, indica tus días sin los festivos: el calendario ya los cuenta",
+     "id": "Di Inggris Raya, isi cuti tahunan tanpa hari libur bank. Kalender sudah menghitungnya",
+     "ms": "Di UK, isi cuti tahunan tanpa cuti bank. Kalendar sudah mengiranya",
+     "bn": "যুক্তরাজ্যে ব্যাংক হলিডে বাদ দিয়ে বার্ষিক ছুটি লিখুন, ক্যালেন্ডার সেগুলো নিজেই ধরে",
+     "de": "Im Vereinigten Königreich den Urlaub ohne Feiertage eingeben. Der Kalender zählt sie bereits",
+     "fr": "Au Royaume-Uni, saisissez vos congés sans les fériés : le calendrier les compte déjà",
+     "pt": "No Reino Unido, informe as folgas sem os feriados. O calendário já os conta",
+     "ru": "Для Великобритании указывайте отпуск без праздников: календарь уже учитывает их",
+     "tr": "Birleşik Krallık'ta yıllık izni resmî tatiller hariç girin. Takvim onları zaten sayar",
+     "fa": "در بریتانیا مرخصی سالانه را بدون تعطیلات رسمی وارد کنید؛ تقویم خودش حساب می‌کند",
+     "ja": "イギリスでは祝日を除いた年次休暇の日数を入力してください"
+    }
+   ]
+  },
+  {
    "v": "1.19.0",
    "d": "2027-01-01",
    "new": [

@@ -554,7 +554,23 @@
   "Open Ideas to join leave with weekends and holidays.": "В разделе «Идеи» соединяйте отпуск с выходными и праздниками.",
   "Open My plan, add your name, then tap Share and choose Link.": "Откройте «Мой план», впишите имя, нажмите «Поделиться» и выберите «Ссылка».",
   "Send the link to your manager. They see your days and can send a reply.": "Отправьте ссылку руководителю. Он увидит ваши дни и сможет ответить.",
-  "Tap Home again at any time to switch between About and My leave.": "Нажмите «Главная» ещё раз, чтобы переключаться между «О приложении» и «Мой отпуск»."
+  "Tap Home again at any time to switch between About and My leave.": "Нажмите «Главная» ещё раз, чтобы переключаться между «О приложении» и «Мой отпуск».",
+  "UK: England and Wales": "Великобритания: Англия и Уэльс",
+  "UK: Scotland": "Великобритания: Шотландия",
+  "UK: Northern Ireland": "Великобритания: Северная Ирландия",
+  "Easter Monday": "Пасхальный понедельник",
+  "Early May bank holiday": "Праздник начала мая",
+  "Spring bank holiday": "Весенний праздник",
+  "Summer bank holiday": "Летний праздник",
+  "Boxing Day": "День подарков",
+  "2nd January": "2 января",
+  "St Andrew's Day": "День святого Андрея",
+  "St Patrick's Day": "День святого Патрика",
+  "Battle of the Boyne": "Годовщина битвы на реке Бойн",
+  "World Cup bank holiday": "Выходной в честь чемпионата мира",
+  "Substitute day, because the holiday falls on a weekend.": "Перенос: праздник выпадает на выходные.",
+  "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Укажите дни отпуска без праздников: календарь уже считает их выходными. Если они входят в ваши 28 дней, сначала вычтите их.",
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Календарь использует дату и часовой пояс устройства. Перед бронированием сверьтесь с календарём компании."
  },
  "units": {
   "day": {

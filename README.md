@@ -11,7 +11,7 @@
 
 [![Website: live](assets/badges/website.svg)](https://naramarham.github.io/leave-planner/)
 [![License: MIT](assets/badges/license.svg)](LICENSE)
-[![Countries: 10](assets/badges/countries.svg)](#countries)
+[![Countries: 11](assets/badges/countries.svg)](#countries)
 [![Languages: 16](assets/badges/languages.svg)](#languages)
 [![Works offline](assets/badges/offline.svg)](#features)
 [![Ads: none](assets/badges/ads.svg)](#privacy)
@@ -51,7 +51,7 @@ No account setup required.
 |---|---|
 | **Smart ideas** | Finds breaks of up to 7 or 10 days that join your leave to weekends and public holidays |
 | **16 languages** | Six built in and ten more to download, with full right-to-left layouts |
-| **Ten countries** | National and Islamic holidays, with each country's usual weekend |
+| **Eleven countries** | National, bank and Islamic holidays, with each country's usual weekend |
 | **Five leave types** | Annual, casual, sick, maternity and paternity, with a separate balance for each year |
 | **What's new** | After each update, a short message shows what changed, in your language |
 | **Company holidays** | Turn off the holidays your company doesn't give, and add your own yearly ones |
@@ -128,6 +128,7 @@ The app starts in your browser's language when it is available. Translations wer
 | United Arab Emirates | Sat–Sun | Egypt | Fri–Sat |
 | Türkiye | Sat–Sun | Indonesia | Sat–Sun |
 | Bangladesh | Fri–Sat | Malaysia | Sat–Sun |
+| United Kingdom | Sat–Sun | | |
 
 > [!IMPORTANT]
 > Holiday lists were last checked on **30 December 2026**. For 2027, Bangladesh, Indonesia and Malaysia use their official lists, and Türkiye's dates match its published calendar. The other countries show expected dates for 2027 until their governments announce them. Always check your office calendar before you book.
@@ -137,6 +138,7 @@ The app starts in your browser's language when it is available. Translations wer
 <br>
 
 - **Fixed holidays** repeat on the same date every year.
+- **UK bank holidays** are listed separately for England and Wales, Scotland and Northern Ireland, and follow the usual rules for years GOV.UK has not published yet.
 - **Islamic holidays** are calculated from the Umm al-Qura calendar, adjusted for each country, and marked as tentative. They can move by a day or two, and you can confirm or remove them in the app.
 - **Holidays that can't be calculated**, such as Chinese New Year, Nyepi, Coptic Easter, collective leave and moved days, are listed only for the years that have a published calendar. The app tells you when a year is missing them.
 - **Corrections** go in [`holidays.json`](holidays.json) and reach everyone without a new version. See [Update the holidays](docs/HOLIDAYS.md).
@@ -146,7 +148,7 @@ The app starts in your browser's language when it is available. Translations wer
 
 ## Quick start
 
-**Latest version:** 1.19.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
+**Latest version:** 1.20.0 (website and features), 1.3 (Android app). [What's new](CHANGELOG.md)
 
 **Use it online:** [naramarham.github.io/leave-planner](https://naramarham.github.io/leave-planner/)
 

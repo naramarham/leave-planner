@@ -554,7 +554,23 @@
   "Open Ideas to join leave with weekends and holidays.": "Abra Ideias para emendar folgas com fins de semana e feriados.",
   "Open My plan, add your name, then tap Share and choose Link.": "Abra Meu plano, escreva seu nome, toque em Enviar e escolha Link.",
   "Send the link to your manager. They see your days and can send a reply.": "Envie o link ao gestor. Ele vê seus dias e pode responder.",
-  "Tap Home again at any time to switch between About and My leave.": "Toque em Início de novo para alternar entre Sobre e Minhas folgas."
+  "Tap Home again at any time to switch between About and My leave.": "Toque em Início de novo para alternar entre Sobre e Minhas folgas.",
+  "UK: England and Wales": "Reino Unido: Inglaterra e País de Gales",
+  "UK: Scotland": "Reino Unido: Escócia",
+  "UK: Northern Ireland": "Reino Unido: Irlanda do Norte",
+  "Easter Monday": "Segunda-feira de Páscoa",
+  "Early May bank holiday": "Feriado do início de maio",
+  "Spring bank holiday": "Feriado da primavera",
+  "Summer bank holiday": "Feriado de verão",
+  "Boxing Day": "Dia de São Estêvão",
+  "2nd January": "2 de janeiro",
+  "St Andrew's Day": "Dia de Santo André",
+  "St Patrick's Day": "Dia de São Patrício",
+  "Battle of the Boyne": "Batalha do Boyne",
+  "World Cup bank holiday": "Feriado da Copa do Mundo",
+  "Substitute day, because the holiday falls on a weekend.": "Dia substituto, pois o feriado cai no fim de semana.",
+  "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Informe suas folgas sem os feriados, pois o calendário já os conta. Se os seus 28 dias os incluem, subtraia-os antes.",
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "O calendário segue a data e o fuso do seu aparelho. Confira o calendário da empresa antes de reservar."
  },
  "units": {
   "day": {

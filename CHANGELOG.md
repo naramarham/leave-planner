@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.20.0
+
+- **United Kingdom added**, with bank holidays for England and Wales, Scotland and Northern Ireland, checked against GOV.UK for 2026 to 2028
+- UK users are reminded to enter their annual leave without bank holidays
+
 ## 1.19.0
 
 - **About page.** Home now has two pages: About, which says what the app is for and how to start, and My leave. New users see About first

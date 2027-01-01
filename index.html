@@ -452,7 +452,7 @@
       <p>You can change all of this later in Settings, and set a different number for each year.</p>
       <div class="field"><label class="f" for="suLang">Language</label><select id="suLang"></select></div>
       <div class="field"><label class="f" for="suCountry">Your country</label><select id="suCountry"></select></div>
-      <div class="field"><label class="f" for="suBal">Annual leave days you get each year</label><div class="step big"><button type="button" data-step="-1" aria-label="One day fewer">−</button><input id="suBal" type="number" inputmode="numeric" min="0" max="365"><button type="button" data-step="1" aria-label="One day more">+</button></div></div>
+      <div class="field"><label class="f" for="suBal">Annual leave days you get each year</label><div class="step big"><button type="button" data-step="-1" aria-label="One day fewer">−</button><input id="suBal" type="number" inputmode="numeric" min="0" max="365"><button type="button" data-step="1" aria-label="One day more">+</button></div><p class="hint" id="ukSu" hidden>Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.</p></div>
       <div class="cta" style="grid-template-columns:1fr"><button class="btn primary" id="suGo">Start planning</button></div>
       <p class="warn" data-ios hidden>On iPhone or iPad, tap Share, then Add to Home Screen, and open Leave Planner from there before you add your leave. Safari can delete the data of websites you have not opened for a week.</p>
       <p class="note"><a href="#/team" style="color:var(--blue);font-weight:700">Are you a manager? Open Team</a></p>
@@ -702,6 +702,7 @@
       <div class="ynav" style="margin-bottom:12px"><button class="nav" id="bPrev" aria-label="Previous year">‹</button><b id="bYear" style="font-size:18px"></b><button class="nav" id="bNext" aria-label="Next year">›</button></div>
       <div class="bal" id="bal" role="radiogroup" aria-label="Leave type"></div>
       <p class="hint" id="balNote"></p>
+      <p class="hint" id="ukSet" hidden>Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.</p>
       <div class="field">
         <label class="f" id="cntL">How each type is counted</label>
         <div class="bal" id="count" role="group" aria-labelledby="cntL"></div>
@@ -725,7 +726,7 @@
           <option value="fri-sat">Friday &amp; Saturday</option>
         </select>
       </div>
-      <div class="field">
+      <div class="field" id="offBox">
         <label class="f" for="selOffset">Islamic holiday dates (moon sighting)</label>
         <select id="selOffset">
           <option value="0">Same as Saudi calendar</option>
@@ -844,11 +845,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.19.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.20.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 22, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 23, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1328,6 +1329,22 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "Open My plan, add your name, then tap Share and choose Link.": ["«میرا پلان» کھولیں، اپنا نام لکھیں، پھر «شیئر» دبا کر «لنک» چنیں۔","افتح «خطتي» وأضف اسمك، ثم اضغط «مشاركة» واختر «رابط».","打开“我的计划”，填写姓名，点“分享”并选择“链接”。","“मेरी योजना” खोलें, अपना नाम लिखें, फिर “शेयर” दबाकर “लिंक” चुनें।","Abre Mi plan, escribe tu nombre, toca Compartir y elige Enlace."],
     "Send the link to your manager. They see your days and can send a reply.": ["لنک مینیجر کو بھیجیں۔ وہ آپ کے دن دیکھ کر جواب بھیج سکتے ہیں۔","أرسل الرابط إلى مديرك. سيرى أيامك ويمكنه إرسال رد.","把链接发给主管。对方能看到你的日期并回复。","लिंक मैनेजर को भेजें। वे आपके दिन देखकर जवाब भेज सकते हैं।","Envía el enlace a tu responsable. Verá tus días y podrá responder."],
     "Tap Home again at any time to switch between About and My leave.": ["«تعارف» اور «میری چھٹیاں» کے درمیان بدلنے کے لیے کبھی بھی «ہوم» دوبارہ دبائیں۔","اضغط «الرئيسية» مرة أخرى في أي وقت للتبديل بين «حول» و«إجازاتي».","随时再点一次“首页”，可在“关于”和“我的假期”之间切换。","“परिचय” और “मेरी छुट्टियाँ” के बीच बदलने के लिए कभी भी “होम” दोबारा दबाएँ।","Toca Inicio otra vez para cambiar entre Acerca de y Mi permiso."],
+    "UK: England and Wales": ["برطانیہ: انگلینڈ اور ویلز","المملكة المتحدة: إنجلترا وويلز","英国：英格兰和威尔士","यूके: इंग्लैंड और वेल्स","Reino Unido: Inglaterra y Gales"],
+    "UK: Scotland": ["برطانیہ: اسکاٹ لینڈ","المملكة المتحدة: اسكتلندا","英国：苏格兰","यूके: स्कॉटलैंड","Reino Unido: Escocia"],
+    "UK: Northern Ireland": ["برطانیہ: شمالی آئرلینڈ","المملكة المتحدة: أيرلندا الشمالية","英国：北爱尔兰","यूके: उत्तरी आयरलैंड","Reino Unido: Irlanda del Norte"],
+    "Easter Monday": ["ایسٹر پیر","اثنين الفصح","复活节星期一","ईस्टर सोमवार","Lunes de Pascua"],
+    "Early May bank holiday": ["مئی کے آغاز کی تعطیل","عطلة أوائل مايو","五月初银行假日","मई की शुरुआत का अवकाश","Festivo de principios de mayo"],
+    "Spring bank holiday": ["بہار کی تعطیل","عطلة الربيع","春季银行假日","वसंत अवकाश","Festivo de primavera"],
+    "Summer bank holiday": ["گرمیوں کی تعطیل","عطلة الصيف","夏季银行假日","ग्रीष्म अवकाश","Festivo de verano"],
+    "Boxing Day": ["باکسنگ ڈے","يوم الصناديق","节礼日","बॉक्सिंग डे","Día de San Esteban"],
+    "2nd January": ["2 جنوری","2 يناير","1月2日假日","2 जनवरी","2 de enero"],
+    "St Andrew's Day": ["سینٹ اینڈریو ڈے","عيد القديس أندرو","圣安德鲁日","सेंट एंड्रयू दिवस","Día de San Andrés"],
+    "St Patrick's Day": ["سینٹ پیٹرک ڈے","عيد القديس باتريك","圣帕特里克节","सेंट पैट्रिक दिवस","Día de San Patricio"],
+    "Battle of the Boyne": ["بوئن کی جنگ کی سالگرہ","ذكرى معركة بوين","博因河战役纪念日","बॉयन युद्ध दिवस","Batalla del Boyne"],
+    "World Cup bank holiday": ["ورلڈ کپ کی تعطیل","عطلة كأس العالم","世界杯银行假日","विश्व कप अवकाश","Festivo por el Mundial"],
+    "Substitute day, because the holiday falls on a weekend.": ["تعطیل ویک اینڈ پر آنے کی وجہ سے متبادل دن۔","يوم بديل لأن العطلة توافق نهاية الأسبوع.","节日适逢周末，此为补假日。","छुट्टी सप्ताहांत पर पड़ने के कारण बदले का दिन।","Día sustitutivo, porque el festivo cae en fin de semana."],
+    "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": ["بینک تعطیلات کے بغیر اپنی چھٹیاں لکھیں، کیونکہ کیلنڈر انہیں پہلے ہی چھٹی گنتا ہے۔ اگر آپ کے 28 دنوں میں بینک تعطیلات شامل ہیں تو پہلے انہیں منہا کریں۔","أدخل إجازتك دون العطلات الرسمية، لأن التقويم يحتسبها أيام راحة. إذا كانت أيامك الـ28 تشملها فاطرحها أولًا.","填写假期天数时请不含银行假日，日历已将其算作休息日。如果你的28天包含银行假日，请先扣除。","अपनी छुट्टियाँ बैंक अवकाश के बिना लिखें, क्योंकि कैलेंडर उन्हें पहले से छुट्टी गिनता है। अगर आपके 28 दिनों में वे शामिल हैं, तो पहले घटा दें।","Indica tus días sin los festivos, porque el calendario ya los cuenta como libres. Si tus 28 días los incluyen, réstalos antes."],
+    "The calendar follows your device's date and time zone. Check your office calendar before you book.": ["کیلنڈر آپ کے آلے کی تاریخ اور ٹائم زون کے مطابق چلتا ہے۔ بکنگ سے پہلے اپنے دفتر کا کیلنڈر دیکھ لیں۔","يتبع التقويم تاريخ جهازك ومنطقته الزمنية. راجع تقويم عملك قبل الحجز.","日历以设备的日期和时区为准。订假前请核对公司日历。","कैलेंडर आपके डिवाइस की तारीख और टाइम ज़ोन पर चलता है। बुक करने से पहले अपने दफ़्तर का कैलेंडर देखें।","El calendario usa la fecha y la zona horaria de tu dispositivo. Consulta el calendario de tu empresa antes de reservar."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -1457,6 +1474,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     }).join(' / ');
   }
   function CN(c) { // country name
+    if (COUNTRIES[c].t) return T(COUNTRIES[c].name); // the parts of the UK have no code that the phone knows
     if (!EN) try { return new Intl.DisplayNames([LOC], { type: 'region' }).of(c); } catch (e) {}
     return COUNTRIES[c].name;
   }
@@ -1839,8 +1857,54 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
         [8, 16, 'Malaysia Day'], [9, 28, 'Deepavali', 'The government can still change this date', true], [11, 25, 'Christmas Day'] ] },
       yearsOnly: 'Chinese New Year, Wesak and Deepavali' }
   });
-  var COUNTRY_ORDER = ['PK', 'SA', 'AE', 'TR', 'BD', 'KW', 'QA', 'EG', 'ID', 'MY'];
-  var TZ_COUNTRY = { 'Asia/Karachi': 'PK', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Europe/Istanbul': 'TR', 'Asia/Istanbul': 'TR', 'Asia/Dhaka': 'BD', 'Asia/Kuwait': 'KW', 'Asia/Qatar': 'QA', 'Africa/Cairo': 'EG', 'Asia/Jakarta': 'ID', 'Asia/Pontianak': 'ID', 'Asia/Makassar': 'ID', 'Asia/Jayapura': 'ID', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Kuching': 'MY' };
+  /* United Kingdom. The three lists differ, so each is its own entry. Bank holidays follow fixed rules, so they are worked out
+     for any year. One-off days that the government adds are listed in years. XS and XN are our own codes for Scotland and Northern Ireland. */
+  (function () {
+    var SUB = 'Substitute day, because the holiday falls on a weekend.';
+    function easter(y) { // Sunday, by the usual calendar rule
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30,
+        l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, x = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+      return new Date(y, Math.floor(x / 31) - 1, x % 31 + 1, 12);
+    }
+    function weekend(d) { return d.getDay() === 0 || d.getDay() === 6; }
+    function rules(part) {
+      return function (y) {
+        var out = [], taken = {};
+        function add(d, name, note) { out.push([d.getMonth(), d.getDate(), name, note || '']); }
+        function monday(m, last) { var d = new Date(y, last ? m + 1 : m, last ? 0 : 1, 12); while (d.getDay() !== 1) d = addDays(d, last ? -1 : 1); return d; }
+        function dated(list) { // days on a weekday keep their date, the others move to the next free weekday
+          list.map(function (x) { return [new Date(y, x[0], x[1], 12), x[2]]; })
+            .sort(function (a, b) { return (weekend(a[0]) - weekend(b[0])) || (a[0] - b[0]); })
+            .forEach(function (x) {
+              var d = x[0], moved = false;
+              while (weekend(d) || taken[key(d)]) { d = addDays(d, 1); moved = true; }
+              taken[key(d)] = true; add(d, x[1], moved ? SUB : '');
+            });
+        }
+        var e = easter(y);
+        dated(part === 'sct' ? [[0, 1, "New Year's Day"], [0, 2, '2nd January']] : [[0, 1, "New Year's Day"]]);
+        if (part === 'nir') dated([[2, 17, "St Patrick's Day"]]);
+        add(addDays(e, -2), 'Good Friday');
+        if (part !== 'sct') add(addDays(e, 1), 'Easter Monday');
+        add(monday(4), 'Early May bank holiday'); add(monday(4, true), 'Spring bank holiday');
+        if (part === 'nir') dated([[6, 12, 'Battle of the Boyne']]);
+        add(part === 'sct' ? monday(7) : monday(7, true), 'Summer bank holiday');
+        if (part === 'sct') dated([[10, 30, "St Andrew's Day"]]);
+        dated([[11, 25, 'Christmas Day'], [11, 26, 'Boxing Day']]);
+        return out;
+      };
+    }
+    var TIP = ' Enter your annual leave without bank holidays, as the calendar already counts them as days off.';
+    function uk(name, part, where, extra, years) {
+      COUNTRIES[part === 'ew' ? 'GB' : part === 'sct' ? 'XS' : 'XN'] = { name: name, t: true, weekend: 'sat-sun', offset: 0, checked: 2028, fixed: [], lunar: [], rules: rules(part), years: years || {},
+        note: 'Bank holidays in ' + where + ', checked against GOV.UK for 2026 to 2028. Later years follow the usual rules, and one-off holidays are added when they are announced.' + extra + TIP };
+    }
+    uk('UK: England and Wales', 'ew', 'England and Wales', '');
+    uk('UK: Scotland', 'sct', 'Scotland', ' Many employers in Scotland choose their own days, so check yours.', { 2026: [[5, 15, 'World Cup bank holiday']] });
+    uk('UK: Northern Ireland', 'nir', 'Northern Ireland', '');
+  })();
+  var COUNTRY_ORDER = ['PK', 'SA', 'AE', 'TR', 'BD', 'KW', 'QA', 'EG', 'ID', 'MY', 'GB', 'XS', 'XN'];
+  var TZ_COUNTRY = { 'Europe/London': 'GB', 'Asia/Karachi': 'PK', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Europe/Istanbul': 'TR', 'Asia/Istanbul': 'TR', 'Asia/Dhaka': 'BD', 'Asia/Kuwait': 'KW', 'Asia/Qatar': 'QA', 'Africa/Cairo': 'EG', 'Asia/Jakarta': 'ID', 'Asia/Pontianak': 'ID', 'Asia/Makassar': 'ID', 'Asia/Jayapura': 'ID', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Kuching': 'MY' };
   function userTZ() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
   function cur() { return COUNTRIES[S.country] || COUNTRIES.PK; }
   if (!COUNTRIES[S.country]) { // first visit: pick the country from the device time zone
@@ -1919,7 +1983,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       if (H[k] && !H[k].approx) H[k].name += ' / ' + f[2]; // two fixed holidays on one day
       else H[k] = { name: f[2], approx: false, note: f[3] || '' };
     });
-    ((C.years && C.years[y]) || []).forEach(function (f) { // holidays that cannot be calculated, listed per year
+    (C.rules ? C.rules(y) : []).concat((C.years && C.years[y]) || []).forEach(function (f) { // holidays that cannot be calculated, listed per year
       var k = key(new Date(y, f[0], f[1], 12)), name = f[2];
       if (gone(k, name, f[3] || '', !!f[4])) return;
       if (H[k] && H[k].name.indexOf(name) < 0) H[k].name += ' / ' + name;
@@ -2573,6 +2637,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     selCountry.value = S.country;
     selWeekend.value = S.weekend;
     selOffset.value = String(S.offset);
+    var noMoon = !!cur().rules; $('offBox').hidden = noMoon; $('ukSet').hidden = !noMoon; $('ukSu').hidden = !noMoon;
     $('selExp').value = S.carryEnd; if (document.activeElement !== $('remN')) $('remN').value = S.rem; if (document.activeElement !== $('remT')) $('remT').value = pad(Math.floor(S.remAt / 60)) + ':' + pad(S.remAt % 60);
     TYPES.forEach(function (t) { $('ct-' + t.id).value = S.count[t.id]; });
     renderCompany();
@@ -2993,7 +3058,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     var tz = userTZ(), city = tz.indexOf('/') > -1 ? tz.split('/').pop().replace(/_/g, ' ') : '';
     $('subLine').textContent = T('{c} holidays', { c: CN(S.country) }) + (city ? ' · ' + city : '');
     var note = cur().note + (FIX.notes[S.country] ? ' ' + FIX.notes[S.country] : '');
-    $('holNote').innerHTML = (EN ? esc(note) + ' ' : '') + esc(T('The calendar follows your device\'s date and time zone. Lunar holidays are calculated, shown as tentative, and can move by a day or two once the moon is sighted. In Holiday mode, tap a tentative day to confirm it. Check your office calendar before you book.')) +
+    $('holNote').innerHTML = (EN ? esc(note) + ' ' : '') + esc(cur().rules ? T('The calendar follows your device\'s date and time zone. Check your office calendar before you book.') : T('The calendar follows your device\'s date and time zone. Lunar holidays are calculated, shown as tentative, and can move by a day or two once the moon is sighted. In Holiday mode, tap a tentative day to confirm it. Check your office calendar before you book.')) +
       (EN ? '' : '<br><br>' + T('Country details (in English):') + '<br><span lang="en" dir="ltr" style="display:block;text-align:left">' + esc(note) + '</span>') +
       (FIX.updated ? '<br><br>' + T('Holiday dates updated: {d}', { d: fmt('ymd', { year: 'numeric', month: 'short', day: 'numeric' }).format(parse(FIX.updated)) }) : '');
   }

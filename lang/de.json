@@ -554,7 +554,23 @@
   "Open Ideas to join leave with weekends and holidays.": "Unter „Ideen“ verbindest du Urlaub mit Wochenenden und Feiertagen.",
   "Open My plan, add your name, then tap Share and choose Link.": "Öffne „Mein Plan“, trage deinen Namen ein, tippe auf „Teilen“ und wähle „Link“.",
   "Send the link to your manager. They see your days and can send a reply.": "Sende den Link an deine Führungskraft. Sie sieht deine Tage und kann antworten.",
-  "Tap Home again at any time to switch between About and My leave.": "Tippe erneut auf „Start“, um zwischen „Über“ und „Mein Urlaub“ zu wechseln."
+  "Tap Home again at any time to switch between About and My leave.": "Tippe erneut auf „Start“, um zwischen „Über“ und „Mein Urlaub“ zu wechseln.",
+  "UK: England and Wales": "Vereinigtes Königreich: England und Wales",
+  "UK: Scotland": "Vereinigtes Königreich: Schottland",
+  "UK: Northern Ireland": "Vereinigtes Königreich: Nordirland",
+  "Easter Monday": "Ostermontag",
+  "Early May bank holiday": "Maifeiertag (Anfang Mai)",
+  "Spring bank holiday": "Frühlingsfeiertag",
+  "Summer bank holiday": "Sommerfeiertag",
+  "Boxing Day": "Zweiter Weihnachtstag",
+  "2nd January": "2. Januar",
+  "St Andrew's Day": "St.-Andreas-Tag",
+  "St Patrick's Day": "St. Patrick's Day",
+  "Battle of the Boyne": "Jahrestag der Schlacht am Boyne",
+  "World Cup bank holiday": "Feiertag zur Weltmeisterschaft",
+  "Substitute day, because the holiday falls on a weekend.": "Ersatztag, weil der Feiertag auf ein Wochenende fällt.",
+  "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Gib deinen Urlaub ohne Feiertage an, da der Kalender sie schon als frei zählt. Sind sie in deinen 28 Tagen enthalten, zieh sie zuerst ab.",
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Der Kalender richtet sich nach Datum und Zeitzone deines Geräts. Prüfe vor dem Buchen den Firmenkalender."
  },
  "units": {
   "day": {

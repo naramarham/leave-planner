@@ -554,7 +554,23 @@
   "Open Ideas to join leave with weekends and holidays.": "Ouvrez Idées pour coller vos congés aux week-ends et jours fériés.",
   "Open My plan, add your name, then tap Share and choose Link.": "Ouvrez Mon plan, ajoutez votre nom, touchez Partager puis choisissez Lien.",
   "Send the link to your manager. They see your days and can send a reply.": "Envoyez le lien à votre responsable. Il voit vos jours et peut répondre.",
-  "Tap Home again at any time to switch between About and My leave.": "Touchez à nouveau Accueil pour passer de « À propos » à « Mes congés »."
+  "Tap Home again at any time to switch between About and My leave.": "Touchez à nouveau Accueil pour passer de « À propos » à « Mes congés ».",
+  "UK: England and Wales": "Royaume-Uni : Angleterre et pays de Galles",
+  "UK: Scotland": "Royaume-Uni : Écosse",
+  "UK: Northern Ireland": "Royaume-Uni : Irlande du Nord",
+  "Easter Monday": "Lundi de Pâques",
+  "Early May bank holiday": "Jour férié de début mai",
+  "Spring bank holiday": "Jour férié de printemps",
+  "Summer bank holiday": "Jour férié d’été",
+  "Boxing Day": "Lendemain de Noël",
+  "2nd January": "2 janvier",
+  "St Andrew's Day": "Saint-André",
+  "St Patrick's Day": "Saint-Patrick",
+  "Battle of the Boyne": "Bataille de la Boyne",
+  "World Cup bank holiday": "Jour férié de la Coupe du monde",
+  "Substitute day, because the holiday falls on a weekend.": "Jour de remplacement, car le férié tombe un week-end.",
+  "Enter your leave without bank holidays, because the calendar already counts them as days off. If your 28 days include bank holidays, take those off first.": "Saisissez vos congés sans les jours fériés, déjà comptés comme repos. Si vos 28 jours les incluent, retirez-les d’abord.",
+  "The calendar follows your device's date and time zone. Check your office calendar before you book.": "Le calendrier suit la date et le fuseau de votre appareil. Vérifiez le calendrier de l’entreprise avant de réserver."
  },
  "units": {
   "day": {
