@@ -536,7 +536,25 @@
   "Sent. Thank you!": "Отправлено. Спасибо!",
   "Could not send. Your text is still here, so please try again in a few minutes.": "Не удалось отправить. Ваш текст сохранён, попробуйте ещё раз через несколько минут.",
   "You just sent a message. Please wait a minute before the next one.": "Вы только что отправили сообщение. Подождите минуту перед следующим.",
-  "Too many messages today. Please try again tomorrow.": "Сегодня слишком много сообщений. Попробуйте завтра."
+  "Too many messages today. Please try again tomorrow.": "Сегодня слишком много сообщений. Попробуйте завтра.",
+  "About": "О приложении",
+  "My leave": "Мой отпуск",
+  "What is Leave Planner?": "Что такое Leave Planner?",
+  "An easy way to plan your days off and show your manager exactly which days you mean, on a calendar. Useful when you work online or remotely.": "Простой способ спланировать выходные дни и показать руководителю в календаре, какие именно дни вы имеете в виду. Удобно при удалённой работе.",
+  "It helps you": "Оно помогает",
+  "See your leave, weekends and public holidays together": "Видеть отпуск, выходные и праздники вместе",
+  "Count the leave you have used and have left": "Считать использованные и оставшиеся дни",
+  "Keep a wish list of days before you ask for them": "Вести список желаемых дней до подачи заявки",
+  "Send your manager a link that shows your dates": "Отправить руководителю ссылку с вашими датами",
+  "This is not an official leave application.": "Это не официальная заявка на отпуск.",
+  "Nothing here applies for leave, and a reply in the app is not an official approval. Apply the way your workplace requires.": "Здесь отпуск не оформляется, а ответ в приложении не является официальным одобрением. Подавайте заявку так, как принято на работе.",
+  "How to start": "С чего начать",
+  "Set your language, country and yearly leave days.": "Укажите язык, страну и число дней отпуска в год.",
+  "Open Calendar and tap the days you want off. Use Range for a longer break.": "Откройте «Календарь» и нажмите нужные дни. Для долгого отпуска выберите «Период».",
+  "Open Ideas to join leave with weekends and holidays.": "В разделе «Идеи» соединяйте отпуск с выходными и праздниками.",
+  "Open My plan, add your name, then tap Share and choose Link.": "Откройте «Мой план», впишите имя, нажмите «Поделиться» и выберите «Ссылка».",
+  "Send the link to your manager. They see your days and can send a reply.": "Отправьте ссылку руководителю. Он увидит ваши дни и сможет ответить.",
+  "Tap Home again at any time to switch between About and My leave.": "Нажмите «Главная» ещё раз, чтобы переключаться между «О приложении» и «Мой отпуск»."
  },
  "units": {
   "day": {

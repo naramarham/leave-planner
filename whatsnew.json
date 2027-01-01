@@ -1,6 +1,48 @@
 {
  "versions": [
   {
+   "v": "1.19.0",
+   "d": "2027-01-01",
+   "new": [
+    {
+     "en": "New About page on Home: what the app is for, and how to start in five steps",
+     "ur": "ہوم پر نیا «تعارف» صفحہ: ایپ کس لیے ہے اور پانچ قدموں میں شروع کیسے کریں",
+     "ar": "صفحة «حول» جديدة في الرئيسية: ما فائدة التطبيق وكيف تبدأ في خمس خطوات",
+     "zh": "首页新增“关于”页面：应用用途，以及五步上手",
+     "hi": "होम पर नया “परिचय” पेज: ऐप किस काम का है और पाँच कदमों में शुरू कैसे करें",
+     "es": "Nueva página Acerca de en Inicio: para qué sirve y cómo empezar en cinco pasos",
+     "id": "Halaman Tentang baru di Beranda: kegunaan aplikasi dan cara mulai dalam lima langkah",
+     "ms": "Halaman Perihal baharu di Laman utama: kegunaan aplikasi dan cara bermula dalam lima langkah",
+     "bn": "হোমে নতুন “পরিচিতি” পাতা: অ্যাপটি কী কাজে লাগে এবং পাঁচ ধাপে কীভাবে শুরু করবেন",
+     "de": "Neue Seite „Über“ auf der Startseite: wozu die App dient und Einstieg in fünf Schritten",
+     "fr": "Nouvelle page « À propos » sur l’accueil : à quoi sert l’app et comment démarrer en cinq étapes",
+     "pt": "Nova página Sobre no Início: para que serve o app e como começar em cinco passos",
+     "ru": "Новая страница «О приложении» на главной: зачем оно и как начать за пять шагов",
+     "tr": "Ana sayfada yeni Hakkında sayfası: uygulama ne işe yarar ve beş adımda nasıl başlanır",
+     "fa": "صفحهٔ تازهٔ «درباره» در خانه: کاربرد برنامه و شروع در پنج گام",
+     "ja": "ホームに「概要」ページを追加：アプリの用途と5ステップの使い始め方"
+    },
+    {
+     "en": "Tap Home again at any time to switch between About and My leave.",
+     "ur": "«تعارف» اور «میری چھٹیاں» کے درمیان بدلنے کے لیے کبھی بھی «ہوم» دوبارہ دبائیں۔",
+     "ar": "اضغط «الرئيسية» مرة أخرى في أي وقت للتبديل بين «حول» و«إجازاتي».",
+     "zh": "随时再点一次“首页”，可在“关于”和“我的假期”之间切换。",
+     "hi": "“परिचय” और “मेरी छुट्टियाँ” के बीच बदलने के लिए कभी भी “होम” दोबारा दबाएँ।",
+     "es": "Toca Inicio otra vez para cambiar entre Acerca de y Mi permiso.",
+     "id": "Ketuk Beranda lagi kapan saja untuk berpindah antara Tentang dan Cuti saya.",
+     "ms": "Ketik Laman utama sekali lagi untuk bertukar antara Perihal dan Cuti saya.",
+     "bn": "“পরিচিতি” ও “আমার ছুটি”র মধ্যে যেতে যেকোনো সময় আবার “হোম” চাপুন।",
+     "de": "Tippe erneut auf „Start“, um zwischen „Über“ und „Mein Urlaub“ zu wechseln.",
+     "fr": "Touchez à nouveau Accueil pour passer de « À propos » à « Mes congés ».",
+     "pt": "Toque em Início de novo para alternar entre Sobre e Minhas folgas.",
+     "ru": "Нажмите «Главная» ещё раз, чтобы переключаться между «О приложении» и «Мой отпуск».",
+     "tr": "Hakkında ile İzinlerim arasında geçmek için Ana sayfa'ya tekrar dokunun.",
+     "fa": "برای جابه‌جایی بین «درباره» و «مرخصی من» دوباره «خانه» را بزنید.",
+     "ja": "「ホーム」をもう一度タップすると「概要」と「マイ休暇」が切り替わります。"
+    }
+   ]
+  },
+  {
    "v": "1.18.0",
    "d": "2026-12-31",
    "new": [

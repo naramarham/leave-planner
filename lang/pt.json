@@ -536,7 +536,25 @@
   "Sent. Thank you!": "Enviado. Obrigado!",
   "Could not send. Your text is still here, so please try again in a few minutes.": "Não foi possível enviar. Seu texto continua aqui; tente de novo em alguns minutos.",
   "You just sent a message. Please wait a minute before the next one.": "Você acabou de enviar uma mensagem. Aguarde um minuto antes da próxima.",
-  "Too many messages today. Please try again tomorrow.": "Mensagens demais hoje. Tente de novo amanhã."
+  "Too many messages today. Please try again tomorrow.": "Mensagens demais hoje. Tente de novo amanhã.",
+  "About": "Sobre",
+  "My leave": "Minhas folgas",
+  "What is Leave Planner?": "O que é o Leave Planner?",
+  "An easy way to plan your days off and show your manager exactly which days you mean, on a calendar. Useful when you work online or remotely.": "Um jeito fácil de planejar suas folgas e mostrar ao gestor, num calendário, exatamente quais dias você quer. Útil no trabalho remoto.",
+  "It helps you": "Ele ajuda você a",
+  "See your leave, weekends and public holidays together": "Ver juntos folgas, fins de semana e feriados",
+  "Count the leave you have used and have left": "Contar as folgas usadas e restantes",
+  "Keep a wish list of days before you ask for them": "Guardar uma lista de dias desejados antes de pedir",
+  "Send your manager a link that shows your dates": "Enviar ao gestor um link com suas datas",
+  "This is not an official leave application.": "Isto não é um pedido oficial de folga.",
+  "Nothing here applies for leave, and a reply in the app is not an official approval. Apply the way your workplace requires.": "Nada aqui solicita a folga, e uma resposta no app não é aprovação oficial. Faça o pedido como sua empresa exige.",
+  "How to start": "Como começar",
+  "Set your language, country and yearly leave days.": "Defina idioma, país e dias de folga por ano.",
+  "Open Calendar and tap the days you want off. Use Range for a longer break.": "Abra Calendário e toque nos dias desejados. Use Período para folgas longas.",
+  "Open Ideas to join leave with weekends and holidays.": "Abra Ideias para emendar folgas com fins de semana e feriados.",
+  "Open My plan, add your name, then tap Share and choose Link.": "Abra Meu plano, escreva seu nome, toque em Enviar e escolha Link.",
+  "Send the link to your manager. They see your days and can send a reply.": "Envie o link ao gestor. Ele vê seus dias e pode responder.",
+  "Tap Home again at any time to switch between About and My leave.": "Toque em Início de novo para alternar entre Sobre e Minhas folgas."
  },
  "units": {
   "day": {

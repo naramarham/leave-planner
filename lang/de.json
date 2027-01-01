@@ -536,7 +536,25 @@
   "Sent. Thank you!": "Gesendet. Vielen Dank!",
   "Could not send. Your text is still here, so please try again in a few minutes.": "Senden nicht möglich. Ihr Text ist noch da, bitte versuchen Sie es in einigen Minuten erneut.",
   "You just sent a message. Please wait a minute before the next one.": "Sie haben gerade eine Nachricht gesendet. Bitte warten Sie eine Minute bis zur nächsten.",
-  "Too many messages today. Please try again tomorrow.": "Heute wurden zu viele Nachrichten gesendet. Bitte versuchen Sie es morgen erneut."
+  "Too many messages today. Please try again tomorrow.": "Heute wurden zu viele Nachrichten gesendet. Bitte versuchen Sie es morgen erneut.",
+  "About": "Über",
+  "My leave": "Mein Urlaub",
+  "What is Leave Planner?": "Was ist Leave Planner?",
+  "An easy way to plan your days off and show your manager exactly which days you mean, on a calendar. Useful when you work online or remotely.": "Plane deine freien Tage und zeige deiner Führungskraft im Kalender genau, welche Tage du meinst. Praktisch bei Online- oder Remote-Arbeit.",
+  "It helps you": "Das hilft dir dabei",
+  "See your leave, weekends and public holidays together": "Urlaub, Wochenenden und Feiertage zusammen sehen",
+  "Count the leave you have used and have left": "Genommene und übrige Urlaubstage zählen",
+  "Keep a wish list of days before you ask for them": "Wunschtage notieren, bevor du sie beantragst",
+  "Send your manager a link that shows your dates": "Der Führungskraft einen Link mit deinen Daten senden",
+  "This is not an official leave application.": "Das ist kein offizieller Urlaubsantrag.",
+  "Nothing here applies for leave, and a reply in the app is not an official approval. Apply the way your workplace requires.": "Hier wird kein Urlaub beantragt, und eine Antwort in der App ist keine offizielle Genehmigung. Beantrage ihn so, wie dein Betrieb es verlangt.",
+  "How to start": "So fängst du an",
+  "Set your language, country and yearly leave days.": "Wähle Sprache, Land und jährliche Urlaubstage.",
+  "Open Calendar and tap the days you want off. Use Range for a longer break.": "Öffne den Kalender und tippe auf die gewünschten Tage. Für längere Pausen nutze „Zeitraum“.",
+  "Open Ideas to join leave with weekends and holidays.": "Unter „Ideen“ verbindest du Urlaub mit Wochenenden und Feiertagen.",
+  "Open My plan, add your name, then tap Share and choose Link.": "Öffne „Mein Plan“, trage deinen Namen ein, tippe auf „Teilen“ und wähle „Link“.",
+  "Send the link to your manager. They see your days and can send a reply.": "Sende den Link an deine Führungskraft. Sie sieht deine Tage und kann antworten.",
+  "Tap Home again at any time to switch between About and My leave.": "Tippe erneut auf „Start“, um zwischen „Über“ und „Mein Urlaub“ zu wechseln."
  },
  "units": {
   "day": {

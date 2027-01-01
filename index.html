@@ -65,6 +65,10 @@
   .view { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); max-width:680px; margin:0 auto; }
   .view:focus { outline:none; }
   .view.wide { max-width:none; }
+  .pane { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); min-width:0; } .pane[hidden] { display:none; }
+  #homeSeg { margin-bottom:0; }
+  .about ul, .about ol { margin:8px 0 0; padding-inline-start:22px; font-size:14px; line-height:1.5; } .about li { margin-top:6px; }
+  .about .abh { margin-top:14px; font-weight:700; color:var(--ink); }
   .vh { font-size:22px; font-weight:800; letter-spacing:-.01em; }
   .vs { color:var(--muted); font-size:13.5px; margin-top:2px; }
   .icons { display:flex; gap:8px; flex:none; }
@@ -407,6 +411,42 @@
   </div>
   <!-- HOME -->
   <section class="view" id="v-home" tabindex="-1">
+    <div class="seg two" id="homeSeg" role="group" aria-label="Home">
+      <button data-home="about" aria-pressed="false">About</button>
+      <button data-home="my" aria-pressed="true">My leave</button>
+    </div>
+    <div class="pane about" id="aboutPane" hidden>
+      <div class="card hero">
+        <div class="field" style="margin:0 0 14px"><label class="f" for="abLang">Language</label><select id="abLang"></select></div>
+        <div class="big">What is Leave Planner?</div>
+        <p>An easy way to plan your days off and show your manager exactly which days you mean, on a calendar. Useful when you work online or remotely.</p>
+        <p class="abh">It helps you</p>
+        <ul>
+          <li>See your leave, weekends and public holidays together</li>
+          <li>Count the leave you have used and have left</li>
+          <li>Keep a wish list of days before you ask for them</li>
+          <li>Send your manager a link that shows your dates</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>This is not an official leave application.</h2>
+        <p class="note" style="margin:0">Nothing here applies for leave, and a reply in the app is not an official approval. Apply the way your workplace requires.</p>
+      </div>
+      <div class="card">
+        <h2>How to start</h2>
+        <ol>
+          <li>Set your language, country and yearly leave days.</li>
+          <li>Open Calendar and tap the days you want off. Use Range for a longer break.</li>
+          <li>Open Ideas to join leave with weekends and holidays.</li>
+          <li>Open My plan, add your name, then tap Share and choose Link.</li>
+          <li>Send the link to your manager. They see your days and can send a reply.</li>
+        </ol>
+        <div class="actions"><button class="btn primary" id="abGo">Start planning</button></div>
+        <p class="hint">Tap Home again at any time to switch between About and My leave.</p>
+        <p class="note"><a href="#/team" style="color:var(--blue);font-weight:700">Are you a manager? Open Team</a></p>
+      </div>
+    </div>
+    <div class="pane" id="homePane">
     <div class="card hero" id="setup" hidden>
       <div class="big">Quick setup</div>
       <p>You can change all of this later in Settings, and set a different number for each year.</p>
@@ -434,6 +474,7 @@
       <a href="#/settings" id="hrIn" data-inst hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11.500l3 3 3-3"/></svg><span><b>Install app</b><small>Opens from your Home screen like any app, and works offline.</small></span></a>
       <a href="#/settings" id="hrRe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.500 7.200L4 21l1.800-5.500A8 8 0 1 1 21 12zM12 8v4M12 15.500v.1"/></svg><span><b>Report a problem or idea</b></span></a>
       <a href="#/settings" id="hrBk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 10l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span><b>Back up your plan</b><small id="hrBkS"></small></span></a>
+    </div>
     </div>
   </section>
 
@@ -803,11 +844,11 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
      Anything without a translation is shown in English. To add a language, add its code and name to
      LANGS, one more entry at the end of every row, and its counting forms to UNITS. */
   var LANGS = { en: 'English', ur: 'اردو', ar: 'العربية', zh: '中文', hi: 'हिन्दी', es: 'Español' };
-  var VERSION = '1.18.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
+  var VERSION = '1.19.0'; // raise this with every release, keeping this exact format: installed apps compare it with the published page
   var SITE = 'https://naramarham.github.io/leave-planner/'; // used for links made inside the APK or from a saved file
   // downloadable languages: one file each in the lang/ folder
   var PACKS = { id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', bn: 'বাংলা', de: 'Deutsch', fr: 'Français', pt: 'Português', ru: 'Русский', tr: 'Türkçe', fa: 'فارسی', ja: '日本語' };
-  var PACK_V = 21, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
+  var PACK_V = 22, PSTORE = 'leavePlannerPack-', PACK = null; // raise PACK_V when the texts change, so saved packs are refreshed
   var LCODES = ['ur', 'ar', 'zh', 'hi', 'es'], EN = true, LI = -1, RTL = false, LOC = 'en', PR = null, FM = {};
   var L10N = {
     // pages and buttons
@@ -1269,6 +1310,24 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     "Could not send. Your text is still here, so please try again in a few minutes.": ["پیغام نہیں جا سکا۔ آپ کی تحریر یہیں موجود ہے، چند منٹ بعد دوبارہ کوشش کریں۔","تعذّر الإرسال. ما زال نصك هنا، فحاول مرة أخرى بعد بضع دقائق.","发送失败。您填写的内容仍在，请几分钟后重试。","संदेश नहीं भेजा जा सका। आपका लिखा हुआ यहीं है, कुछ मिनट बाद फिर कोशिश करें।","No se pudo enviar. Tu texto sigue aquí: inténtalo de nuevo en unos minutos."],
     "You just sent a message. Please wait a minute before the next one.": ["آپ نے ابھی پیغام بھیجا ہے۔ اگلے پیغام سے پہلے ایک منٹ انتظار کریں۔","لقد أرسلت رسالة للتو. انتظر دقيقة قبل الرسالة التالية.","您刚刚发送过留言，请等一分钟再发下一条。","आपने अभी संदेश भेजा है। अगले से पहले एक मिनट रुकें।","Acabas de enviar un mensaje. Espera un minuto antes del siguiente."],
     "Too many messages today. Please try again tomorrow.": ["آج بہت زیادہ پیغامات بھیجے جا چکے ہیں۔ کل دوبارہ کوشش کریں۔","رسائل كثيرة اليوم. حاول مرة أخرى غدًا.","今天的留言过多，请明天再试。","आज बहुत ज़्यादा संदेश हो गए। कल फिर कोशिश करें।","Demasiados mensajes hoy. Inténtalo de nuevo mañana."],
+    "About": ["تعارف","حول","关于","परिचय","Acerca de"],
+    "My leave": ["میری چھٹیاں","إجازاتي","我的假期","मेरी छुट्टियाँ","Mi permiso"],
+    "What is Leave Planner?": ["Leave Planner کیا ہے؟","ما هو Leave Planner؟","Leave Planner 是什么？","Leave Planner क्या है?","¿Qué es Leave Planner?"],
+    "An easy way to plan your days off and show your manager exactly which days you mean, on a calendar. Useful when you work online or remotely.": ["اپنی چھٹیاں پلان کرنے اور مینیجر کو کیلنڈر پر بالکل وہی دن دکھانے کا آسان طریقہ۔ آن لائن یا گھر سے کام کرتے وقت خاص طور پر مفید۔","طريقة سهلة لتخطيط أيام إجازتك ولتُري مديرك على التقويم الأيام التي تقصدها بالضبط. مفيدة عند العمل عن بُعد.","轻松规划休假，并在日历上向主管清楚展示你指的是哪几天。远程或在线办公时尤其实用。","अपनी छुट्टियों की योजना बनाने और मैनेजर को कैलेंडर पर ठीक वही दिन दिखाने का आसान तरीका। ऑनलाइन या रिमोट काम में खास उपयोगी।","Una forma fácil de planificar tus días libres y mostrar a tu responsable, en un calendario, exactamente qué días quieres. Útil si trabajas en remoto."],
+    "It helps you": ["یہ آپ کی مدد کرتا ہے","يساعدك على","它能帮你","यह आपकी मदद करता है","Te ayuda a"],
+    "See your leave, weekends and public holidays together": ["اپنی چھٹیاں، ویک اینڈ اور سرکاری تعطیلات ایک ساتھ دیکھیں","رؤية إجازاتك وعطلات نهاية الأسبوع والعطلات الرسمية معًا","同时查看你的休假、周末和公共假日","अपनी छुट्टियाँ, सप्ताहांत और सार्वजनिक अवकाश एक साथ देखें","Ver juntos tus permisos, fines de semana y festivos"],
+    "Count the leave you have used and have left": ["استعمال شدہ اور باقی چھٹیوں کا حساب رکھیں","حساب ما استخدمته من إجازات وما تبقى","统计已用和剩余的假期","इस्तेमाल की गई और बची छुट्टियाँ गिनें","Contar los días usados y los que te quedan"],
+    "Keep a wish list of days before you ask for them": ["درخواست سے پہلے پسندیدہ دنوں کی فہرست رکھیں","الاحتفاظ بقائمة أيام ترغب بها قبل طلبها","申请前先记下想休的日子","माँगने से पहले मनचाहे दिनों की सूची रखें","Guardar una lista de días deseados antes de pedirlos"],
+    "Send your manager a link that shows your dates": ["مینیجر کو ایسا لنک بھیجیں جس میں آپ کی تاریخیں نظر آئیں","إرسال رابط إلى مديرك يعرض تواريخك","把显示你日期的链接发给主管","मैनेजर को आपकी तारीखें दिखाने वाला लिंक भेजें","Enviar a tu responsable un enlace con tus fechas"],
+    "This is not an official leave application.": ["یہ چھٹی کی سرکاری درخواست نہیں ہے۔","هذا ليس طلب إجازة رسميًا.","这不是正式的请假系统。","यह आधिकारिक छुट्टी आवेदन नहीं है।","Esto no es una solicitud oficial de permiso."],
+    "Nothing here applies for leave, and a reply in the app is not an official approval. Apply the way your workplace requires.": ["یہاں سے چھٹی کی درخواست جمع نہیں ہوتی، اور ایپ میں دیا گیا جواب سرکاری منظوری نہیں۔ درخواست اپنے ادارے کے طریقے سے دیں۔","لا يقدّم التطبيق طلب إجازة، والرد فيه ليس موافقة رسمية. قدّم طلبك بالطريقة المعتمدة في عملك.","这里不会提交请假申请，应用内的回复也不是正式批准。请按单位规定的方式申请。","यहाँ से छुट्टी का आवेदन नहीं होता, और ऐप में मिला जवाब आधिकारिक मंज़ूरी नहीं है। आवेदन अपने दफ़्तर के तरीके से करें।","Aquí no se solicita ningún permiso, y una respuesta en la app no es una aprobación oficial. Solicítalo como exija tu empresa."],
+    "How to start": ["شروع کیسے کریں","كيف تبدأ","如何开始","शुरू कैसे करें","Cómo empezar"],
+    "Set your language, country and yearly leave days.": ["اپنی زبان، ملک اور سالانہ چھٹیوں کی تعداد منتخب کریں۔","حدّد لغتك وبلدك وعدد أيام إجازتك السنوية.","设置语言、国家和每年的假期天数。","अपनी भाषा, देश और सालाना छुट्टियाँ सेट करें।","Elige tu idioma, país y días de permiso al año."],
+    "Open Calendar and tap the days you want off. Use Range for a longer break.": ["کیلنڈر کھولیں اور مطلوبہ دنوں پر ٹیپ کریں۔ لمبی چھٹی کے لیے «مدت» استعمال کریں۔","افتح التقويم واضغط على الأيام التي تريدها. استخدم «فترة» للإجازة الأطول.","打开“日历”，点选想休的日子。较长假期请用“范围”。","कैलेंडर खोलें और मनचाहे दिनों पर टैप करें। लंबी छुट्टी के लिए “अवधि” इस्तेमाल करें।","Abre Calendario y toca los días que quieras. Usa Rango para descansos largos."],
+    "Open Ideas to join leave with weekends and holidays.": ["چھٹیوں کو ویک اینڈ اور تعطیلات سے جوڑنے کے لیے «تجاویز» کھولیں۔","افتح «اقتراحات» لوصل إجازتك بعطلات نهاية الأسبوع والعطلات الرسمية.","打开“建议”，把假期与周末和节假日连起来。","छुट्टी को सप्ताहांत और अवकाश से जोड़ने के लिए “सुझाव” खोलें।","Abre Ideas para unir permisos con fines de semana y festivos."],
+    "Open My plan, add your name, then tap Share and choose Link.": ["«میرا پلان» کھولیں، اپنا نام لکھیں، پھر «شیئر» دبا کر «لنک» چنیں۔","افتح «خطتي» وأضف اسمك، ثم اضغط «مشاركة» واختر «رابط».","打开“我的计划”，填写姓名，点“分享”并选择“链接”。","“मेरी योजना” खोलें, अपना नाम लिखें, फिर “शेयर” दबाकर “लिंक” चुनें।","Abre Mi plan, escribe tu nombre, toca Compartir y elige Enlace."],
+    "Send the link to your manager. They see your days and can send a reply.": ["لنک مینیجر کو بھیجیں۔ وہ آپ کے دن دیکھ کر جواب بھیج سکتے ہیں۔","أرسل الرابط إلى مديرك. سيرى أيامك ويمكنه إرسال رد.","把链接发给主管。对方能看到你的日期并回复。","लिंक मैनेजर को भेजें। वे आपके दिन देखकर जवाब भेज सकते हैं।","Envía el enlace a tu responsable. Verá tus días y podrá responder."],
+    "Tap Home again at any time to switch between About and My leave.": ["«تعارف» اور «میری چھٹیاں» کے درمیان بدلنے کے لیے کبھی بھی «ہوم» دوبارہ دبائیں۔","اضغط «الرئيسية» مرة أخرى في أي وقت للتبديل بين «حول» و«إجازاتي».","随时再点一次“首页”，可在“关于”和“我的假期”之间切换。","“परिचय” और “मेरी छुट्टियाँ” के बीच बदलने के लिए कभी भी “होम” दोबारा दबाएँ।","Toca Inicio otra vez para cambiar entre Acerca de y Mi permiso."],
     "Downloading…": ["ڈاؤن لوڈ ہو رہا ہے…","جارٍ التنزيل…","正在下载…","डाउनलोड हो रहा है…","Descargando…"],
     "Language added: {x}": ["زبان شامل ہو گئی: {x}","تمت إضافة اللغة: {x}","已添加语言：{x}","भाषा जोड़ी गई: {x}","Idioma añadido: {x}"],
     "Could not download the language. Check your connection and try again.": ["زبان ڈاؤن لوڈ نہیں ہو سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔","تعذر تنزيل اللغة. تحقق من اتصالك وحاول مرة أخرى.","无法下载语言。请检查网络后重试。","भाषा डाउनलोड नहीं हो सकी। इंटरनेट जाँचकर फिर कोशिश करें।","No se pudo descargar el idioma. Comprueba tu conexión e inténtalo de nuevo."],
@@ -2355,7 +2414,17 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
   /* ---------- Home and Year ---------- */
   function daysTo(d) { var n = new Date(); return Math.round((d - new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12)) / 864e5); }
   function inDays(n) { return n <= 0 ? T('today') : (n === 1 ? T('tomorrow') : T('in {d}', { d: N(n, 'day') })); }
+  var homeAbout = null; // which of the two Home pages is shown. Someone new starts on About, unless a link brought them here
+  function showHomePane() {
+    if (homeAbout === null) homeAbout = !S.setup && !sharedView && !/[#&][pqr]=/.test(location.hash);
+    $('aboutPane').hidden = !homeAbout; $('homePane').hidden = homeAbout;
+    Array.prototype.forEach.call($('homeSeg').children, function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-home') === 'about') === homeAbout)); });
+  }
+  function homePage(about) { homeAbout = about; showHomePane(); try { window.scrollTo(0, 0); } catch (e) {} }
+  $('homeSeg').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('[data-home]') : null; if (b) homePage(b.getAttribute('data-home') === 'about'); });
+  $('abGo').addEventListener('click', function () { homePage(false); });
   function renderHome() {
+    showHomePane();
     var setup = !S.setup && !sharedView;
     renderOffer();
     if (setup) { $('suCountry').value = S.country; if (document.activeElement !== $('suBal')) $('suBal').value = quickBal(); }
@@ -2668,7 +2737,12 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
 
   document.addEventListener('click', function (e) { // page links keep the shared plan in the address
     var a = e.target.closest && !e.defaultPrevented ? e.target.closest('a[href^="#/"]') : null;
-    if (a) { e.preventDefault(); var to = a.getAttribute('href').slice(2); if (sharedView) leaveShared(to); else open(to); }
+    if (a) {
+      e.preventDefault(); var to = a.getAttribute('href').slice(2);
+      if (sharedView) leaveShared(to);
+      else if (to === 'home' && view === 'home' && a.parentNode === $('tabs')) homePage(!homeAbout); // Home again: the other Home page
+      else open(to);
+    }
   });
   window.addEventListener('hashchange', function () {
     var t = tokenInHash();
@@ -3702,7 +3776,8 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
     $('suLang').innerHTML = opts(have) + (more.length ? '<optgroup label="' + T('More languages') + '">' + opts(more) + '</optgroup>' : '');
     $('packs').innerHTML = more.map(function (x) { return '<button type="button" class="btn" data-pack="' + x[0] + '" lang="' + x[0] + '">+ ' + x[1] + '</button>'; }).join('');
     $('moreLang').hidden = !more.length;
-    $('selLang').value = $('suLang').value = S.lang;
+    $('abLang').innerHTML = $('suLang').innerHTML;
+    $('selLang').value = $('suLang').value = $('abLang').value = S.lang;
   }
   function setLang(c) {
     S.lang = c; $('toast').classList.remove('show');
@@ -3721,7 +3796,7 @@ var NACL=(function(){var hf=Object.defineProperty;var Lf=Object.getOwnPropertyDe
       else { langLists(); if (!quiet) toast(T('Could not download the language. Check your connection and try again.')); }
     });
   }
-  ['selLang', 'suLang'].forEach(function (id) { $(id).addEventListener('change', function () { addLang(this.value); }); });
+  ['selLang', 'suLang', 'abLang'].forEach(function (id) { $(id).addEventListener('change', function () { addLang(this.value); }); });
   $('packs').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('[data-pack]') : null;
     if (b) addLang(b.getAttribute('data-pack'));

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.19.0
+
+- **About page.** Home now has two pages: About, which says what the app is for and how to start, and My leave. New users see About first
+- Switch with the buttons at the top of Home, or by tapping Home again
+- The About page makes clear that the app is not an official leave application
+
 ## 1.18.0
 
 - **Report a problem or idea.** Settings and Home now have a short form for problems, wrong holidays and ideas. It goes straight to the developer. Nobody needs a GitHub account any more. Your name and your leave are never included

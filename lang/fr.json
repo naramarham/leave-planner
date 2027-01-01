@@ -536,7 +536,25 @@
   "Sent. Thank you!": "Envoyé. Merci !",
   "Could not send. Your text is still here, so please try again in a few minutes.": "Envoi impossible. Votre texte est toujours là, réessayez dans quelques minutes.",
   "You just sent a message. Please wait a minute before the next one.": "Vous venez d'envoyer un message. Attendez une minute avant le suivant.",
-  "Too many messages today. Please try again tomorrow.": "Trop de messages aujourd'hui. Réessayez demain."
+  "Too many messages today. Please try again tomorrow.": "Trop de messages aujourd'hui. Réessayez demain.",
+  "About": "À propos",
+  "My leave": "Mes congés",
+  "What is Leave Planner?": "Qu'est-ce que Leave Planner ?",
+  "An easy way to plan your days off and show your manager exactly which days you mean, on a calendar. Useful when you work online or remotely.": "Un moyen simple de prévoir vos jours de repos et de montrer à votre responsable, sur un calendrier, les jours exacts. Utile en télétravail.",
+  "It helps you": "Il vous aide à",
+  "See your leave, weekends and public holidays together": "Voir ensemble congés, week-ends et jours fériés",
+  "Count the leave you have used and have left": "Compter les congés pris et restants",
+  "Keep a wish list of days before you ask for them": "Noter les jours souhaités avant de les demander",
+  "Send your manager a link that shows your dates": "Envoyer à votre responsable un lien avec vos dates",
+  "This is not an official leave application.": "Ce n'est pas une demande de congé officielle.",
+  "Nothing here applies for leave, and a reply in the app is not an official approval. Apply the way your workplace requires.": "Aucune demande n'est déposée ici, et une réponse dans l'app n'est pas une approbation officielle. Faites la demande comme l'exige votre employeur.",
+  "How to start": "Pour commencer",
+  "Set your language, country and yearly leave days.": "Choisissez la langue, le pays et vos congés annuels.",
+  "Open Calendar and tap the days you want off. Use Range for a longer break.": "Ouvrez Calendrier et touchez les jours voulus. Utilisez « Période » pour un long congé.",
+  "Open Ideas to join leave with weekends and holidays.": "Ouvrez Idées pour coller vos congés aux week-ends et jours fériés.",
+  "Open My plan, add your name, then tap Share and choose Link.": "Ouvrez Mon plan, ajoutez votre nom, touchez Partager puis choisissez Lien.",
+  "Send the link to your manager. They see your days and can send a reply.": "Envoyez le lien à votre responsable. Il voit vos jours et peut répondre.",
+  "Tap Home again at any time to switch between About and My leave.": "Touchez à nouveau Accueil pour passer de « À propos » à « Mes congés »."
  },
  "units": {
   "day": {
